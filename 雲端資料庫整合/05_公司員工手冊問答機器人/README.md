@@ -21,7 +21,7 @@
 3. **匯入工作流**：匯入 [`公司員工手冊問答機器人.json`](./公司員工手冊問答機器人.json)，Qdrant 節點選 **Qdrant** 憑證，Gemini 相關節點選 **Google Gemini** 憑證。
 4. **建立知識庫**：
    - 點兩下「上傳員工手冊」➔ **Test step**，在開啟的表單上傳 [`星橋數位員工手冊.md`](./星橋數位員工手冊.md)。
-   - 執行完成後到 Qdrant Cloud 控制台 ➔ **Collections** ➔ `handbook`，應該看到約 10 筆向量（實際筆數依切塊結果而定），點開每筆 Point 就能看到切出來的段落文字與 `metadata`。
+   - 執行完成後到 Qdrant Cloud Cluster 頁面右側 **Manage Collections** ➔ 左側 **Collections** ➔ `handbook`，應該看到約 10 筆向量（實際筆數依切塊結果而定），點開每筆 Point 就能看到切出來的段落文字與 `metadata`。
 5. **開始提問**：按 **Open chat**，試試：
 
 | 問題 | 預期回答重點 |

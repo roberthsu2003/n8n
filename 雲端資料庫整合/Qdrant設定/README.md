@@ -34,13 +34,13 @@ graph LR
 
 1. 前往 [Qdrant Cloud 官方網站](https://cloud.qdrant.io/)，點選 **Sign up**（可用 Google 或 GitHub 帳號直接登入）。
 2. 系統自動提供免費的 **Free Tier**（1 GB RAM、0.5 vCPU、4 GB 磁碟空間），**不需要填寫信用卡資訊**。
-3. 登入後點選 **Create**（建立 Cluster）：
+3. 登入後點選左側 **Clusters** ➔ 建立 Free Cluster（建立 Cluster）：
    - **Plan**：選 **Free**（0 元方案）
    - **Name**：例如 `n8n-course`
-   - **Cloud Provider / Region**：建議選離台灣較近的區域，例如 **Tokyo**（`ap-northeast-1`）或 **Singapore**（`ap-southeast-1`）
-4. 建立完成後，系統會顯示連線資訊：
-   - **Cluster URL**：例如 `https://xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx.ap-northeast-1-0.aws.cloud.qdrant.io:6333`
-   - **API Key**：複製保存這組金鑰（只會顯示一次，忘記可到 **Access** 重新產生）。
+   - **Cloud Provider / Region**：建議選離台灣較近的區域，例如 **Seoul**（`ap-northeast-2`）、**Tokyo**（`ap-northeast-1`）或 **Singapore**（`ap-southeast-1`）
+4. 建立完成並進入該 Cluster 頁面後，取得以下兩項連線資訊：
+   - **Endpoint**：在 **`Overview`** 分頁上方（或右下角 **`Use the API`** 卡片）複製 **Endpoint**（例如 `https://xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx.ap-northeast-2-0.aws.cloud.qdrant.io`）。
+   - **API Key**：點選上方的 **`API Keys`** 分頁（或左側選單 **`Access Management`**）建立並複製金鑰（只會顯示一次，請妥善保存）。
 
 > ⚠️ **免費叢集休眠與刪除規則**：
 > - Qdrant Cloud 免費方案若**連續 7 天沒有任何讀寫活動，會自動進入休眠（Suspend）**。
@@ -67,8 +67,8 @@ Qdrant 沒有 Pinecone 的 Namespace 概念，而是直接用不同的 **Collect
 
 ### 在 Qdrant Cloud Console 一次建好所有集合
 
-1. 進入剛剛建立的 Cluster 頁面，點選左側選單 **Console**（或 **Open Dashboard** ➔ **Console**）。
-2. 在右側編輯器貼上以下四段指令，依序點選每段上方的 **▶（Run）** 執行：
+1. 在 Cluster 頁面的右側 **`Access the Cluster`** 卡片中，點選 **`Manage Collections`**（或 **`Access Cluster`**），進入 Cluster Dashboard（左上角會出現 `Back to Cloud`；若畫面要求驗證，請點右上角鑰匙圖示貼上剛才的 API Key）。
+2. 在左側選單點選 **`Console`**，於右側編輯器貼上以下四段指令，依序點選每段上方的 **▶（Run）** 執行：
 
 ```http
 PUT collections/handbook
@@ -102,7 +102,7 @@ PUT collections/repair-faq
 }
 ```
 
-3. 執行後回傳 `{"result": true, "status": "ok"}` 即代表建立成功；到左側 **Collections** 應可看到 `handbook`、`menu`、`repair-faq` 三個集合。
+3. 執行後回傳 `{"result": true, "status": "ok"}` 即代表建立成功；切回左側 **`Collections`** 應可看到 `handbook`、`menu`、`repair-faq` 三個集合（該頁面右上角雖有 **`+ Create Collection`** 按鈕，但使用 **`Console`** 可以一次建好 3072 維集合與範例 06 必備的 Payload Index）。
 
 ---
 
@@ -110,7 +110,8 @@ PUT collections/repair-faq
 
 1. n8n 左側選單 **Credentials** ➔ **Add Credential** ➔ 搜尋 **QdrantApi**（顯示名稱為 **Qdrant API**）。
 2. 填入第一步取得的連線資訊：
-   - **Qdrant URL**：貼上 **Cluster URL**（例如 `https://xxxxxxxx.ap-northeast-1-0.aws.cloud.qdrant.io:6333`，**結尾不要加 `/`**）
+   - **Qdrant URL**：貼上剛才複製的 **Endpoint**，並**建議在結尾手動補上 `:6333`**（例如 `https://xxxxxxxx.ap-northeast-2-0.aws.cloud.qdrant.io:6333`，**末尾不要加 `/`**）。
+     > 💡 新版 Qdrant Cloud 畫面上的 `Endpoint` 預設沒有帶 `:6333`，部分 n8n 版本若未加上 `:6333`，測試連線或讀取 Collection 下拉選單可能會失敗，補上 `:6333` 最保險。
    - **API Key**：貼上剛才複製的 API Key
 3. 憑證名稱改為 `Qdrant`，點 **Save**，確認出現 `Connection tested successfully`。
 
@@ -120,7 +121,7 @@ PUT collections/repair-faq
 
 ## 🧹 第四步：如何清空集合資料（重新上傳時使用）
 
-n8n 內建的 **Qdrant Vector Store** 節點沒有像 Pinecone 一樣的自動清空開關。若您的手冊、菜單或 FAQ 內容有更新，想先清空舊向量再重新上傳（避免新舊版本混在一起），請到 Qdrant Cloud **Console** 執行刪除所有資料點的指令（以 `handbook` 為例）：
+n8n 內建的 **Qdrant Vector Store** 節點沒有像 Pinecone 一樣的自動清空開關。若您的手冊、菜單或 FAQ 內容有更新，想先清空舊向量再重新上傳（避免新舊版本混在一起），請回到 Cluster 頁面右側 **`Access the Cluster`** ➔ **`Manage Collections`** ➔ 左側 **`Console`**，執行刪除所有資料點的指令（以 `handbook` 為例）：
 
 ```http
 POST collections/handbook/points/delete
@@ -139,7 +140,7 @@ POST collections/handbook/points/delete
 | :--- | :--- | :--- |
 | **400 Bad Request / Vector dimension error** | Collection 維度 ≠ Embedding 輸出維度 | 確認 Embedding 節點選 `models/gemini-embedding-001`，並確認 Collection 的 `size` 為 `3072`（建錯須刪除 Collection 重建） |
 | **Index required but not found for "metadata.素食"** | Qdrant Cloud Strict Mode 要求過濾欄位須先建索引 | 在 Console 執行 `PUT collections/menu/index` 建立 `metadata.素食` 的 `keyword` Payload Index |
-| **Collection 下拉選單是空的或連線逾時** | 憑證 URL / API Key 錯誤，或免費叢集因 7 天未用而休眠 | 檢查 Qdrant URL（結尾勿加 `/`）與 API Key，或登入 Qdrant Cloud 控制台喚醒休眠中的 Cluster |
+| **Collection 下拉選單是空的或連線逾時** | 憑證 URL 缺少 `:6333`、API Key 錯誤，或免費叢集因 7 天未用而休眠 | 確認 Qdrant URL 已在 Endpoint 結尾補上 `:6333`（結尾勿加 `/`）與 API Key 正確，或登入 Qdrant Cloud 控制台喚醒休眠中的 Cluster |
 | **AI 回答「找不到相關資料」** | 該 Collection 還沒寫入資料 | 先執行範例中的「建立知識庫／上架」表單流程 |
-| **同一份文件重複出現好幾次** | 重複上傳且未先清空舊資料 | 先在 Qdrant Console 執行 `POST collections/{集合名稱}/points/delete`（Body `{"filter": {}}`）後再重新上傳 |
-| **忘記 API Key** | 建立時未保存 | 登入 Qdrant Cloud ➔ 左側 **Access** 重新產生一組 API Key 並更新 n8n 憑證 |
+| **同一份文件重複出現好幾次** | 重複上傳且未先清空舊資料 | 先到 **Manage Collections** ➔ **`Console`** 執行 `POST collections/{集合名稱}/points/delete`（Body `{"filter": {}}`）後再重新上傳 |
+| **忘記 API Key** | 建立時未保存 | 在 Cluster 頁面上方 **`API Keys`** 分頁（或左側 **`Access Management`**）重新產生一組 API Key 並更新 n8n 憑證 |

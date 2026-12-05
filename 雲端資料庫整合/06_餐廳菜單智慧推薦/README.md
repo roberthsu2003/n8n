@@ -19,7 +19,7 @@
 
 1. **Qdrant 與 Gemini**：參考 [Qdrant Cloud 設定指南](../Qdrant設定/README.md) 與 [Gemini 與 Gmail 憑證設定](../Gemini與Gmail憑證/README.md)（若使用本機 Docker，請看 [🐳 Qdrant Docker 安裝指南](../Qdrant_Docker設定/README.md)）。
 2. **建立 `menu` Collection 與 Payload Index（必做！）**：
-   在 Qdrant Cloud（或本機 Dashboard）的 **Console** 執行以下指令（`size: 3072` 對應 `models/gemini-embedding-001`）：
+   在 Qdrant Cloud Cluster 頁面右側點選 **Manage Collections** ➔ 左側 **Console**（或本機 Dashboard 的 **Console**）執行以下指令（`size: 3072` 對應 `models/gemini-embedding-001`）：
    ```http
    PUT collections/menu
    {
@@ -37,8 +37,8 @@
    ```
    > ⚠️ **Qdrant Cloud 預設啟用 Strict Mode**：一定要建立 `metadata.素食` 的 `keyword` Payload Index，否則使用 `search_vegetarian_menu` 過濾查詢時會報錯 `Index required but not found`。
 3. **匯入工作流**：匯入 [`餐廳菜單智慧推薦.json`](./餐廳菜單智慧推薦.json)，Qdrant 節點選 **Qdrant** 憑證，Gemini 相關節點選 **Google Gemini** 憑證。
-4. **菜單上架**：點兩下「上傳菜單 CSV」➔ **Test step**，上傳 [`巷弄食堂菜單.csv`](./巷弄食堂菜單.csv)。到 Qdrant 控制台 ➔ **Collections** ➔ `menu`，應該可以看到 **40 筆**（Points）。
-4. **開始點餐**：按 **Open chat**，試試：
+4. **菜單上架**：點兩下「上傳菜單 CSV」➔ **Test step**，上傳 [`巷弄食堂菜單.csv`](./巷弄食堂菜單.csv)。到 Cluster Dashboard 左側 **Collections** ➔ `menu`，應該可以看到 **40 筆**（Points）。
+5. **開始點餐**：按 **Open chat**，試試：
 
 | 客人說 | 預期 |
 | :--- | :--- |

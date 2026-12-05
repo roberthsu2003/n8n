@@ -98,7 +98,7 @@
 #### 🔷 12. [Qdrant Cloud 向量資料庫註冊與連線設定 (免信用卡)](../雲端資料庫整合/Qdrant設定/README.md)
 **重點內容**：
 - Qdrant Cloud 官方免費叢集申請（Free Tier，免信用卡）
-- 取得 Cluster URL 與 API Key
+- 取得 Cluster Endpoint 與 API Key
 - 建立 3072 維（支援免費 Google `gemini-embedding-001`）的 Collection 與 Payload Index
 - 在 n8n 中串接 Qdrant Vector Store 節點進行 AI 語意檢索（若想在本機自架，另提供 [🐳 Qdrant Docker 地端安裝指南](../雲端資料庫整合/Qdrant_Docker設定/README.md)）
 
