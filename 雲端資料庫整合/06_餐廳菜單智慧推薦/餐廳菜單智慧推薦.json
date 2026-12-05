@@ -3,7 +3,7 @@
   "nodes": [
     {
       "parameters": {
-        "content": "## 🍜 範例 06：餐廳菜單智慧推薦\n\n**流程 A：菜單上架**\n上傳 CSV ➔ 每道菜變成一筆文件，並附上 **Metadata**（分類、價格、辣度、素食、過敏原）➔ 存進 Pinecone（namespace: `menu`）\n\n**流程 B：點餐推薦**\nAI 有兩個工具：\n- `search_menu`：搜尋全部菜單\n- `search_vegetarian_menu`：搜尋素食菜單（用 Metadata Filter `素食 = 是` 先過濾）\n\n試試看：「我不吃辣，想吃素，預算 250 有什麼推薦？」「天氣好冷想吃熱的」「我對花生過敏」",
+        "content": "## 🍜 範例 06：餐廳菜單智慧推薦\n\n**流程 A：菜單上架**\n上傳 CSV ➔ 每道菜變成一筆文件，並附上 **Metadata**（分類、價格、辣度、素食、過敏原）➔ 存進 Qdrant（Collection: `menu`）\n\n**流程 B：點餐推薦**\nAI 有兩個工具：\n- `search_menu`：搜尋全部菜單\n- `search_vegetarian_menu`：搜尋素食菜單（用 Search Filter JSON `metadata.素食 = 是` 先過濾，需先在 Qdrant 建立 Payload Index）\n\n試試看：「我不吃辣，想吃素，預算 250 有什麼推薦？」「天氣好冷想吃熱的」「我對花生過敏」",
         "height": 440,
         "width": 600
       },
@@ -51,7 +51,7 @@
     {
       "parameters": {
         "formTitle": "📤 上傳菜單",
-        "formDescription": "上傳巷弄食堂菜單.csv，系統會清空舊菜單後重新上架。",
+        "formDescription": "上傳巷弄食堂菜單.csv，系統會將 40 道菜轉為向量寫入 Qdrant（重複上架前請先清空 menu 集合）。",
         "formFields": {
           "values": [
             {
@@ -95,20 +95,19 @@
     {
       "parameters": {
         "mode": "insert",
-        "pineconeIndex": {
+        "qdrantCollection": {
           "__rl": true,
-          "value": "n8n-course",
+          "value": "menu",
           "mode": "list",
-          "cachedResultName": "n8n-course"
+          "cachedResultName": "menu"
         },
         "options": {
-          "pineconeNamespace": "menu",
-          "clearNamespace": true
+          "collectionConfig": "{\n  \"vectors\": {\n    \"size\": 3072,\n    \"distance\": \"Cosine\"\n  }\n}"
         }
       },
       "id": "0cc59604-0f7d-5404-987b-ed47c31a58aa",
-      "name": "寫入 Pinecone",
-      "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+      "name": "寫入 Qdrant",
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
       "typeVersion": 1.3,
       "position": [
         460,
@@ -238,20 +237,18 @@
       "parameters": {
         "mode": "retrieve-as-tool",
         "toolDescription": "搜尋巷弄食堂的全部菜單，輸入客人想吃的口味或描述，例如「熱湯」「下飯的肉類」。",
-        "pineconeIndex": {
+        "qdrantCollection": {
           "__rl": true,
-          "value": "n8n-course",
+          "value": "menu",
           "mode": "list",
-          "cachedResultName": "n8n-course"
+          "cachedResultName": "menu"
         },
         "topK": 8,
-        "options": {
-          "pineconeNamespace": "menu"
-        }
+        "options": {}
       },
       "id": "50760717-ca66-5a36-b95a-4f4db01c01e1",
       "name": "search_menu",
-      "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
       "typeVersion": 1.3,
       "position": [
         420,
@@ -262,28 +259,20 @@
       "parameters": {
         "mode": "retrieve-as-tool",
         "toolDescription": "只搜尋巷弄食堂的素食菜色（包含全素與蛋奶素）。客人吃素時使用。",
-        "pineconeIndex": {
+        "qdrantCollection": {
           "__rl": true,
-          "value": "n8n-course",
+          "value": "menu",
           "mode": "list",
-          "cachedResultName": "n8n-course"
+          "cachedResultName": "menu"
         },
         "topK": 8,
         "options": {
-          "pineconeNamespace": "menu",
-          "metadata": {
-            "metadataValues": [
-              {
-                "name": "素食",
-                "value": "是"
-              }
-            ]
-          }
+          "searchFilterJson": "{\n  \"must\": [\n    {\n      \"key\": \"metadata.素食\",\n      \"match\": {\n        \"value\": \"是\"\n      }\n    }\n  ]\n}"
         }
       },
       "id": "717a791c-1ef7-52c8-a9a2-99a4e2de7c3a",
       "name": "search_vegetarian_menu",
-      "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
       "typeVersion": 1.3,
       "position": [
         700,
@@ -321,7 +310,7 @@
       "main": [
         [
           {
-            "node": "寫入 Pinecone",
+            "node": "寫入 Qdrant",
             "type": "main",
             "index": 0
           }
@@ -332,7 +321,7 @@
       "ai_embedding": [
         [
           {
-            "node": "寫入 Pinecone",
+            "node": "寫入 Qdrant",
             "type": "ai_embedding",
             "index": 0
           }
@@ -343,7 +332,7 @@
       "ai_document": [
         [
           {
-            "node": "寫入 Pinecone",
+            "node": "寫入 Qdrant",
             "type": "ai_document",
             "index": 0
           }

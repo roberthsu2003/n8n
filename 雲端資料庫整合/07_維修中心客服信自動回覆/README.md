@@ -1,10 +1,10 @@
 # 範例 07：維修中心客服信自動回覆（總結範例）
 
-「快修通 3C 維修中心」每天收到幾十封客服信，問的大多是一樣的事：換螢幕多少錢、送修要多久、手機泡水怎麼辦。本範例讓 n8n 自動讀取客服信，AI 到 **Pinecone** 查 FAQ 寫好回覆，存成 **Gmail 草稿**給客服人員審核後再寄出，同時在 **Supabase** 建立一張客服工單，主管可以隨時統計各類問題的數量。
+「快修通 3C 維修中心」每天收到幾十封客服信，問的大多是一樣的事：換螢幕多少錢、送修要多久、手機泡水怎麼辦。本範例讓 n8n 自動讀取客服信，AI 到 **Qdrant Cloud** 查 FAQ 寫好回覆，存成 **Gmail 草稿**給客服人員審核後再寄出，同時在 **Supabase** 建立一張客服工單，主管可以隨時統計各類問題的數量。
 
 這是本章的總結範例，**兩種資料庫各司其職**：
 
-| | 🌲 Pinecone | 🐘 Supabase |
+| | 🔷 Qdrant | 🐘 Supabase |
 | :--- | :--- | :--- |
 | 存什麼 | FAQ 文件切塊 | 客服工單（誰、什麼問題、處理狀態） |
 | 用來 | 找出能回答客人問題的段落 | 記錄、統計、追蹤進度 |
@@ -25,16 +25,17 @@
 ## ⚙️ 使用前準備
 
 1. **建立工單資料表**：Supabase ➔ **SQL Editor**，執行 [`setup.sql`](./setup.sql)。
-2. **憑證**：需要 **Supabase Postgres**、**Pinecone**、**Google Gemini**、**Gmail** 四種憑證（見 [Supabase 設定](../Supabase設定/README.md)、[Pinecone 設定](../Pinecone設定/README.md)、[Gemini 與 Gmail 憑證](../Gemini與Gmail憑證/README.md)）。
-3. **匯入工作流**：匯入 [`維修中心客服信自動回覆.json`](./維修中心客服信自動回覆.json)，逐一選擇憑證。
-4. **建立 FAQ 知識庫**：點兩下「上傳維修 FAQ」➔ **Test step**，上傳 [`快修通維修服務FAQ.md`](./快修通維修服務FAQ.md)。
-5. **寄測試信**：依照 [`測試信件範例.md`](./測試信件範例.md)，用另一個信箱寄信給 n8n 綁定的 Gmail。
-6. **測試**：
+2. **憑證**：需要 **Supabase Postgres**、**Qdrant**、**Google Gemini**、**Gmail** 四種憑證（見 [Supabase 設定](../Supabase設定/README.md)、[Qdrant Cloud 設定](../Qdrant設定/README.md)、[Gemini 與 Gmail 憑證](../Gemini與Gmail憑證/README.md)；若想使用本機 Qdrant 亦可參考 [Qdrant Docker 安裝指南](../Qdrant_Docker設定/README.md)）。
+3. **建立 `repair-faq` Collection**：確認已在 Qdrant 建立 `repair-faq`（`size: 3072`、`distance: "Cosine"`）。
+4. **匯入工作流**：匯入 [`維修中心客服信自動回覆.json`](./維修中心客服信自動回覆.json)，逐一選擇憑證。
+5. **建立 FAQ 知識庫**：點兩下「上傳維修 FAQ」➔ **Test step**，上傳 [`快修通維修服務FAQ.md`](./快修通維修服務FAQ.md)。
+6. **寄測試信**：依照 [`測試信件範例.md`](./測試信件範例.md)，用另一個信箱寄信給 n8n 綁定的 Gmail。
+7. **測試**：
    - 點兩下「收到客服信」➔ **Fetch Test Event** 抓取最新的信，再按 **Execute workflow**。
    - 到 Gmail **草稿**查看 AI 寫的回覆。
    - 到 Supabase **Table Editor** ➔ `維修工單` 查看新工單。
    - 到 SQL Editor 執行 `SELECT * FROM 維修工單統計;` 看各分類統計。
-7. **正式啟用**：切換為 **Active**，之後每分鐘自動處理新信件。
+8. **正式啟用**：切換為 **Active**，之後每分鐘自動處理新信件。
 
 > ⚠️ **Gemini 免費額度**：每封信會呼叫 Gemini 數次（判斷、查詢、生成），一次寄很多封測試信可能遇到 `429 Too Many Requests`，請一封一封測試。
 
@@ -55,7 +56,7 @@
 ```mermaid
 graph LR
     subgraph 流程A[流程 A：建立 FAQ 知識庫]
-        F[上傳維修 FAQ<br/>Form] --> P1[寫入 Pinecone<br/>namespace: repair-faq]
+        F[上傳維修 FAQ<br/>Form] --> P1[寫入 Qdrant<br/>Collection: repair-faq]
     end
     subgraph 流程B[流程 B：自動處理客服信]
         G[收到客服信<br/>Gmail Trigger] --> T[整理信件<br/>Set]
@@ -64,7 +65,7 @@ graph LR
         D --> K[建立客服工單<br/>Postgres Upsert]
         K --> R[標記為已讀<br/>Gmail]
         LLM[Gemini] -.-> A
-        TOOL[search_repair_faq<br/>Pinecone] -.-> A
+        TOOL[search_repair_faq<br/>Qdrant] -.-> A
         OP[輸出格式<br/>Structured Output Parser] -.-> A
     end
 ```
@@ -72,7 +73,7 @@ graph LR
 ### 節點說明
 
 #### 流程 A：建立 FAQ 知識庫
-和 [範例 05](../05_公司員工手冊問答機器人/README.md) 相同：Form 上傳 ➔ Default Data Loader（Text）➔ Text Splitter（Chunk Size `600`、Overlap `100`、Markdown）➔ Gemini Embeddings ➔ Pinecone（namespace `repair-faq`，Clear Namespace）。
+和 [範例 05](../05_公司員工手冊問答機器人/README.md) 相同：Form 上傳 ➔ Default Data Loader（Text）➔ Text Splitter（Chunk Size `600`、Overlap `100`、Markdown）➔ Gemini Embeddings（`models/gemini-embedding-001`，3072 維）➔ Qdrant（Collection `repair-faq`）。更新 FAQ 前可先在 Qdrant Console 執行 `POST collections/repair-faq/points/delete`（`{"filter": {}}`）清空舊資料。
 
 #### 流程 B：自動處理客服信
 
@@ -110,8 +111,8 @@ graph LR
 }
 ```
 
-**5. search_repair_faq**（Pinecone：Retrieve Documents (As Tool)）
-- Namespace：`repair-faq`，Limit：`5`
+**5. search_repair_faq**（Qdrant Vector Store：Retrieve Documents (As Tool)）
+- Qdrant Collection：`repair-faq`，Limit：`5`
 
 **6. 建立回覆草稿**（Gmail：Draft ➔ Create）
 | 設定 | 值 |

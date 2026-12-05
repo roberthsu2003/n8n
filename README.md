@@ -47,7 +47,7 @@
 * ⭐ **一鍵容器化整合推薦**：[n8n + ngrok 雙容器方案 (快速開發測試)](./n8n_ngrok/README.md) ｜ [n8n + Cloudflare 雙容器方案 (自訂網域生產級)](./n8n_cloudflare/README.md)
 * 💬 **通訊軟體開發者註冊**：[LINE Developers 註冊與 Messaging API 設定](./line設定/README.md) ｜ [Telegram BotFather 機器人申請與憑證設定](./通訊軟體整合/Telegram/README.md#telegram-setup)
 * ☁️ **Google 雲端平台註冊**：[Google Cloud Platform (GCP) 專案建立與 API 啟用](./google_cloud設定/README.md) ｜ [OAuth 2.0 開放授權概念解析](./OAuth/README.md)
-* 🗄️ **雲端資料庫平台註冊**：[Supabase 雲端資料庫註冊與連線設定 (免信用卡)](./雲端資料庫整合/Supabase設定/README.md) ｜ [Pinecone 向量資料庫註冊與索引設定 (免信用卡)](./雲端資料庫整合/Pinecone設定/README.md)
+* 🗄️ **雲端資料庫平台註冊**：[Supabase 雲端資料庫註冊與連線設定 (免信用卡)](./雲端資料庫整合/Supabase設定/README.md) ｜ [Qdrant Cloud 向量資料庫註冊與連線設定 (免信用卡)](./雲端資料庫整合/Qdrant設定/README.md) ｜ [Qdrant Docker 地端安裝指南](./雲端資料庫整合/Qdrant_Docker設定/README.md)
 * 🤖 **AI 助手與模型註冊**：[NVIDIA NIM 微服務模型串接](./nvidia_nim/README.md) ｜ [OpenRouter 多模型聚合平台 (資安合規)](./openrouter/README.md) ｜ [n8n Chat Hub 企業級對話中心](./chat_hub/README.md) ｜ [n8n MCP 協議設定 (Claude / OpenAI / Gemini)](./n8n_mcp/README.md) ｜ [Ollama 本機模型整合](./ollama安裝/README.md)
 * 🛡️ **資料維運與備份**：[n8n 資料備份與還原指南](./n8n的備份方式/README.md)
 
@@ -106,15 +106,15 @@
 
 ---
 
-### 🗄️ 7. [雲端資料庫整合：Supabase & Pinecone](./雲端資料庫整合/README.md)
-七個生活化情境範例，皆附自動產生的測試資料，提供**完全免綁信用卡方案**：
+### 🗄️ 7. [雲端資料庫整合：Supabase & Qdrant](./雲端資料庫整合/README.md)
+七個生活化情境範例（皆附自動產生的測試資料），提供**完全免綁信用卡方案**，並附 **Qdrant Docker 地端安裝指南**：
 1. **社團活動報名系統**：Supabase 節點免寫 SQL 完成 CRUD，View 即時計算剩餘名額、防重複報名
 2. **早餐店每日營收日報**：Postgres 參數化查詢、`JOIN` / `GROUP BY` 統計，每天自動寄出 HTML 日報
 3. **圖書館逾期還書提醒**：日期運算與 `json_agg`，一人一封提醒信並回寫狀態防止重複寄送
 4. **網拍小賣家 AI 資料助理**：AI Agent + Postgres Tool 自己寫 SQL 回答問題，唯讀帳號保護資料
-5. **公司員工手冊問答機器人**：Pinecone RAG 入門，切塊、Gemini Embedding 與 Namespace
-6. **餐廳菜單智慧推薦**：CSV 每列向量化，Metadata Filter 精準篩選素食、辣度與過敏原
-7. **維修中心客服信自動回覆**：Gmail 讀信 ➔ Pinecone 查 FAQ ➔ 建立回覆草稿 ➔ Supabase 記錄工單
+5. **公司員工手冊問答機器人**：Qdrant Cloud RAG 入門，切塊、免費 `gemini-embedding-001` 與 Collection
+6. **餐廳菜單智慧推薦**：CSV 每列向量化，Payload Index & Search Filter JSON 精準篩選素食、辣度與過敏原
+7. **維修中心客服信自動回覆**：Gmail 讀信 ➔ Qdrant 查 FAQ ➔ 建立回覆草稿 ➔ Supabase 記錄工單
 
 ---
 

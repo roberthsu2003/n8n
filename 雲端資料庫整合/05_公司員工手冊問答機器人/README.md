@@ -1,27 +1,27 @@
 # 範例 05：公司員工手冊問答機器人
 
-新人到職第一週，總有問不完的問題：「特休有幾天？」「加班費怎麼算？」「出差住宿上限多少？」HR 每天回答一樣的問題，員工手冊又厚到沒人想翻。本範例把員工手冊放進 **Pinecone 向量資料庫**，做一個 HR 問答機器人，員工用自己的話提問，AI 就會從手冊裡找到相關段落並回答，還會註明依據哪一章。
+新人到職第一週，總有問不完的問題：「特休有幾天？」「加班費怎麼算？」「出差住宿上限多少？」HR 每天回答一樣的問題，員工手冊又厚到沒人想翻。本範例把員工手冊放進 **Qdrant Cloud 向量資料庫**，做一個 HR 問答機器人，員工用自己的話提問，AI 就會從手冊裡找到相關段落並回答，還會註明依據哪一章。
 
 這是本章第一個**向量資料庫（RAG）**範例。
 
 ### 🎯 本範例功能
 
-- ✅ **上傳就建立知識庫**：用表單上傳手冊檔案，自動切塊、轉向量、存入 Pinecone
+- ✅ **上傳就建立知識庫**：用表單上傳手冊檔案，自動切塊、轉向量、存入 Qdrant
 - ✅ **語意搜尋**：問「年假」也找得到寫著「特別休假」的段落
 - ✅ **只根據手冊回答**：找不到就引導員工詢問 HR，不亂編
 - ✅ **註明出處**：每個回答最後標示依據的章節
-- ✅ **可重複上傳**：手冊改版時重新上傳，舊資料自動清空
+- ✅ **可於 Console 檢視與重建**：手冊改版時在 Qdrant Console 清空 `handbook` 集合後即可重新上傳，也能直接瀏覽切塊內容與 Metadata
 
 ---
 
 ## ⚙️ 使用前準備
 
-1. **建立 Pinecone Index**：依照 [Pinecone 設定指南](../Pinecone設定/README.md) 建立 `n8n-course`（3072 維、cosine）並建立憑證。
+1. **建立 Qdrant Collection**：依照 [Qdrant Cloud 設定指南](../Qdrant設定/README.md) 建立 `handbook`（`size: 3072`、`distance: "Cosine"`）並建立憑證（若想自架本機版，也可改看 [🐳 Qdrant Docker 地端安裝指南](../Qdrant_Docker設定/README.md)）。
 2. **建立 Gemini 憑證**：參考 [Gemini 與 Gmail 憑證設定](../Gemini與Gmail憑證/README.md)。
-3. **匯入工作流**：匯入 [`公司員工手冊問答機器人.json`](./公司員工手冊問答機器人.json)，Pinecone 節點選 **Pinecone** 憑證，Gemini 相關節點選 **Google Gemini** 憑證。
+3. **匯入工作流**：匯入 [`公司員工手冊問答機器人.json`](./公司員工手冊問答機器人.json)，Qdrant 節點選 **Qdrant** 憑證，Gemini 相關節點選 **Google Gemini** 憑證。
 4. **建立知識庫**：
    - 點兩下「上傳員工手冊」➔ **Test step**，在開啟的表單上傳 [`星橋數位員工手冊.md`](./星橋數位員工手冊.md)。
-   - 執行完成後到 Pinecone 控制台 ➔ Index `n8n-course` ➔ **Browser**，切換 namespace `handbook`，應該看到約 10 筆向量（實際筆數依切塊結果而定）。
+   - 執行完成後到 Qdrant Cloud 控制台 ➔ **Collections** ➔ `handbook`，應該看到約 10 筆向量（實際筆數依切塊結果而定），點開每筆 Point 就能看到切出來的段落文字與 `metadata`。
 5. **開始提問**：按 **Open chat**，試試：
 
 | 問題 | 預期回答重點 |
@@ -33,7 +33,7 @@
 | 可以用自己的 ChatGPT 整理客戶資料嗎？ | 不行，請使用公司企業版 AI 工具 |
 | 公司有提供員工宿舍嗎？ | 手冊沒有提到，請洽 HR |
 
-> 💡 在 AI Agent 的執行紀錄裡點開 `search_handbook`，可以看到 Pinecone 找回來的 5 段原文和相似度分數，這是理解向量搜尋最好的方式。
+> 💡 在 AI Agent 的執行紀錄裡點開 `search_handbook`，可以看到 Qdrant 找回來的 5 段原文和相似度分數，這是理解向量搜尋最好的方式。
 
 ---
 
@@ -63,7 +63,7 @@ graph TB
     subgraph A["流程 A：建立知識庫（做一次）"]
         A1[📄 員工手冊] --> A2[✂️ 切成約 800 字的小段]
         A2 --> A3[🔢 Gemini Embedding<br/>每段變成 3072 個數字]
-        A3 --> A4[(🌲 Pinecone<br/>namespace: handbook)]
+        A3 --> A4[(🔷 Qdrant<br/>Collection: handbook)]
     end
     subgraph B["流程 B：問答（每次提問）"]
         B1[❓ 特休有幾天？] --> B2[🔢 問題也變成向量]
@@ -84,7 +84,7 @@ graph TB
 ```mermaid
 graph LR
     subgraph 流程A[流程 A：建立知識庫]
-        F[上傳員工手冊<br/>Form] --> P1[寫入 Pinecone<br/>Insert]
+        F[上傳員工手冊<br/>Form] --> P1[寫入 Qdrant<br/>Insert]
         E1[Gemini Embeddings] -.-> P1
         L[讀取文件內容<br/>Default Data Loader] -.-> P1
         S[切成小段<br/>Text Splitter] -.-> L
@@ -93,7 +93,7 @@ graph LR
         C[員工提問<br/>Chat] --> AG[HR 小幫手<br/>AI Agent]
         G[Gemini Chat Model] -.-> AG
         M[對話記憶] -.-> AG
-        T[search_handbook<br/>Pinecone 檢索工具] -.-> AG
+        T[search_handbook<br/>Qdrant 檢索工具] -.-> AG
         E2[Gemini Embeddings] -.-> T
     end
 ```
@@ -105,16 +105,17 @@ graph LR
 **1. 上傳員工手冊**（n8n Form Trigger）
 - 一個檔案欄位，接受 `.md`、`.txt`。
 
-**2. 寫入 Pinecone**（Pinecone Vector Store：Insert Documents）
+**2. 寫入 Qdrant**（Qdrant Vector Store：Insert Documents）
 | 設定 | 值 | 說明 |
 | :--- | :--- | :--- |
-| Pinecone Index | `n8n-course` | |
-| Options ➔ Pinecone Namespace | `handbook` | 和其他範例的資料分開 |
-| Options ➔ Clear Namespace | 開啟 | 寫入前先清空，重複上傳不會有重複資料 |
+| Qdrant Collection | `handbook` | 每個知識庫使用獨立 Collection |
+| Options ➔ Collection Config | `size: 3072`, `distance: "Cosine"` | 確保若由 n8n 自動建表時維度仍符合 `gemini-embedding-001` |
+
+> 💡 **手冊改版怎麼重新上傳？** Qdrant Vector Store 節點不會自動清空舊資料。重新上傳前，請先到 Qdrant Cloud（或本機 Dashboard）的 **Console** 執行 `POST collections/handbook/points/delete`（Body 填 `{"filter": {}}`）清空舊段落。
 
 **3. Gemini Embeddings（寫入）**
-- **Model**：`models/gemini-embedding-001`（3072 維）
-- ⚠️ 節點畫面上的提示寫著「預設模型 768 維」，那是舊模型 `text-embedding-004` 的說明，請以 Pinecone Index 設定的 **3072** 為準。
+- **Model**：`models/gemini-embedding-001`（免費額度可用，原生輸出 3072 維）
+- ⚠️ 節點畫面上的提示寫著「預設模型 768 維」，那是舊模型 `text-embedding-004` 的說明，請以 Qdrant Collection 設定的 **3072** 為準。
 
 **4. 讀取文件內容**（Default Data Loader）
 - **Type of Data**：Binary（上傳的檔案）
@@ -143,13 +144,12 @@ System Message 重點：
 
 **9. 對話記憶**（Simple Memory）：記住最近 6 輪，可以追問「那病假呢？」
 
-**10. search_handbook**（Pinecone Vector Store：Retrieve Documents (As Tool for AI Agent)）
+**10. search_handbook**（Qdrant Vector Store：Retrieve Documents (As Tool for AI Agent)）
 | 設定 | 值 |
 | :--- | :--- |
 | Description | 搜尋星橋數位科技的員工手冊，內容包含上班時間、請假、加班… |
-| Pinecone Index | `n8n-course` |
+| Qdrant Collection | `handbook` |
 | Limit | `5`（每次取回最相關的 5 段） |
-| Options ➔ Pinecone Namespace | `handbook` |
 
 > ⚠️ **工具節點請用英文命名**：AI 看到的工具名稱就是節點名稱，n8n 會把中文等特殊字元換成底線 `_`。如果有兩個中文名稱的工具，會變成同樣的 `_` 而互相衝突。
 
@@ -172,5 +172,5 @@ System Message 重點：
 
 **💡 進階應用**：
 - 把上傳表單換成 **Google Drive Trigger**，HR 更新雲端硬碟裡的手冊就自動重建知識庫
-- 再上傳一份「IT 常見問題」到另一個 namespace，給 AI 兩個工具，讓它自己判斷要查哪一份
+- 再上傳一份「IT 常見問題」到另一個 Collection，給 AI 兩個工具，讓它自己判斷要查哪一份
 - 調整 Chunk Size（例如 300 或 2000）比較回答品質，體驗切塊大小的影響

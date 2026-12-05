@@ -35,9 +35,9 @@
 | 節點 | 模型 | 說明 |
 | :--- | :--- | :--- |
 | **Google Gemini Chat Model** | `models/gemini-2.5-flash` | 速度快、免費額度充足。若下拉選單有更新的 Flash 版本也可以換用 |
-| **Embeddings Google Gemini** | `models/gemini-embedding-001` | 輸出 **3072 維**向量，對應 Pinecone Index 的 Dimension |
+| **Embeddings Google Gemini** | `models/gemini-embedding-001` | 輸出 **3072 維**向量，對應 Qdrant Collection 的向量維度（`size`） |
 
-> ⚠️ **Embedding 模型不要隨便更換**。寫入 Pinecone 和查詢時必須使用同一個模型，換了模型就要清空 Namespace 重新寫入。
+> ⚠️ **Embedding 模型不要隨便更換**。寫入 Qdrant 和查詢時必須使用同一個模型，換了模型就要清空 Collection 重新寫入。
 
 ---
 

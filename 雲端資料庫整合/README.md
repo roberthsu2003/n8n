@@ -1,6 +1,6 @@
 # 雲端資料庫整合
 
-歡迎來到 n8n 雲端資料庫整合教學！工作流執行完資料就消失了，想要「記住」報名名單、訂單、借閱紀錄，或讓 AI 讀懂公司文件，就需要資料庫。本章前半段使用 **Supabase（PostgreSQL）** 儲存與統計業務資料，後半段使用 **Pinecone 向量資料庫** 打造會查文件的 AI 助理。
+歡迎來到 n8n 雲端資料庫整合教學！工作流執行完資料就消失了，想要「記住」報名名單、訂單、借閱紀錄，或讓 AI 讀懂公司文件，就需要資料庫。本章前半段使用 **Supabase（PostgreSQL）** 儲存與統計業務資料，後半段使用 **Qdrant Cloud 向量資料庫**（並提供 **Qdrant Docker 地端自架**選項）搭配免費的 **`gemini-embedding-001`** 打造會查文件的 AI 助理。
 
 每個範例都是一個生活化的情境，並附上**自動產生的測試資料**（SQL 腳本、CSV、知識文件），不需要自己準備任何資料，匯入就能動手做。
 
@@ -13,8 +13,9 @@
 本章使用的服務都有免費方案，**不需要綁信用卡**：
 
 1. [🐘 Supabase 註冊與 n8n 連線設定](./Supabase設定/README.md)（範例 01～04、07）
-2. [🌲 Pinecone 註冊與 n8n 連線設定](./Pinecone設定/README.md)（範例 05～07）
+2. [🔷 Qdrant Cloud 註冊與 n8n 連線設定](./Qdrant設定/README.md)（範例 05～07）
 3. [🤖 Gemini 與 Gmail 憑證設定](./Gemini與Gmail憑證/README.md)（AI 與寄信）
+4. [🐳 Qdrant Docker 地端安裝與 n8n 連線指南（選讀）](./Qdrant_Docker設定/README.md)（想改用本機自架 Qdrant 時參考）
 
 ## 📚 範例導覽
 
@@ -26,9 +27,9 @@
 | 02 | 早餐店每日營收日報 | 🐘 Supabase | SQL JOIN／GROUP BY、參數化查詢、HTML 郵件 |
 | 03 | 圖書館逾期還書提醒 | 🐘 Supabase | 日期運算、json_agg、狀態回寫防重複 |
 | 04 | 網拍小賣家 AI 資料助理 | 🐘 Supabase | AI Agent + Postgres Tool、唯讀帳號 |
-| 05 | 公司員工手冊問答機器人 | 🌲 Pinecone | RAG、切塊、Embedding、Namespace |
-| 06 | 餐廳菜單智慧推薦 | 🌲 Pinecone | CSV 向量化、Metadata Filter |
-| 07 | 維修中心客服信自動回覆 | 🌲 + 🐘 | Gmail Trigger、結構化輸出、草稿審核、Upsert |
+| 05 | 公司員工手冊問答機器人 | 🔷 Qdrant | RAG、切塊、`gemini-embedding-001`、Collection |
+| 06 | 餐廳菜單智慧推薦 | 🔷 Qdrant | CSV 向量化、Payload Filter & Index |
+| 07 | 維修中心客服信自動回覆 | 🔷 + 🐘 | Gmail Trigger、結構化輸出、草稿審核、Upsert |
 
 ---
 
@@ -161,18 +162,18 @@
 
 ---
 
-## 第二部分：Pinecone 向量資料庫
+## 第二部分：Qdrant Cloud 向量資料庫
 
 ### 5. [範例：公司員工手冊問答機器人](./05_公司員工手冊問答機器人/README.md)
 
-把員工手冊放進 Pinecone，新人用自己的話問「年假有幾天？」「出差住宿可以報多少？」，AI 從手冊找到相關段落後回答，並註明依據的章節。
+把員工手冊放進 Qdrant Cloud，新人用自己的話問「年假有幾天？」「出差住宿可以報多少？」，AI 從手冊找到相關段落後回答，並註明依據的章節。
 
 **學習重點**：
 - RAG（檢索增強生成）的運作原理
 - 文件切塊（Chunk Size、Overlap、Markdown 切分）
-- Gemini Embedding 與 Pinecone Index 維度必須一致（3072）
-- Namespace 區隔不同知識庫，Clear Namespace 避免重複資料
-- Pinecone 檢索工具搭配 AI Agent，工具節點需用英文命名
+- 免費 `gemini-embedding-001` 與 Qdrant Collection 維度必須一致（`3072`、`Cosine`）
+- 用不同 Collection 區隔知識庫，並在 Qdrant Console 檢視與清空資料點
+- Qdrant 檢索工具搭配 AI Agent，工具節點需用英文命名
 
 <details>
 <summary>🤖 <strong>AI 賦能延伸實作（附 Prompt 提詞）</strong></summary>
@@ -184,7 +185,7 @@
 請幫我修改「05 公司員工手冊問答機器人」的流程 A（建立知識庫）：
 1. 新增 Google Drive Trigger 節點，監控「HR 文件」資料夾，事件為 File Updated 與 File Created，每 5 分鐘檢查一次。
 2. 串接 Google Drive 節點（Download file），下載觸發的檔案；若是 Google 文件，轉換為純文字（text/plain）格式下載。
-3. 將下載的檔案接到原本的「寫入 Pinecone」節點（namespace: handbook，Clear Namespace 開啟），沿用原本的 Data Loader、Text Splitter 與 Gemini Embeddings。
+3. 在寫入之前，先用 HTTP Request 節點（使用 Qdrant API 憑證）對 {你的 Qdrant URL}/collections/handbook/points/delete 送出 POST（Body: {"filter": {}}）清空舊資料，再透過 Merge 節點保留下載的檔案後接到原本的「寫入 Qdrant」節點（Collection: handbook），沿用原本的 Data Loader、Text Splitter 與 Gemini Embeddings（models/gemini-embedding-001）。
 4. 寫入完成後，用 Gmail 寄一封通知給 HR：「員工手冊知識庫已更新：檔名、更新時間、寫入段落數」。
 5. 保留原本的表單上傳流程作為備用。請幫我建立節點並完成連線！
 ```
@@ -194,12 +195,12 @@
 
 ### 6. [範例：餐廳菜單智慧推薦](./06_餐廳菜單智慧推薦/README.md)
 
-40 道菜的菜單 CSV 一鍵上架到 Pinecone，每道菜帶有價格、辣度、素食、過敏原標籤。客人說「不吃辣、吃素、預算 250」，AI 就能精準推薦並算好總價。
+40 道菜的菜單 CSV 一鍵上架到 Qdrant Cloud，每道菜帶有價格、辣度、素食、過敏原標籤。客人說「不吃辣、吃素、預算 250」，AI 就能精準推薦並算好總價。
 
 **學習重點**：
 - 把表格資料（CSV）的每一列轉成一筆向量
-- Default Data Loader 自訂文字內容與 Metadata
-- Metadata Filter：先精確篩選、再語意搜尋
+- Default Data Loader 自訂文字內容與 Metadata（存入 Qdrant `payload.metadata`）
+- Payload Index 與 Search Filter JSON：先精確篩選、再語意搜尋
 - 一個 AI Agent 搭配多個檢索工具
 - 在 System Prompt 中處理飲食限制與預算計算
 
@@ -211,14 +212,15 @@
 **可直接複製給 AI 的 Prompt 提詞**：
 ```text
 請幫我擴充「06 餐廳菜單智慧推薦」工作流程：
-1. 複製「search_vegetarian_menu」節點，命名為 search_mild_menu：
-   - Metadata Filter 改為 辣度 = 0。
+1. 我會先在 Qdrant Console 對 menu 集合建立 metadata.辣度 的 keyword Payload Index。
+2. 複製「search_vegetarian_menu」節點，命名為 search_mild_menu：
+   - Options ➔ Search Filter JSON 改為過濾 metadata.辣度 等於 "0"（{"must": [{"key": "metadata.辣度", "match": {"value": "0"}}]}）。
    - 工具描述：「只搜尋完全不辣的菜色，客人說不吃辣、怕辣、帶小孩時使用」。
    - 連接同一個 Gemini Embeddings 與 AI Agent。
-2. 新增一個 Postgres Tool 節點，命名為 save_order，讓 AI 在客人說「就點這些」時呼叫：
+3. 新增一個 Postgres Tool 節點，命名為 save_order，讓 AI 在客人說「就點這些」時呼叫：
    - 執行 INSERT INTO 點餐紀錄 (點了哪些菜, 總金額, 備註) VALUES ($1, $2, $3)，參數由 $fromAI 提供。
    - 我會先在 Supabase 建立「點餐紀錄」資料表（編號, 點了哪些菜 text, 總金額 int, 備註 text, 建立時間），名稱都是中文。
-3. 更新 AI Agent 的 System Message，說明兩個新工具的使用時機。
+4. 更新 AI Agent 的 System Message，說明兩個新工具的使用時機。
 請幫我建立節點、設定參數並完成連線！
 ```
 </details>
@@ -227,7 +229,7 @@
 
 ### 7. [範例：維修中心客服信自動回覆](./07_維修中心客服信自動回覆/README.md)
 
-本章總結範例。Gmail 收到客服信後，AI 查 Pinecone 的維修 FAQ 寫好回覆並存成草稿，同時在 Supabase 建立客服工單。Pinecone 負責「找答案」，Supabase 負責「記錄與統計」。
+本章總結範例。Gmail 收到客服信後，AI 查 Qdrant Cloud 的維修 FAQ 寫好回覆並存成草稿，同時在 Supabase 建立客服工單。Qdrant 負責「找答案」，Supabase 負責「記錄與統計」。
 
 **學習重點**：
 - Gmail Trigger 自動讀信、Gmail 建立草稿與標記已讀
@@ -253,6 +255,21 @@
 請幫我建立所需節點、設定表達式並完成連線！
 ```
 </details>
+
+---
+
+## 第三部分：Qdrant Docker 地端部署（選讀）
+
+### 🐳 [Qdrant Docker 地端安裝與 n8n 連線指南](./Qdrant_Docker設定/README.md)
+
+想把公司文件留在自己的電腦／內網，或擔心免費雲端叢集 7 天未活動會自動休眠？只要一條 Docker 指令就能在本機架設完全免費、不休眠的 Qdrant 向量資料庫，且**範例 05～07 工作流不用改任何節點，只需切換憑證就能無痛互通**！
+
+**學習重點**：
+- Qdrant Cloud 與 Qdrant Docker 的差異與選型建議
+- `docker run` 與 `Docker Compose` 啟動 Qdrant 容器與持久化 `qdrant_storage` 資料卷
+- 區分本機與 Docker 容器內的連線網址（`localhost` vs `host.docker.internal` vs `qdrant` 服務名稱）
+- 使用內建 Web Dashboard（`http://localhost:6333/dashboard`）檢視切塊結果與管理 Collection
+- Collection 快照備份（Snapshot）、升級與資料重置
 
 ---
 

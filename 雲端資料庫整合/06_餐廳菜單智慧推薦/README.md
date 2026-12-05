@@ -1,15 +1,15 @@
 # 範例 06：餐廳菜單智慧推薦
 
-客人走進餐廳最常說的是：「有什麼推薦？」「我不吃辣」「我吃素」「我對花生過敏」「兩個人預算 500」。本範例把「巷弄食堂」的 40 道菜放進 **Pinecone**，每道菜都帶有分類、價格、辣度、素食、過敏原等**標籤（Metadata）**，做出一個懂得看菜單的點餐小幫手。
+客人走進餐廳最常說的是：「有什麼推薦？」「我不吃辣」「我吃素」「我對花生過敏」「兩個人預算 500」。本範例把「巷弄食堂」的 40 道菜放進 **Qdrant Cloud**，每道菜都帶有分類、價格、辣度、素食、過敏原等**標籤（Metadata / Payload）**，做出一個懂得看菜單的點餐小幫手。
 
-上一個範例是把「一整份文件」切塊；這個範例學的是**把表格資料（CSV）的每一列變成一筆向量**，並用 **Metadata Filter** 先篩選再搜尋。
+上一個範例是把「一整份文件」切塊；這個範例學的是**把表格資料（CSV）的每一列變成一筆向量**，並用 **Qdrant Payload Filter（Search Filter JSON）** 先篩選再搜尋。
 
 ### 🎯 本範例功能
 
 - ✅ **CSV 一鍵上架**：上傳菜單 CSV，每道菜自動變成一筆向量
-- ✅ **Metadata 標籤**：分類、價格、辣度、素食、過敏原跟著每道菜存進 Pinecone
+- ✅ **Metadata 標籤**：分類、價格、辣度、素食、過敏原跟著每道菜存進 Qdrant Payload
 - ✅ **語意推薦**：「天氣好冷想吃熱的」也能找到鍋物和湯品
-- ✅ **Metadata Filter**：素食專用工具只會搜尋 `素食 = 是` 的菜
+- ✅ **Payload Filter**：素食專用工具只會搜尋 `metadata.素食 = "是"` 的菜
 - ✅ **預算計算**：AI 幫客人算總金額，不超過預算
 - ✅ **過敏提醒**：排除含過敏原的菜色
 
@@ -17,9 +17,27 @@
 
 ## ⚙️ 使用前準備
 
-1. **Pinecone 與 Gemini**：同 [範例 05](../05_公司員工手冊問答機器人/README.md)，共用 Index `n8n-course`。
-2. **匯入工作流**：匯入 [`餐廳菜單智慧推薦.json`](./餐廳菜單智慧推薦.json)，選擇 Pinecone 與 Gemini 憑證。
-3. **菜單上架**：點兩下「上傳菜單 CSV」➔ **Test step**，上傳 [`巷弄食堂菜單.csv`](./巷弄食堂菜單.csv)。到 Pinecone Browser 切換 namespace `menu`，應該有 **40 筆**。
+1. **Qdrant 與 Gemini**：參考 [Qdrant Cloud 設定指南](../Qdrant設定/README.md) 與 [Gemini 與 Gmail 憑證設定](../Gemini與Gmail憑證/README.md)（若使用本機 Docker，請看 [🐳 Qdrant Docker 安裝指南](../Qdrant_Docker設定/README.md)）。
+2. **建立 `menu` Collection 與 Payload Index（必做！）**：
+   在 Qdrant Cloud（或本機 Dashboard）的 **Console** 執行以下指令（`size: 3072` 對應 `models/gemini-embedding-001`）：
+   ```http
+   PUT collections/menu
+   {
+     "vectors": {
+       "size": 3072,
+       "distance": "Cosine"
+     }
+   }
+
+   PUT collections/menu/index
+   {
+     "field_name": "metadata.素食",
+     "field_schema": "keyword"
+   }
+   ```
+   > ⚠️ **Qdrant Cloud 預設啟用 Strict Mode**：一定要建立 `metadata.素食` 的 `keyword` Payload Index，否則使用 `search_vegetarian_menu` 過濾查詢時會報錯 `Index required but not found`。
+3. **匯入工作流**：匯入 [`餐廳菜單智慧推薦.json`](./餐廳菜單智慧推薦.json)，Qdrant 節點選 **Qdrant** 憑證，Gemini 相關節點選 **Google Gemini** 憑證。
+4. **菜單上架**：點兩下「上傳菜單 CSV」➔ **Test step**，上傳 [`巷弄食堂菜單.csv`](./巷弄食堂菜單.csv)。到 Qdrant 控制台 ➔ **Collections** ➔ `menu`，應該可以看到 **40 筆**（Points）。
 4. **開始點餐**：按 **Open chat**，試試：
 
 | 客人說 | 預期 |
@@ -52,29 +70,29 @@
 
 ---
 
-## 🏷️ Metadata 與 Metadata Filter
+## 🏷️ Metadata 與 Payload Filter
 
-每道菜存進 Pinecone 時，包含兩個部分：
+每道菜透過 n8n 的 Default Data Loader 存進 Qdrant 時，結構如下（Metadata 會自動包在 `payload.metadata` 裡面）：
 
 ```text
-┌───────────────────────────── 一筆向量 ─────────────────────────────┐
-│ 文字內容（轉成向量，用來做語意搜尋）                                    │
+┌───────────────────────────── 一筆 Qdrant Point ──────────────────────┐
+│ pageContent（轉成 3072 維向量，用來做語意搜尋）                           │
 │   菜名：番茄蔬菜燉飯                                                   │
 │   類別：主食  價格：190 元  辣度：0  素食：是  過敏原：乳製品             │
 │   介紹：新鮮番茄熬煮醬汁，加入櫛瓜、甜椒、蘑菇與帕瑪森起司，屬蛋奶素。       │
 ├────────────────────────────────────────────────────────────────────┤
-│ Metadata（不轉向量，用來精確篩選）                                      │
-│   編號: D05   菜名: 番茄蔬菜燉飯   類別: 主食   價格: 190            │
-│   辣度: 0   素食: 是   過敏原: 乳製品                               │
+│ payload.metadata（不轉向量，用來精確篩選）                              │
+│   編號: "D05"   菜名: "番茄蔬菜燉飯"   類別: "主食"   價格: "190"       │
+│   辣度: "0"   素食: "是"   過敏原: "乳製品"                            │
 └────────────────────────────────────────────────────────────────────┘
 ```
 
 | 搜尋方式 | 運作 | 適合 |
 | :--- | :--- | :--- |
 | **語意搜尋** | 比對「意思」有多接近 | 「想吃熱的」「下飯的」「清爽的」 |
-| **Metadata Filter** | 先用標籤**精確**篩選，再做語意搜尋 | 「一定要素食」這種不能出錯的條件 |
+| **Payload Filter** | 先用 `metadata.<欄位>` **精確**篩選，再做語意搜尋 | 「一定要素食」這種不能出錯的條件 |
 
-> 💡 為什麼素食要用 Filter？只靠語意搜尋，「素食」可能會找到「麻婆豆腐飯」（有豆腐，看起來很素），但它其實有豬絞肉。用 `素食 = 是` 先過濾，就保證不會推薦到葷食。
+> 💡 為什麼素食要用 Filter？只靠語意搜尋，「素食」可能會找到「麻婆豆腐飯」（有豆腐，看起來很素），但它其實有豬絞肉。用 `metadata.素食 = "是"` 先過濾，就保證不會推薦到葷食。且因為欄位在 `payload.metadata` 下，Qdrant 的過濾鍵名必須寫成 **`metadata.素食`**。
 
 ---
 
@@ -84,7 +102,7 @@
 graph LR
     subgraph 流程A[流程 A：菜單上架]
         F[上傳菜單 CSV<br/>Form] --> X[解析 CSV<br/>Extract from File]
-        X --> P1[寫入 Pinecone<br/>40 筆]
+        X --> P1[寫入 Qdrant<br/>40 筆]
         E1[Gemini Embeddings] -.-> P1
         L[每道菜一筆文件<br/>Default Data Loader<br/>+ Metadata] -.-> P1
     end
@@ -93,7 +111,7 @@ graph LR
         G[Gemini Chat Model] -.-> AG
         M[對話記憶] -.-> AG
         T1[search_menu<br/>全部菜單] -.-> AG
-        T2[search_vegetarian_menu<br/>Filter: 素食=是] -.-> AG
+        T2[search_vegetarian_menu<br/>Filter: metadata.素食=是] -.-> AG
         E2[Gemini Embeddings] -.-> T1
         E2 -.-> T2
     end
@@ -109,8 +127,10 @@ graph LR
 - **Input Binary Field**：`={{ Object.keys($binary)[0] }}`（自動抓上傳檔案的欄位名稱）
 - 輸出 40 筆資料，每筆是一道菜
 
-**3. 寫入 Pinecone**（Pinecone Vector Store：Insert Documents）
-- Namespace：`menu`，開啟 **Clear Namespace**
+**3. 寫入 Qdrant**（Qdrant Vector Store：Insert Documents）
+- Qdrant Collection：`menu`
+- **Options ➔ Collection Config**：設定 `size: 3072`、`distance: "Cosine"`（安全網）
+- 💡 重新上架菜單前，請先到 Qdrant Console 執行 `POST collections/menu/points/delete`（Body：`{"filter": {}}`）清空舊菜單，再重新上傳 CSV。
 
 **4. 每道菜一筆文件**（Default Data Loader）
 - **Type of Data**：JSON
@@ -128,7 +148,7 @@ graph LR
 - **Options ➔ Metadata**：`編號`、`菜名`、`類別`、`價格`、`辣度`、`素食`、`過敏原`（CSV 的欄位名稱直接當成 Metadata 名稱）
 - 每道菜不到 200 字，不需要額外切塊，一道菜剛好一筆向量
 
-**5. Gemini Embeddings（寫入）**：`models/gemini-embedding-001`
+**5. Gemini Embeddings（寫入）**：`models/gemini-embedding-001`（免費額度可用，原生輸出 3072 維）
 
 #### 流程 B：點餐推薦
 
@@ -141,12 +161,24 @@ System Message 重點：
 
 **7. Google Gemini Chat Model**：Temperature `0.5`（推薦語可以活潑一點）
 
-**8. search_menu**（Pinecone：Retrieve Documents (As Tool)）
-- Namespace：`menu`，Limit：`8`
+**8. search_menu**（Qdrant Vector Store：Retrieve Documents (As Tool)）
+- Qdrant Collection：`menu`，Limit：`8`
 
-**9. search_vegetarian_menu**（Pinecone：Retrieve Documents (As Tool)）
-- Namespace：`menu`，Limit：`8`
-- **Options ➔ Metadata Filter**：Name `素食`，Value `是`
+**9. search_vegetarian_menu**（Qdrant Vector Store：Retrieve Documents (As Tool)）
+- Qdrant Collection：`menu`，Limit：`8`
+- **Options ➔ Search Filter JSON**：
+  ```json
+  {
+    "must": [
+      {
+        "key": "metadata.素食",
+        "match": {
+          "value": "是"
+        }
+      }
+    ]
+  }
+  ```
 
 ---
 
@@ -164,6 +196,6 @@ System Message 重點：
 ---
 
 **💡 進階應用**：
-- 新增「不吃辣專用工具」：Metadata Filter `辣度 = 0`
+- 新增「不吃辣專用工具」：先替 `metadata.辣度` 建立 `keyword` Payload Index，再於 `Search Filter JSON` 設定 `metadata.辣度 = "0"`
 - 把菜單放到 Google Sheets，店家改價格後自動重新上架
 - 推薦完成後，用 Supabase 記錄客人點了什麼，累積「熱門推薦」資料

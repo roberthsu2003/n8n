@@ -95,12 +95,12 @@
 - 取得 Session Pooler IPv4 連線主機與 Port 6543
 - 在 n8n 中配置 Postgres / Supabase 憑證與 SSL 連線
 
-#### 🌲 12. [Pinecone 向量資料庫註冊與索引設定 (免信用卡)](../雲端資料庫整合/Pinecone設定/README.md)
+#### 🔷 12. [Qdrant Cloud 向量資料庫註冊與連線設定 (免信用卡)](../雲端資料庫整合/Qdrant設定/README.md)
 **重點內容**：
-- Pinecone 官方免費帳號註冊（Serverless Starter Plan，免信用卡）
-- 取得 API Key 與環境主機位置
-- 建立維度為 1536（支援 OpenAI `text-embedding-3-small`）的 Serverless 向量索引
-- 在 n8n 中串接 Pinecone Vector Store 節點進行 AI 語意檢索
+- Qdrant Cloud 官方免費叢集申請（Free Tier，免信用卡）
+- 取得 Cluster URL 與 API Key
+- 建立 3072 維（支援免費 Google `gemini-embedding-001`）的 Collection 與 Payload Index
+- 在 n8n 中串接 Qdrant Vector Store 節點進行 AI 語意檢索（若想在本機自架，另提供 [🐳 Qdrant Docker 地端安裝指南](../雲端資料庫整合/Qdrant_Docker設定/README.md)）
 
 ---
 

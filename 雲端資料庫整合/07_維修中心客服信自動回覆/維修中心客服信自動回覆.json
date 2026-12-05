@@ -3,7 +3,7 @@
   "nodes": [
     {
       "parameters": {
-        "content": "## 🔧 範例 07：維修中心客服信自動回覆（總結範例）\n\n**流程 A：建立 FAQ 知識庫** ➔ Pinecone（namespace: `repair-faq`）\n\n**流程 B：自動處理客服信**\n1. Gmail 收到主旨含「維修」的未讀信\n2. AI 查 Pinecone FAQ，判斷分類、緊急程度並寫回覆\n3. 在 Gmail **建立草稿**（不直接寄出，由真人審核）\n4. 在 Supabase 建立 / 更新客服工單\n5. 把信標記為已讀\n\n🐘 Supabase 負責「記錄與統計」，🌲 Pinecone 負責「找答案」。\n\n⚙️ 使用前：執行 `setup.sql`；先上傳 `快修通維修服務FAQ.md`；再依 `測試信件範例.md` 寄信測試。",
+        "content": "## 🔧 範例 07：維修中心客服信自動回覆（總結範例）\n\n**流程 A：建立 FAQ 知識庫** ➔ Qdrant（Collection: `repair-faq`）\n\n**流程 B：自動處理客服信**\n1. Gmail 收到主旨含「維修」的未讀信\n2. AI 查 Qdrant FAQ，判斷分類、緊急程度並寫回覆\n3. 在 Gmail **建立草稿**（不直接寄出，由真人審核）\n4. 在 Supabase 建立 / 更新客服工單\n5. 把信標記為已讀\n\n🐘 Supabase 負責「記錄與統計」，🔷 Qdrant 負責「找答案」。\n\n⚙️ 使用前：執行 `setup.sql`；確認 Qdrant 已建好 `repair-faq`（3072 維、Cosine）；先上傳 `快修通維修服務FAQ.md`；再依 `測試信件範例.md` 寄信測試。",
         "height": 500,
         "width": 620
       },
@@ -51,7 +51,7 @@
     {
       "parameters": {
         "formTitle": "📤 上傳維修 FAQ",
-        "formDescription": "上傳 .md 或 .txt 檔，系統會清空舊資料後重新建立 FAQ 知識庫。",
+        "formDescription": "上傳 .md 或 .txt 檔，系統會自動切塊並寫入 Qdrant FAQ 知識庫（重複上傳前請先清空 repair-faq 集合）。",
         "formFields": {
           "values": [
             {
@@ -81,20 +81,19 @@
     {
       "parameters": {
         "mode": "insert",
-        "pineconeIndex": {
+        "qdrantCollection": {
           "__rl": true,
-          "value": "n8n-course",
+          "value": "repair-faq",
           "mode": "list",
-          "cachedResultName": "n8n-course"
+          "cachedResultName": "repair-faq"
         },
         "options": {
-          "pineconeNamespace": "repair-faq",
-          "clearNamespace": true
+          "collectionConfig": "{\n  \"vectors\": {\n    \"size\": 3072,\n    \"distance\": \"Cosine\"\n  }\n}"
         }
       },
       "id": "4347a1f1-65e2-5c0a-8c95-c93e4d1f7c45",
-      "name": "寫入 Pinecone",
-      "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+      "name": "寫入 Qdrant",
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
       "typeVersion": 1.3,
       "position": [
         260,
@@ -271,20 +270,18 @@
       "parameters": {
         "mode": "retrieve-as-tool",
         "toolDescription": "搜尋快修通 3C 維修中心的常見問題 FAQ，內容包含營業時間、保固、送修流程、維修費用、故障排除。輸入要查詢的問題。",
-        "pineconeIndex": {
+        "qdrantCollection": {
           "__rl": true,
-          "value": "n8n-course",
+          "value": "repair-faq",
           "mode": "list",
-          "cachedResultName": "n8n-course"
+          "cachedResultName": "repair-faq"
         },
         "topK": 5,
-        "options": {
-          "pineconeNamespace": "repair-faq"
-        }
+        "options": {}
       },
       "id": "b5615f3a-ee16-5c96-972b-f79fe5ddeff3",
       "name": "search_repair_faq",
-      "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
       "typeVersion": 1.3,
       "position": [
         480,
@@ -473,7 +470,7 @@
       "main": [
         [
           {
-            "node": "寫入 Pinecone",
+            "node": "寫入 Qdrant",
             "type": "main",
             "index": 0
           }
@@ -484,7 +481,7 @@
       "ai_embedding": [
         [
           {
-            "node": "寫入 Pinecone",
+            "node": "寫入 Qdrant",
             "type": "ai_embedding",
             "index": 0
           }
@@ -495,7 +492,7 @@
       "ai_document": [
         [
           {
-            "node": "寫入 Pinecone",
+            "node": "寫入 Qdrant",
             "type": "ai_document",
             "index": 0
           }
