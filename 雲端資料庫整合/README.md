@@ -10,6 +10,8 @@
 
 ## 🔑 前置準備
 
+> ⚠️ **學習順序提醒**：學習本章後半段的**向量資料庫範例（05～07）**前，**必須先學習 [🤖 AI Agent 與 LLM 模型整合（AI_Agent）](../AI_Agent/README.md)**，先掌握 Chat Model、System Prompt、Memory、Tool 工具調用與 Structured Output Parser 等觀念。
+
 本章使用的服務都有免費方案，**不需要綁信用卡**：
 
 1. [🐘 Supabase 註冊與 n8n 連線設定](./Supabase設定/README.md)（範例 01～04、07）
@@ -163,6 +165,9 @@
 ---
 
 ## 第二部分：Qdrant Cloud 向量資料庫
+
+> ⚠️ **先修課程提醒**：在開始操作下方向量資料庫（RAG）範例（05～07）之前，**請務必先完成 [🤖 AI Agent 與 LLM 模型整合（AI_Agent）](../AI_Agent/README.md)** 章節！  
+> 後半段範例會直接運用到該章所教的 **LLM Chat Model**、**System Prompt**、**對話記憶（Memory）**、**AI Agent 工具調用（Tool）** 與 **Structured Output Parser（結構化輸出）** 等核心概念，再進一步將 Qdrant 向量資料庫掛載為 AI Agent 的檢索工具。
 
 ### 5. [範例：公司員工手冊問答機器人](./05_公司員工手冊問答機器人/README.md)
 

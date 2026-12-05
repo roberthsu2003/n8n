@@ -2,6 +2,8 @@
 
 本章後三個範例（05～07）使用 **Qdrant Cloud** 向量資料庫，讓 AI 能「依照意思」而不是「依照關鍵字」找資料。這份指南帶您完成：註冊免費帳號 ➔ 建立叢集 (Cluster) ➔ 建立集合 (Collection) 與索引 ➔ 在 n8n 建立憑證。約 5 分鐘，**免費、不用綁信用卡**。
 
+> ⚠️ **先修課程提醒**：在學習向量資料庫與 RAG 實作前，**必須先完成 [🤖 AI Agent 與 LLM 模型整合](../../AI_Agent/README.md)** 章節，熟悉 LLM Chat Model、System Prompt、Memory 與 Tool 工具調用觀念後再進行本章範例（05～07）。
+>
 > 💡 **想在本機自架 Qdrant？** 如果不想受限於雲端免費叢集 7 天未活動休眠的規則，或希望資料完全留在本機電腦，請改看 [🐳 Qdrant Docker 地端安裝與 n8n 連線指南](../Qdrant_Docker設定/README.md)。範例 05～07 只需切換憑證就能無痛互通！
 
 ---
