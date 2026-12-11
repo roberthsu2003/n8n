@@ -1,45 +1,65 @@
 <svg xmlns="http://www.w3.org/2000/svg"
-     viewBox="0 0 1100 320"
+     viewBox="0 0 1160 400"
      width="100%"
      height="100%"
      preserveAspectRatio="xMidYMid meet">
   <rect width="100%" height="100%" fill="#FFFFFF" />
   <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#4F46E5" />
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#9333EA" />
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" />
     </marker>
   </defs>
   <style>
-    .title { font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 20px; font-weight: 700; fill: #0F172A; }
-    .box-title { font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 16px; font-weight: 700; fill: #1E293B; }
-    .box-sub { font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 13px; fill: #475569; }
-    .label { font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 13px; font-weight: 700; fill: #4F46E5; }
+    .title { font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 21px; font-weight: 700; fill: #0F172A; }
+    .sub { font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 13px; fill: #475569; }
+    .btitle { font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 15.5px; font-weight: 700; fill: #0F172A; }
+    .bsub { font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 12.5px; fill: #475569; }
+    .tag { font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 12.5px; font-weight: 700; }
   </style>
 
-  <text x="550" y="38" text-anchor="middle" class="title">n8n 工作流連線 Qdrant 向量資料庫架構圖</text>
+  <text x="580" y="38" text-anchor="middle" class="title">n8n 連接 Qdrant 與 AI 服務的三大憑證（Credentials）架構</text>
+  <text x="580" y="64" text-anchor="middle" class="sub">只需在 n8n Credentials 畫面建立這 3 組免費憑證，即可執行所有 RAG 與向量資料庫實作</text>
 
-  <!-- 左方：n8n 工作流 -->
-  <rect x="60" y="80" width="380" height="190" rx="16" fill="#EEF2FF" stroke="#6366F1" stroke-width="2" />
-  <text x="250" y="118" text-anchor="middle" class="box-title">n8n 工作流（自動化引擎）</text>
-  <rect x="85" y="138" width="330" height="50" rx="8" fill="#FFFFFF" stroke="#A5B4FC" stroke-width="1.2" />
-  <text x="250" y="168" text-anchor="middle" class="box-sub">Qdrant Vector Store 節點（寫入 / 檢索）</text>
-  <rect x="85" y="200" width="330" height="50" rx="8" fill="#FFFFFF" stroke="#A5B4FC" stroke-width="1.2" />
-  <text x="250" y="230" text-anchor="middle" class="box-sub">Embeddings Google Gemini（3072 維）</text>
+  <!-- 左側：n8n -->
+  <rect x="40" y="102" width="300" height="254" rx="16" fill="#F8FAFC" stroke="#64748B" stroke-width="2" />
+  <text x="190" y="140" text-anchor="middle" class="btitle">n8n 工作流平台</text>
+  <text x="190" y="164" text-anchor="middle" class="bsub">Credentials（憑證管理中心）</text>
 
-  <!-- 中間箭頭 -->
-  <line x1="440" y1="175" x2="640" y2="175" stroke="#4F46E5" stroke-width="3" marker-end="url(#arrow)" />
-  <text x="540" y="156" text-anchor="middle" class="label">HTTPS（Port 6333）</text>
-  <text x="540" y="202" text-anchor="middle" class="box-sub">API 金鑰（API Key）驗證</text>
+  <rect x="64" y="186" width="252" height="44" rx="8" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.4" />
+  <text x="190" y="213" text-anchor="middle" class="bsub">憑證 1：Qdrant（Qdrant API）</text>
 
-  <!-- 右方：Qdrant -->
-  <rect x="650" y="80" width="390" height="190" rx="16" fill="#ECFDF5" stroke="#10B981" stroke-width="2" />
-  <text x="845" y="118" text-anchor="middle" class="box-title">Qdrant 叢集（雲端或 Docker 地端）</text>
-  <rect x="678" y="138" width="160" height="50" rx="8" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.2" />
-  <text x="758" y="168" text-anchor="middle" class="box-sub">handbook（員工手冊）</text>
-  <rect x="852" y="138" width="160" height="50" rx="8" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.2" />
-  <text x="932" y="168" text-anchor="middle" class="box-sub">menu（餐廳菜單）</text>
-  <rect x="678" y="200" width="160" height="50" rx="8" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.2" />
-  <text x="758" y="230" text-anchor="middle" class="box-sub">repair-faq（維修問答）</text>
-  <rect x="852" y="200" width="160" height="50" rx="8" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.2" />
-  <text x="932" y="230" text-anchor="middle" class="box-sub">credit-card（信用卡）</text>
+  <rect x="64" y="242" width="252" height="44" rx="8" fill="#FAF5FF" stroke="#9333EA" stroke-width="1.4" />
+  <text x="190" y="269" text-anchor="middle" class="bsub">憑證 2：Google Gemini</text>
+
+  <rect x="64" y="298" width="252" height="44" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.4" />
+  <text x="190" y="325" text-anchor="middle" class="bsub">憑證 3：OpenRouter API</text>
+
+  <!-- 連線箭頭 -->
+  <line x1="340" y1="146" x2="680" y2="146" stroke="#4F46E5" stroke-width="2.4" marker-end="url(#arrowBlue)" />
+  <text x="510" y="136" text-anchor="middle" class="tag" fill="#4F46E5">Endpoint（建議加 :6333）＋ API Key</text>
+
+  <line x1="340" y1="234" x2="680" y2="234" stroke="#9333EA" stroke-width="2.4" marker-end="url(#arrowPurple)" />
+  <text x="510" y="224" text-anchor="middle" class="tag" fill="#7E22CE">Gemini API Key（AIza...）</text>
+
+  <line x1="340" y1="322" x2="680" y2="322" stroke="#059669" stroke-width="2.4" marker-end="url(#arrowGreen)" />
+  <text x="510" y="312" text-anchor="middle" class="tag" fill="#047857">Base URL + sk-or-v1-... 金鑰</text>
+
+  <!-- 右側：三大雲端服務 -->
+  <rect x="684" y="102" width="436" height="82" rx="12" fill="#EEF2FF" stroke="#6366F1" stroke-width="2" />
+  <text x="708" y="134" class="btitle">1. Qdrant 向量資料庫（Cloud / Docker）</text>
+  <text x="708" y="158" class="bsub">儲存與檢索向量集合（例如 credit-card，3072 維 · Cosine）</text>
+
+  <rect x="684" y="196" width="436" height="82" rx="12" fill="#FAF5FF" stroke="#9333EA" stroke-width="2" />
+  <text x="708" y="228" class="btitle">2. Google Gemini 嵌入模型服務</text>
+  <text x="708" y="252" class="bsub">負責文字轉向量：models/gemini-embedding-001（免費 3072 維）</text>
+
+  <rect x="684" y="290" width="436" height="82" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="2" />
+  <text x="708" y="322" class="btitle">3. OpenRouter 聊天語言模型平台</text>
+  <text x="708" y="346" class="bsub">負責閱讀段落生成回答：meta-llama/llama-3.3-70b-instruct:free</text>
 </svg>
