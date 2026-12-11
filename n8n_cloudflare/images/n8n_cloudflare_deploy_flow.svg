@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1200 360"
+     width="100%"
+     height="100%"
+     preserveAspectRatio="xMidYMid meet">
+  <rect width="100%" height="100%" fill="#FFFFFF" />
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB" />
+    </marker>
+  </defs>
+  <style>
+    .title { font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 20px; font-weight: 700; fill: #0F172A; }
+    .sub { font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 13px; fill: #475569; }
+    .btitle { font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 15px; font-weight: 700; fill: #0F172A; }
+    .bsub { font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 12px; fill: #475569; }
+    .step { font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 12.5px; font-weight: 700; fill: #1D4ED8; }
+  </style>
+
+  <text x="600" y="38" text-anchor="middle" class="title">n8n ＋ Cloudflare Tunnel 設定檔與一鍵啟動關聯圖</text>
+  <text x="600" y="64" text-anchor="middle" class="sub">只需在 n8n-cloudflare/ 資料夾放好設定檔，執行腳本即可一次帶起雙容器與持久化資料卷</text>
+
+  <!-- 步驟 1: .env -->
+  <rect x="40" y="96" width="320" height="220" rx="14" fill="#FEFCE8" stroke="#CA8A04" stroke-width="2" />
+  <text x="200" y="128" text-anchor="middle" class="step" fill="#B45309">步驟 1｜.env 環境變數檔</text>
+  <rect x="64" y="148" width="272" height="44" rx="8" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.4" />
+  <text x="200" y="175" text-anchor="middle" class="bsub">DOMAIN=n8n.yourdomain.com</text>
+  <rect x="64" y="202" width="272" height="44" rx="8" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.4" />
+  <text x="200" y="229" text-anchor="middle" class="bsub">CLOUDFLARE_TUNNEL_TOKEN=eyJ...</text>
+  <rect x="64" y="256" width="272" height="44" rx="8" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.4" />
+  <text x="200" y="283" text-anchor="middle" class="bsub">N8N_ENCRYPTION_KEY（還原用）</text>
+
+  <!-- 箭頭 1 ➔ 2 -->
+  <line x1="360" y1="206" x2="420" y2="206" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arrow)" />
+  <text x="390" y="192" text-anchor="middle" class="bsub">注入</text>
+
+  <!-- 步驟 2: compose.yaml -->
+  <rect x="422" y="96" width="336" height="220" rx="14" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2" />
+  <text x="590" y="128" text-anchor="middle" class="step">步驟 2｜compose.yaml 容器編排</text>
+  <rect x="446" y="148" width="288" height="70" rx="8" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.4" />
+  <text x="590" y="176" text-anchor="middle" class="btitle">service: n8n</text>
+  <text x="590" y="198" text-anchor="middle" class="bsub">綁定 https://${DOMAIN} ＋ n8n_data</text>
+  <rect x="446" y="230" width="288" height="70" rx="8" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.4" />
+  <text x="590" y="258" text-anchor="middle" class="btitle">service: cloudflared</text>
+  <text x="590" y="280" text-anchor="middle" class="bsub">讀取 Token 連線 · network_mode: host</text>
+
+  <!-- 箭頭 2 ➔ 3 -->
+  <line x1="758" y1="206" x2="818" y2="206" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arrow)" />
+  <text x="788" y="192" text-anchor="middle" class="bsub">啟動</text>
+
+  <!-- 步驟 3: 一鍵腳本與服務上線 -->
+  <rect x="820" y="96" width="340" height="220" rx="14" fill="#ECFDF5" stroke="#10B981" stroke-width="2" />
+  <text x="990" y="128" text-anchor="middle" class="step" fill="#047857">步驟 3｜一鍵啟動與驗證</text>
+  <rect x="844" y="148" width="292" height="68" rx="8" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.4" />
+  <text x="990" y="176" text-anchor="middle" class="btitle">up.bat / up.sh（啟動）</text>
+  <text x="990" y="198" text-anchor="middle" class="bsub">執行 docker compose up -d</text>
+  <rect x="844" y="230" width="292" height="68" rx="8" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.4" />
+  <text x="990" y="258" text-anchor="middle" class="btitle">down.bat / down.sh（停止）</text>
+  <text x="990" y="280" text-anchor="middle" class="bsub">安全停機（資料保留於 n8n_data）</text>
+</svg>

@@ -21,36 +21,9 @@
 
 ## 🏗️ 運作架構原理
 
-`cloudflared` 與 `n8n` 容器運行在同一個 Docker 內部網路中。`cloudflared` 主動向 Cloudflare 發起安全的加密連線（Outbound），將外部發送至您專屬網域的請求直接轉發給內部 `n8n` 容器：
+`cloudflared` 與 `n8n` 容器運行在同一個主機／容器環境中。`cloudflared` 主動向 Cloudflare 發起安全的加密連線（Outbound Tunnel），將外部發送至您專屬網域的請求直接轉發給內部 `n8n` 容器：
 
-```
-🌐 LINE / Google / 外部使用者 (Internet)
-              │
-              ▼ HTTPS (https://n8n.你的網域.site)
- ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
- ┃  Cloudflare 全球邊緣網路 (Edge Network + CDN)   ┃
- ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-              │
-              ▼ 安全加密通道 (Outbound Tunnel)
- ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
- ┃  本機 / 伺服器 Docker 虛擬網路                   ┃
- ┃                                                ┃
- ┃   ┌──────────────────┐      ┌──────────────┐   ┃
- ┃   │ cloudflared 容器 │ ───▶ │ n8n 容器     │   ┃
- ┃   │ (Cloudflare 通道)│      │ (Port: 5678) │   ┃
- ┃   └──────────────────┘      └──────────────┘   ┃
- ┃                                    ▲           ┃
- ┃                                    │           ┃
- ┃                             持久化儲存 (Volume)  ┃
- ┃                                    │           ┃
- ┃                             ┌──────────────┐   ┃
- ┃                             │   n8n_data   │   ┃
- ┃                             └──────────────┘   ┃
- ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-              ▲
-              │ 本機瀏覽器管理 (http://localhost:5678)
- 💻 本機開發者電腦 / 雲端主機
-```
+![n8n + Cloudflare Tunnel 容器化運作架構圖](./images/n8n_cloudflare_architecture.svg)
 
 ---
 
@@ -82,6 +55,8 @@ n8n-cloudflare/
 ---
 
 ## 🛠️ 快速配置與部署
+
+![n8n + Cloudflare Tunnel 設定檔與一鍵啟動關聯圖](./images/n8n_cloudflare_deploy_flow.svg)
 
 ### 1. 建立 `.env` 環境設定檔
 
