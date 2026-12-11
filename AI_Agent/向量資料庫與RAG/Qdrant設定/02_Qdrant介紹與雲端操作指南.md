@@ -25,7 +25,7 @@
 
 ![Qdrant 四層管理架構圖](./images/qdrant_hierarchy.svg)
 
-> 💡 Qdrant 沒有 Pinecone 的 **命名空間（Namespace）** 概念，而是直接用不同的 **集合（Collection）** 來區隔不同專案的知識庫（例如 `handbook`、`menu`、`repair-faq`、`credit-card`）。
+> 💡 Qdrant 沒有 Pinecone 的 **命名空間（Namespace）** 概念，而是直接用不同的 **集合（Collection）** 來區隔不同知識庫。在本章設定教學中，我們只需要先建立 **`credit-card`** 這一個集合來做實作即可！
 
 ---
 
@@ -56,50 +56,57 @@
 
 ---
 
-## 四、集合（Collection）管理：建立、建立索引與刪除
+## 四、集合（Collection）管理：建立實作集合與下載測試資料
 
-### 📌 課程所需集合（Collection）規格對照表
+在本章練習中，我們只需建立 **1 個實作集合（`credit-card`）**，就能搭配下方文字檔完成從寫入向量到 AI 問答的完整實作。
 
-| 對應範例 | 集合（Collection）名稱 | 向量維度 (`size`) | 距離公式 (`distance`) | 額外設定 |
-| :---: | :---: | :---: | :---: | :--- |
-| 範例 1（RAG 版）／範例 05 員工手冊問答 | `handbook` | `3072` | `Cosine` | — |
-| 範例 2（RAG 版）／範例 06 餐廳菜單推薦 | `menu` | `3072` | `Cosine` | **必須建立 `metadata.素食` 的 `keyword` 附加資料索引（Payload Index）** |
-| 範例 3 &amp; 4（RAG 版）／範例 07 維修客服回覆 | `repair-faq` | `3072` | `Cosine` | — |
-| 範例 5 &amp; 6（RAG 版）信用卡權益問答 | `credit-card` | `3072` | `Cosine` | — |
+### 📥 下載本章實作檔案
 
-> ⚠️ **為什麼 `size` 一定要設成 `3072`？**
+- 📄 **實作文字檔**：[**`信用卡權益說明.txt`**](../../階段一_基礎專用AI節點/Question_and_Answer_Chain/信用卡權益說明.txt)（下載後於下一章透過 n8n 上傳至 Qdrant）
+- 🚀 **對應實作工作流**：[**`Question_and_Answer_Chain_RAG.json`**](../../階段一_基礎專用AI節點/Question_and_Answer_Chain/Question_and_Answer_Chain_RAG.json)（將於 [第三章](./03_n8n連線與憑證設定.md) 連上 n8n 後匯入使用）
+
+### 📌 本章實作集合規格
+
+| 實作集合（Collection）名稱 | 對應練習內容 | 向量維度 (`size`) | 距離公式 (`distance`) |
+| :---: | :--- | :---: | :---: |
+| **`credit-card`** | 台灣聯合銀行《信用卡權益說明》問答實作 | `3072` | `Cosine` |
+
+> ⚠️ **為什麼 `size` 一定要設成 `3072`？**  
 > 本章統一使用 `models/gemini-embedding-001`（原生輸出 3072 維）。**集合（Collection）建立後維度不能修改**；若設錯維度，寫入或查詢會報 `400 Bad Request`，只能刪除集合重建。
 
-### 1. 建立集合（Collection，圖形介面操作）
+### 1. 建立實作集合（圖形介面操作）
 
 1. 在網頁管理介面左側點選 **`Collections`**。
 2. 點選右上角的 **`+ Create Collection`** 按鈕。
-3. 依序填入設定並送出（全課程共用 `handbook`、`menu`、`repair-faq`、`credit-card`）：
-   - **Collection Name**：輸入集合名稱（例如 `handbook`）
+3. 依序填入以下設定並送出：
+   - **Collection Name**：輸入 `credit-card`
    - **Vector Size**：輸入 `3072`
    - **Distance**：選擇 `Cosine`
-4. 點選 **Create** 即完成建立。
+4. 點選 **Create** 即完成建立，您現在已經準備好進入 [第三章](./03_n8n連線與憑證設定.md) 連線 n8n 了！
 
-### 2. 建立附加資料索引（Payload Index，範例 06 `menu` 必做）
+### 2. 刪除整個集合（集合建錯時使用）
 
-Qdrant Cloud 預設開啟 **嚴格模式（Strict Mode）**。若工作流會透過 **中繼資料（Metadata）** 過濾資料（例如範例 06 過濾 `metadata.素食`），必須先替該欄位建立 **附加資料索引（Payload Index）**，否則查詢時會報錯 `Index required but not found for "metadata.素食"`。
-
-- **在網頁介面管理索引**：點進集合後的 **`Info`** 分頁可檢視／管理已建立的 **附加資料結構（Payload Schema）** 索引；若資料已經匯入，也可在 **`Points`** 分頁把滑鼠移到任一附加資料（`payload`）欄位旁，點擊索引圖示直接建立。
-- **在匯入資料前先建好索引**：由於範例 06 需在匯入前就準備好 `metadata.素食` 索引，最快速的做法是使用下方折疊區的 **`Console` 指令**一鍵建立！
-
-### 3. 刪除整個集合（Collection，圖形介面操作）
-
-若不小心把向量維度設錯，或某份知識庫已完全廢棄：
+若不小心把向量維度設錯（例如設成 768 或 1536）：
 1. 回到左側 **`Collections`** 列表。
 2. 找到要刪除的集合，點選右側的 **垃圾桶（Delete）** 圖示。
-3. 依照提示輸入集合名稱確認，即可連同設定與所有資料一併刪除。
+3. 依照提示輸入集合名稱確認，即可刪除後重建正確的 `3072` 維集合。
 
 <details>
-<summary>⚡ <strong>進階快捷方式：使用主控台（Console）一次建好所有集合（Collection）與附加資料索引（可選）</strong></summary>
+<summary>📌 <strong>進階補充（現在還不需要）：階段二其他實戰集合與附加資料索引（Payload Index）</strong></summary>
 
-如果您想一次建立完 4 個共用集合與 `menu` 的 `metadata.素食` 索引，可以點選左側 **`Console`**，貼上以下五段指令並依序點擊每段上方的 **▶（Run）**：
+進入 **階段二整合應用**（員工手冊 `handbook`、餐廳菜單 `menu`、維修客服 `repair-faq`）時，才需要建立其他集合。若日後想用 **主控台（Console）** 一次建好所有集合，可貼上以下指令並依序點擊 **▶（Run）**：
+
+> ⚠️ **特別提醒**：未來實作「餐廳菜單智慧推薦（`menu`）」時，因 Qdrant Cloud 預設開啟 **嚴格模式（Strict Mode）**，必須額外建立 `metadata.素食` 的 `keyword` 附加資料索引（Payload Index），否則過濾查詢時會報錯 `Index required but not found`。
 
 ```http
+PUT collections/credit-card
+{
+  "vectors": {
+    "size": 3072,
+    "distance": "Cosine"
+  }
+}
+
 PUT collections/handbook
 {
   "vectors": {
@@ -129,17 +136,7 @@ PUT collections/repair-faq
     "distance": "Cosine"
   }
 }
-
-PUT collections/credit-card
-{
-  "vectors": {
-    "size": 3072,
-    "distance": "Cosine"
-  }
-}
 ```
-
-每段執行後回傳 `{"result": true, "status": "ok"}` 即代表建立成功；切回左側 **`Collections`** 應可看到 `handbook`、`menu`、`repair-faq`、`credit-card` 四個集合。
 
 </details>
 
@@ -150,7 +147,7 @@ PUT collections/credit-card
 把文件或菜單寫入 Qdrant 後，您可以隨時在圖形介面檢查與維護內容。
 
 ### 1. 檢視資料（查看切塊與附加資料）
-1. 點選左側 **`Collections`** ➔ 點進目標集合（例如 `handbook`）。
+1. 點選左側 **`Collections`** ➔ 點進實作集合 `credit-card`。
 2. 切換到 **`Points`** 分頁，就能看到每一筆資料的 **識別編號（`id`）**、切塊後的**原文內容**與 **`metadata` 標籤**，非常適合用來檢查 **檢索增強生成（RAG）** 的切塊效果是否理想。
 
 ### 2. 更新資料（更新／寫入更新，Update / Upsert）
@@ -158,7 +155,7 @@ PUT collections/credit-card
   在 **`Points`** 分頁中展開單筆資料的附加資料（`payload`），即可直接檢視或編輯欄位內容（不影響原本的向量）。
 - **情況 B：文件文字內容改版（必須重算向量）**  
   > ⚠️ **重要觀念**：直接手動修改文字的 **附加資料（Payload）** 並**不會自動重新計算向量**！  
-  > 若員工手冊或菜單的文字內容有更新，請務必「**先清空舊資料，再由 n8n 重新上傳文件**」（或使用相同資料點編號進行更新寫入 `Upsert`），讓 `models/gemini-embedding-001` 重新生成對應的新向量。
+  > 若《信用卡權益說明.txt》或手冊的文字內容有更新，請務必「**先清空舊資料，再由 n8n 重新上傳文件**」（或使用相同資料點編號進行更新寫入 `Upsert`），讓 `models/gemini-embedding-001` 重新生成對應的新向量。
 
 ### 3. 刪除資料（單筆刪除 vs 清空整個集合）
 - **刪除單筆資料（網頁介面）**：在 **`Points`** 分頁找到該筆資料，直接點擊該列旁的 **垃圾桶圖示** 即可刪除。
@@ -167,16 +164,16 @@ PUT collections/credit-card
 
 | 做法 | 保留 `3072` 維度與索引設定？ | 適用情境 |
 | :--- | :---: | :--- |
-| **清空集合所有資料點**（推薦） | ✅ **會保留**，不用重建 | 員工手冊、菜單或常見問答（FAQ）改版，準備重新上傳 |
+| **清空集合所有資料點**（推薦） | ✅ **會保留**，不用重建 | 規章或手冊改版，準備重新上傳 |
 | **刪除整個集合（Collection）** | ❌ **全部刪除**，須重建 | 維度設錯、換 **嵌入模型（Embedding Model）**，或不再使用該集合 |
 
 <details>
 <summary>🧹 <strong>如何「清空集合所有資料點」而不破壞設定？（點此展開 Console 指令）</strong></summary>
 
-前往左側 **`Console`**，貼上並執行以下指令（以 `handbook` 為例；若是範例 06 或 07，將網址中的 `handbook` 換成 `menu` 或 `repair-faq` 即可）：
+前往左側 **`Console`**，貼上並執行以下指令（以 `credit-card` 為例；若是其他集合，將網址中的 `credit-card` 換成對應集合名稱即可）：
 
 ```http
-POST collections/handbook/points/delete
+POST collections/credit-card/points/delete
 {
   "filter": {}
 }
