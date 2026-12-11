@@ -107,7 +107,7 @@
 - [🚀 下載完整工作流（JSON）](./Summarization_Chain.json)
 - [🔑 OpenRouter 多模型聚合平台設定](../../../openrouter/README.md)
 - [🔑 NVIDIA NIM 微服務模型設定](../../../nvidia_nim/README.md)
-- [🔎 延伸練習：Qdrant 信用卡主題摘要](./RAG整合版.md)
+- [🔎 Qdrant 版練習：租屋契約主題摘要](../../向量資料庫與RAG/06_租屋契約主題摘要/README.md)
 
 ---
 

@@ -1,103 +1,70 @@
 <svg xmlns="http://www.w3.org/2000/svg"
-     viewBox="0 0 1240 520"
+     viewBox="0 0 1200 560"
      width="100%"
      height="100%"
-     preserveAspectRatio="xMidYMid meet">
+     preserveAspectRatio="xMidYMid meet"
+     role="img"
+     aria-labelledby="title">
+  <title id="title">基礎範例 6 信用卡手冊知識庫問答（記憶體向量庫）</title>
   <rect width="100%" height="100%" fill="#FFFFFF" />
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB" />
-    </marker>
-    <marker id="arrowDashed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C3AED" />
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
     </marker>
   </defs>
   <style>
-    .title { font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 21px; font-weight: 700; fill: #0F172A; }
-    .sub { font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 13px; fill: #475569; }
-    .btitle { font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 14.5px; font-weight: 700; fill: #0F172A; }
-    .bsub { font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 12px; fill: #475569; }
-    .zone { font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 14px; font-weight: 700; fill: #1E293B; }
+    text { font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; fill: #0F172A; }
+    .title { font-size: 25px; font-weight: 700; }
+    .label { font-size: 16px; font-weight: 700; }
+    .body { font-size: 14px; fill: #334155; }
+    .arrow { fill: none; stroke: #475569; stroke-width: 2; marker-end: url(#arrow); }
   </style>
-
-  <text x="620" y="38" text-anchor="middle" class="title">範例 6 · 記憶體知識庫問答</text>
-  <text x="620" y="64" text-anchor="middle" class="sub">寫入端與查詢端共用 n8n 記憶體裡的向量庫。重新啟動 n8n 後，從起點重跑即可重建。</text>
-
-  <!-- 寫入端外框 -->
-  <rect x="28" y="88" width="560" height="390" rx="14" fill="#F0F9FF" stroke="#BAE6FD" stroke-width="1.8" />
-  <text x="48" y="116" class="zone">寫入端 · 建立記憶體向量庫（Simple Vector Store）</text>
-
-  <!-- 查詢端外框 -->
-  <rect x="612" y="88" width="600" height="390" rx="14" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.8" />
-  <text x="632" y="116" class="zone">路線二：查詢端（檢索並生成信用卡權益解答）</text>
-
-  <!-- 寫入端主線 -->
-  <rect x="48" y="142" width="130" height="72" rx="10" fill="#FFFFFF" stroke="#64748B" stroke-width="1.6" />
-  <text x="113" y="174" text-anchor="middle" class="btitle">Manual Trigger</text>
-  <text x="113" y="194" text-anchor="middle" class="bsub">手動觸發執行</text>
-
-  <rect x="205" y="142" width="160" height="72" rx="10" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.6" />
-  <text x="285" y="174" text-anchor="middle" class="btitle">載入信用卡權益</text>
-  <text x="285" y="194" text-anchor="middle" class="bsub">policy_text 全文</text>
-
-  <rect x="392" y="142" width="178" height="72" rx="10" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2" />
-  <text x="481" y="174" text-anchor="middle" class="btitle">寫入向量資料庫</text>
-  <text x="481" y="194" text-anchor="middle" class="bsub">In-Memory (Insert)</text>
-
-  <!-- 寫入端子節點 -->
-  <rect x="372" y="264" width="198" height="70" rx="10" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.5" />
-  <text x="471" y="294" text-anchor="middle" class="btitle">Default Data Loader</text>
-  <text x="471" y="314" text-anchor="middle" class="bsub">JSON: policy_text</text>
-
-  <rect x="372" y="366" width="198" height="70" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="1.5" />
-  <text x="471" y="396" text-anchor="middle" class="btitle">Text Splitter</text>
-  <text x="471" y="416" text-anchor="middle" class="bsub">Chunk 600 · Overlap 120</text>
-
-  <!-- 查詢端主線 -->
-  <rect x="632" y="142" width="145" height="72" rx="10" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.6" />
-  <text x="704" y="174" text-anchor="middle" class="btitle">模擬卡友提問</text>
-  <text x="704" y="194" text-anchor="middle" class="bsub">user_question</text>
-
-  <rect x="805" y="142" width="215" height="72" rx="10" fill="#FFFFFF" stroke="#10B981" stroke-width="2" />
-  <text x="912" y="174" text-anchor="middle" class="btitle">Question &amp; Answer Chain</text>
-  <text x="912" y="194" text-anchor="middle" class="bsub">依檢索到的規章片段回答</text>
-
-  <rect x="1048" y="142" width="145" height="72" rx="10" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6" />
-  <text x="1120" y="174" text-anchor="middle" class="btitle">輸出政策解答</text>
-  <text x="1120" y="194" text-anchor="middle" class="bsub">rag_answer</text>
-
-  <!-- 查詢端子節點 -->
-  <rect x="640" y="264" width="215" height="70" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.6" />
-  <text x="747" y="294" text-anchor="middle" class="btitle">OpenRouter 免費模型</text>
-  <text x="747" y="314" text-anchor="middle" class="bsub">llama-3.3-70b-instruct:free</text>
-
-  <rect x="890" y="264" width="220" height="70" rx="10" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.6" />
-  <text x="1000" y="294" text-anchor="middle" class="btitle">Vector Store Retriever</text>
-  <text x="1000" y="314" text-anchor="middle" class="bsub">檢索最多 5 個相關片段</text>
-
-  <rect x="890" y="366" width="220" height="70" rx="10" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2" />
-  <text x="1000" y="396" text-anchor="middle" class="btitle">In-Memory Vector Store</text>
-  <text x="1000" y="416" text-anchor="middle" class="bsub">查詢同一個記憶體鍵</text>
-
-  <!-- 共用 Embedding -->
-  <rect x="120" y="366" width="220" height="70" rx="10" fill="#FAF5FF" stroke="#9333EA" stroke-width="2" />
-  <text x="230" y="396" text-anchor="middle" class="btitle">Embeddings Google Gemini</text>
-  <text x="230" y="416" text-anchor="middle" class="bsub">gemini-embedding-001 (3072 維)</text>
-
-  <!-- 主線箭頭 -->
-  <line x1="178" y1="178" x2="205" y2="178" stroke="#2563EB" stroke-width="2" marker-end="url(#arrow)" />
-  <line x1="365" y1="178" x2="392" y2="178" stroke="#2563EB" stroke-width="2" marker-end="url(#arrow)" />
-  <line x1="570" y1="178" x2="632" y2="178" stroke="#2563EB" stroke-width="2" marker-end="url(#arrow)" />
-  <line x1="777" y1="178" x2="805" y2="178" stroke="#2563EB" stroke-width="2" marker-end="url(#arrow)" />
-  <line x1="1020" y1="178" x2="1048" y2="178" stroke="#2563EB" stroke-width="2" marker-end="url(#arrow)" />
-
-  <!-- 子節點連線 -->
-  <line x1="471" y1="366" x2="471" y2="334" stroke="#7C3AED" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrowDashed)" />
-  <line x1="471" y1="264" x2="471" y2="214" stroke="#7C3AED" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrowDashed)" />
-  <path d="M 230 366 L 230 245 L 420 245 L 420 214" stroke="#7C3AED" stroke-width="1.8" stroke-dasharray="5,4" fill="none" marker-end="url(#arrowDashed)" />
-  <path d="M 230 436 L 230 462 L 1000 462 L 1000 436" stroke="#7C3AED" stroke-width="1.8" stroke-dasharray="5,4" fill="none" marker-end="url(#arrowDashed)" />
-
-  <line x1="1000" y1="366" x2="1000" y2="334" stroke="#7C3AED" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrowDashed)" />
-  <path d="M 1000 264 L 1000 242 L 945 242 L 945 214" stroke="#7C3AED" stroke-width="1.8" stroke-dasharray="5,4" fill="none" marker-end="url(#arrowDashed)" />
-  <path d="M 747 264 L 747 242 L 880 242 L 880 214" stroke="#7C3AED" stroke-width="1.8" stroke-dasharray="5,4" fill="none" marker-end="url(#arrowDashed)" />
+  <text x="600" y="45" text-anchor="middle" class="title">基礎範例 6 信用卡手冊知識庫問答（記憶體向量庫）</text>
+  <rect x="24" y="82" width="1152" height="128" rx="13" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4" />
+  <text x="44" y="109" class="label">流程 A　上傳手冊建立知識庫（n8n 重啟後要重新上傳）</text>
+  <rect x="50.0" y="123" width="254.0" height="71" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" />
+  <text x="177" y="153.5" text-anchor="middle" class="label">上傳信用卡手冊</text>
+  <text x="177" y="176.5" text-anchor="middle" class="body">Form Trigger</text>
+  <rect x="332.0" y="123" width="254.0" height="71" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" />
+  <text x="459" y="153.5" text-anchor="middle" class="label">切成小段</text>
+  <text x="459" y="176.5" text-anchor="middle" class="body">600 字元／重疊 120</text>
+  <rect x="614.0" y="123" width="254.0" height="71" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" />
+  <text x="741" y="153.5" text-anchor="middle" class="label">生成嵌入向量</text>
+  <text x="741" y="176.5" text-anchor="middle" class="body">Gemini 3072 維</text>
+  <rect x="896.0" y="123" width="254.0" height="71" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" />
+  <text x="1023" y="153.5" text-anchor="middle" class="label">寫入記憶體向量庫</text>
+  <text x="1023" y="176.5" text-anchor="middle" class="body">credit_card_store</text>
+  <path d="M 304 158.5 L 332 158.5" class="arrow" />
+  <path d="M 586 158.5 L 614 158.5" class="arrow" />
+  <path d="M 868 158.5 L 896 158.5" class="arrow" />
+  <rect x="24" y="224" width="1152" height="280" rx="13" fill="#ECFDF5" stroke="#047857" stroke-width="1.4" />
+  <text x="44" y="251" class="label">流程 B　卡友在聊天視窗提問</text>
+  <rect x="50" y="262" width="230" height="71" rx="12" fill="#FFFFFF" stroke="#047857" stroke-width="1.5" />
+  <text x="165" y="292.5" text-anchor="middle" class="label">卡友提問</text>
+  <text x="165" y="315.5" text-anchor="middle" class="body">Chat Trigger</text>
+  <rect x="330" y="262" width="300" height="71" rx="12" fill="#FFFFFF" stroke="#047857" stroke-width="1.5" />
+  <text x="480" y="292.5" text-anchor="middle" class="label">Question and Answer Chain</text>
+  <text x="480" y="315.5" text-anchor="middle" class="body">依檢索到的條文回答</text>
+  <rect x="680" y="262" width="470" height="71" rx="12" fill="#FFFFFF" stroke="#047857" stroke-width="1.5" />
+  <text x="915" y="292.5" text-anchor="middle" class="label">整理聊天回覆</text>
+  <text x="915" y="315.5" text-anchor="middle" class="body">把 response 轉存成 output</text>
+  <path d="M 280 297.5 L 330 297.5" class="arrow" />
+  <path d="M 630 297.5 L 680 297.5" class="arrow" />
+  <rect x="330" y="410" width="140" height="71" rx="12" fill="#FFFFFF" stroke="#047857" stroke-width="1.5" />
+  <text x="400" y="440.5" text-anchor="middle" class="label">聊天模型</text>
+  <text x="400" y="463.5" text-anchor="middle" class="body">OpenRouter</text>
+  <rect x="490" y="410" width="160" height="71" rx="12" fill="#FFFFFF" stroke="#047857" stroke-width="1.5" />
+  <text x="570" y="440.5" text-anchor="middle" class="label">檢索器</text>
+  <text x="570" y="463.5" text-anchor="middle" class="body">取 5 個片段</text>
+  <rect x="680" y="410" width="230" height="71" rx="12" fill="#FFFFFF" stroke="#047857" stroke-width="1.5" />
+  <text x="795" y="440.5" text-anchor="middle" class="label">記憶體向量庫（查詢）</text>
+  <text x="795" y="463.5" text-anchor="middle" class="body">credit_card_store</text>
+  <rect x="940" y="410" width="210" height="71" rx="12" fill="#FFFFFF" stroke="#047857" stroke-width="1.5" />
+  <text x="1045" y="440.5" text-anchor="middle" class="label">嵌入模型</text>
+  <text x="1045" y="463.5" text-anchor="middle" class="body">Gemini 3072 維</text>
+  <path d="M 400 410 L 400 333" class="arrow" />
+  <path d="M 570 410 L 570 333" class="arrow" />
+  <path d="M 680 445 L 650 445" class="arrow" />
+  <path d="M 940 445 L 910 445" class="arrow" />
+  <text x="600" y="535" text-anchor="middle" class="body">寫入端與查詢端使用同一個 Memory Key（credit_card_store）和同一個嵌入模型。</text>
 </svg>

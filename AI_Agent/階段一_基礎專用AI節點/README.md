@@ -76,7 +76,7 @@
 
 ### 6. [信用卡手冊知識庫問答（Question and Answer Chain）](./Question_and_Answer_Chain/README.md)
 
-把信用卡手冊放進記憶體向量庫，對照手冊核對回答中的次年免年費門檻。
+流程 A 用表單上傳信用卡手冊建立記憶體向量庫，流程 B 從聊天視窗提問，對照手冊核對回答中的次年免年費門檻。
 
 **學習重點**：
 - 檢索增強生成（RAG）的寫入端與查詢端
@@ -93,17 +93,17 @@
 | [Qdrant 版信用卡知識庫](../向量資料庫與RAG/01_信用卡知識庫問答/README.md) | 把向量改存到 Qdrant，n8n 重啟後仍可查詢 |
 
 <details>
-<summary>🔎 <strong>已建立 Qdrant 知識庫？回來練習把檢索接到基礎節點</strong></summary>
+<summary>🔎 <strong>每個基礎節點都有 Qdrant 版練習</strong></summary>
 
-先完成對應的 Qdrant 範例並寫入文件，下列練習會直接讀取已建立的集合（Collection）：
+完成 [02 向量資料庫實作](../向量資料庫與RAG/README.md) 的前置設定後，可以練習把這裡的節點接上知識庫：
 
-| 延伸練習 | 使用的集合 |
+| 基礎範例 | Qdrant 版練習 |
 | :--- | :--- |
-| [延伸 1　檢索員工手冊並以雙語回答](./Basic_LLM_Chain/RAG整合版.md) | `handbook` |
-| [延伸 2　抽取飲食條件後過濾菜單](./Information_Extractor/RAG整合版.md) | `menu` |
-| [延伸 3　依情緒分流並引用保固條文](./Sentiment_Analysis/RAG整合版.md) | `repair-faq` |
-| [延伸 4　依意圖分派專員起草客服回覆](./Text_Classifier/RAG整合版.md) | `repair-faq` |
-| [延伸 5　依主題檢索並產生信用卡懶人包](./Summarization_Chain/RAG整合版.md) | `credit-card` |
+| 範例 1 翻譯（Basic LLM Chain） | [範例 2 外籍同仁手冊翻譯問答](../向量資料庫與RAG/02_外籍同仁手冊翻譯問答/README.md) |
+| 範例 2 欄位抽取（Information Extractor） | [範例 3 點餐需求欄位抽取](../向量資料庫與RAG/03_點餐需求欄位抽取/README.md) |
+| 範例 3 情緒分流（Sentiment Analysis） | [範例 4 顧客留言情緒分流](../向量資料庫與RAG/04_顧客留言情緒分流/README.md) |
+| 範例 4 意圖分類（Text Classifier） | [範例 5 家電客服意圖分類](../向量資料庫與RAG/05_家電客服意圖分類/README.md) |
+| 範例 5 摘要（Summarization Chain） | [範例 6 租屋契約主題摘要](../向量資料庫與RAG/06_租屋契約主題摘要/README.md) |
 
 </details>
 

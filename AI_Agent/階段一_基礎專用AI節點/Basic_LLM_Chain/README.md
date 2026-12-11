@@ -101,6 +101,7 @@
 ## 📥 相關檔案下載
 
 - [🚀 下載完整工作流（JSON）](./Basic_LLM_Chain.json)
+- [🔎 Qdrant 版練習：外籍同仁手冊翻譯問答](../../向量資料庫與RAG/02_外籍同仁手冊翻譯問答/README.md)
 - [🔑 OpenRouter 多模型聚合平台設定](../../../openrouter/README.md)
 - [🔑 NVIDIA NIM 微服務模型設定](../../../nvidia_nim/README.md)
 

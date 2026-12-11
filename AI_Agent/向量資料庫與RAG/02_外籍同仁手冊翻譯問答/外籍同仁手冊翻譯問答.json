@@ -1,0 +1,408 @@
+{
+  "name": "Qdrant 範例 2：外籍同仁員工手冊翻譯問答",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "### 🅰️ 流程 A：建立知識庫（上傳一次即可）\n上傳手冊 ➔ 依 Markdown 標題切塊 ➔ Gemini 轉成 3072 維向量 ➔ 存進 `handbook`",
+        "height": 560,
+        "width": 900,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        -120
+      ],
+      "id": "f9855dcc-cda4-5f96-bed1-a6c87e84aa72",
+      "name": "流程 A"
+    },
+    {
+      "parameters": {
+        "formTitle": "📤 上傳員工手冊",
+        "formDescription": "上傳 星橋數位員工手冊.md，系統會切塊並寫入 Qdrant 的 handbook 集合（重複上傳前請先清空集合）。",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "上傳檔案",
+              "fieldName": "檔案",
+              "fieldType": "file",
+              "requiredField": true,
+              "multipleFiles": false,
+              "acceptFileTypes": ".md,.txt"
+            }
+          ]
+        },
+        "options": {
+          "appendAttribution": false,
+          "buttonLabel": "上傳並寫入 Qdrant"
+        }
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.7,
+      "position": [
+        0,
+        0
+      ],
+      "id": "7223bee9-9ff0-5854-a95a-772830aa9850",
+      "name": "上傳員工手冊",
+      "webhookId": "6a9e8bd4-012f-509e-bcef-f84880ca4ce6"
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "qdrantCollection": {
+          "__rl": true,
+          "value": "handbook",
+          "mode": "list",
+          "cachedResultName": "handbook"
+        },
+        "options": {
+          "collectionConfig": "{\n  \"vectors\": {\n    \"size\": 3072,\n    \"distance\": \"Cosine\"\n  }\n}"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
+      "typeVersion": 1.4,
+      "position": [
+        300,
+        0
+      ],
+      "id": "5fe3a37b-1434-5a04-9719-8abd6afd8155",
+      "name": "寫入 Qdrant（handbook）",
+      "credentials": {
+        "qdrantApi": {
+          "id": "YOUR_QDRANT_CREDENTIAL_ID",
+          "name": "Qdrant"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-embedding-001"
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        240,
+        220
+      ],
+      "id": "d8db7e9b-db39-5baa-8e7c-2d4a8888bf75",
+      "name": "Embeddings Google Gemini（寫入）",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "YOUR_GOOGLE_GEMINI_CREDENTIAL_ID",
+          "name": "Google Gemini"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "dataType": "binary",
+        "loader": "textLoader",
+        "textSplittingMode": "custom",
+        "options": {
+          "metadata": {
+            "metadataValues": [
+              {
+                "name": "來源",
+                "value": "星橋數位員工手冊"
+              }
+            ]
+          }
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        460,
+        220
+      ],
+      "id": "d8b9f377-4673-5fe8-b8ba-659c5fadce1c",
+      "name": "讀取上傳檔案"
+    },
+    {
+      "parameters": {
+        "chunkSize": 800,
+        "chunkOverlap": 150,
+        "options": {
+          "splitCode": "markdown"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
+      "typeVersion": 1,
+      "position": [
+        540,
+        380
+      ],
+      "id": "1ccf4fe3-9ea4-5885-ad0d-41412ab872a2",
+      "name": "切成小段"
+    },
+    {
+      "parameters": {
+        "content": "### 🅱️ 流程 B：外籍同仁用母語提問\n① 翻譯成中文查詢句 ➔ ② 用中文檢索手冊 ➔ ③ 合併段落 ➔ ④ 依手冊回答並翻回同仁的語言\n試試看：`How many days of annual leave do I get after 2.5 years?`",
+        "height": 560,
+        "width": 1500,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        500
+      ],
+      "id": "f9a0e923-5100-5bf8-ad84-10438633d87f",
+      "name": "流程 B"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        640
+      ],
+      "id": "62e31ab0-2f55-5a98-be0d-2dcd95475b68",
+      "name": "外籍同仁提問",
+      "webhookId": "3bf60aa5-641b-5490-b811-cfd524200de1"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=請把下面這則員工提問翻譯成自然的台灣繁體中文，並改寫成適合搜尋員工手冊的查詢句。\n\n規則：\n1. 只輸出翻譯後的中文查詢句，不要加任何說明、引號或前綴。\n2. 保留所有數字、年資、時間與金額。\n3. 改用台灣公司手冊常見的說法，例如 annual leave、有給休暇 ➔ 特別休假（年假）；overtime ➔ 加班。\n\n員工提問：{{ $json.chatInput }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        240,
+        640
+      ],
+      "id": "9e10eab9-3ca5-5f70-8257-7ddee2ed4572",
+      "name": "① 翻譯成中文查詢句"
+    },
+    {
+      "parameters": {
+        "mode": "load",
+        "qdrantCollection": {
+          "__rl": true,
+          "value": "handbook",
+          "mode": "list",
+          "cachedResultName": "handbook"
+        },
+        "prompt": "={{ $json.text }}",
+        "topK": 5,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
+      "typeVersion": 1.4,
+      "position": [
+        520,
+        640
+      ],
+      "id": "a03d71ef-1664-5cf8-9590-9bb571aec9dd",
+      "name": "② 用中文檢索員工手冊",
+      "credentials": {
+        "qdrantApi": {
+          "id": "YOUR_QDRANT_CREDENTIAL_ID",
+          "name": "Qdrant"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-embedding-001"
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        520,
+        860
+      ],
+      "id": "54839607-13ac-59a3-b238-dcc90e14d7d9",
+      "name": "Embeddings Google Gemini（查詢）",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "YOUR_GOOGLE_GEMINI_CREDENTIAL_ID",
+          "name": "Google Gemini"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Qdrant 一次回傳多筆段落（多個 item），先合併成 1 筆，下一個節點才只會呼叫一次模型\nconst items = $input.all();\nconst originalQuestion = $('外籍同仁提問').first().json.chatInput;\nconst zhQuery = $('① 翻譯成中文查詢句').first().json.text.trim();\n\nconst context = items\n  .map((item, i) => {\n    const doc = item.json.document ?? item.json;\n    const score = item.json.score !== undefined ? Number(item.json.score).toFixed(3) : 'N/A';\n    return `【手冊段落 ${i + 1}｜相似度 ${score}】\\n${doc.pageContent ?? ''}`;\n  })\n  .join('\\n\\n---\\n\\n');\n\nreturn [{\n  json: {\n    original_question: originalQuestion,\n    zh_query: zhQuery,\n    context: context || '（沒有找到相關段落）'\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        780,
+        640
+      ],
+      "id": "d680bbab-673f-5191-a0a6-2dad50e3ecd6",
+      "name": "③ 合併手冊段落"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=你是「星橋數位科技」的人資專員，負責回答外籍同仁的問題。\n\n【同仁的原始提問】\n{{ $json.original_question }}\n\n【翻譯後的中文查詢句】\n{{ $json.zh_query }}\n\n【員工手冊檢索段落（繁體中文原文）】\n{{ $json.context }}\n\n請依照下列規則回答：\n1. 先判斷原始提問使用的語言，第一段用「同一種語言」回答，直接寫出天數、金額、時間與條件。\n2. 只能根據檢索段落回答；段落沒有提到的規定，請用同一種語言說明手冊沒有記載，並請同仁寄信到 hr@starbridge.example。\n3. 第二段標題寫「📖 中文原文依據」，用繁體中文列出引用的章節與條文重點，方便同仁拿給主管或 HR 核對。"
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        1040,
+        640
+      ],
+      "id": "ff83d36b-cc6a-507c-b0be-22de329e98eb",
+      "name": "④ 依手冊回答並翻回原語言"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.8-flash",
+        "options": {
+          "temperature": 0.2
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        640,
+        1000
+      ],
+      "id": "264f0399-983c-5f1e-a772-57ca0d66d893",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "YOUR_GOOGLE_GEMINI_CREDENTIAL_ID",
+          "name": "Google Gemini"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "上傳員工手冊": {
+      "main": [
+        [
+          {
+            "node": "寫入 Qdrant（handbook）",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Google Gemini（寫入）": {
+      "ai_embedding": [
+        [
+          {
+            "node": "寫入 Qdrant（handbook）",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "讀取上傳檔案": {
+      "ai_document": [
+        [
+          {
+            "node": "寫入 Qdrant（handbook）",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "切成小段": {
+      "ai_textSplitter": [
+        [
+          {
+            "node": "讀取上傳檔案",
+            "type": "ai_textSplitter",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "外籍同仁提問": {
+      "main": [
+        [
+          {
+            "node": "① 翻譯成中文查詢句",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "① 翻譯成中文查詢句": {
+      "main": [
+        [
+          {
+            "node": "② 用中文檢索員工手冊",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "② 用中文檢索員工手冊": {
+      "main": [
+        [
+          {
+            "node": "③ 合併手冊段落",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "③ 合併手冊段落": {
+      "main": [
+        [
+          {
+            "node": "④ 依手冊回答並翻回原語言",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Google Gemini（查詢）": {
+      "ai_embedding": [
+        [
+          {
+            "node": "② 用中文檢索員工手冊",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "① 翻譯成中文查詢句",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "④ 依手冊回答並翻回原語言",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Taipei"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

@@ -121,9 +121,9 @@
 <details>
 <summary>其他集合與附加資料索引（Payload Index）</summary>
 
-使用 **主控台（Console）** 時，依範例選擇對應的建立指令。範例 1 使用 `credit-card`，範例 2 使用 `handbook`，範例 3 使用 `menu`，範例 4 使用 `repair-faq`。
+使用 **主控台（Console）** 時，依範例選擇對應的建立指令。範例 1 使用 `credit-card`，範例 2 使用 `handbook`，範例 3 使用 `menu`，範例 4 使用 `repair-faq`，範例 5 使用 `appliance-manuals`，範例 6 使用 `rental-guide`。
 
-> ⚠️ **特別提醒**：未來實作「餐廳菜單智慧推薦（`menu`）」時，因 Qdrant Cloud 預設開啟 **嚴格模式（Strict Mode）**，必須額外建立 `metadata.素食` 的 `keyword` 附加資料索引（Payload Index），否則過濾查詢時會報錯 `Index required but not found`。
+> ⚠️ **特別提醒**：實作範例 3（`menu`）與範例 5（`appliance-manuals`）時，因 Qdrant Cloud 預設開啟 **嚴格模式（Strict Mode）**，必須分別為 `metadata.素食`、`metadata.產品` 建立 `keyword` 附加資料索引（Payload Index），否則過濾查詢時會報錯 `Index required but not found`。
 
 ```http
 PUT collections/credit-card
@@ -157,6 +157,28 @@ PUT collections/menu/index
 }
 
 PUT collections/repair-faq
+{
+  "vectors": {
+    "size": 3072,
+    "distance": "Cosine"
+  }
+}
+
+PUT collections/appliance-manuals
+{
+  "vectors": {
+    "size": 3072,
+    "distance": "Cosine"
+  }
+}
+
+PUT collections/appliance-manuals/index
+{
+  "field_name": "metadata.產品",
+  "field_schema": "keyword"
+}
+
+PUT collections/rental-guide
 {
   "vectors": {
     "size": 3072,

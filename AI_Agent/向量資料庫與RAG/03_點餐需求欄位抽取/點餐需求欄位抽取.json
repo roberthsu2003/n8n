@@ -1,0 +1,529 @@
+{
+  "name": "Qdrant 範例 3：點餐需求欄位抽取與菜單推薦",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "### 🅰️ 流程 A：菜單上架（上傳一次即可）\n上傳 CSV ➔ 每道菜一筆文件，並把素食、辣度、過敏原存成 **中繼資料（Metadata）** ➔ 存進 `menu`\n⚠️ 請先在 Qdrant 為 `metadata.素食` 建立 `keyword` 索引",
+        "height": 560,
+        "width": 1100,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        -120
+      ],
+      "id": "65e2ae97-5a3a-5638-8c97-3f8a144c8a25",
+      "name": "流程 A"
+    },
+    {
+      "parameters": {
+        "formTitle": "📤 上傳菜單",
+        "formDescription": "上傳 巷弄食堂菜單.csv，40 道菜會各自轉成一筆向量寫入 Qdrant 的 menu 集合（重複上架前請先清空集合）。",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "上傳檔案",
+              "fieldName": "檔案",
+              "fieldType": "file",
+              "requiredField": true,
+              "multipleFiles": false,
+              "acceptFileTypes": ".csv"
+            }
+          ]
+        },
+        "options": {
+          "appendAttribution": false,
+          "buttonLabel": "上傳並寫入 Qdrant"
+        }
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.7,
+      "position": [
+        0,
+        0
+      ],
+      "id": "e53caf4d-b651-5f9b-a29c-f0c4401d0ed8",
+      "name": "上傳菜單 CSV",
+      "webhookId": "63434cd7-aaa9-5726-aec3-5dcb0055bc6e"
+    },
+    {
+      "parameters": {
+        "operation": "csv",
+        "binaryPropertyName": "={{ Object.keys($binary)[0] }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.2,
+      "position": [
+        240,
+        0
+      ],
+      "id": "ee4bc582-43e5-532f-9aa7-6f88e53572e5",
+      "name": "解析 CSV"
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "qdrantCollection": {
+          "__rl": true,
+          "value": "menu",
+          "mode": "list",
+          "cachedResultName": "menu"
+        },
+        "options": {
+          "collectionConfig": "{\n  \"vectors\": {\n    \"size\": 3072,\n    \"distance\": \"Cosine\"\n  }\n}"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
+      "typeVersion": 1.4,
+      "position": [
+        500,
+        0
+      ],
+      "id": "07108b3f-7105-5fc5-9572-ad35d69554a2",
+      "name": "寫入 Qdrant（menu）",
+      "credentials": {
+        "qdrantApi": {
+          "id": "YOUR_QDRANT_CREDENTIAL_ID",
+          "name": "Qdrant"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-embedding-001"
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        440,
+        220
+      ],
+      "id": "e01205f1-e528-5887-8aff-b19e05e6e7fe",
+      "name": "Embeddings Google Gemini（寫入）",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "YOUR_GOOGLE_GEMINI_CREDENTIAL_ID",
+          "name": "Google Gemini"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonMode": "expressionData",
+        "jsonData": "=菜名：{{ $json.菜名 }}\n類別：{{ $json.類別 }}\n價格：{{ $json.價格 }} 元\n辣度：{{ $json.辣度 }}（0 不辣～3 大辣）\n素食：{{ $json.素食 }}\n過敏原：{{ $json.過敏原 }}\n介紹：{{ $json.介紹 }}",
+        "options": {
+          "metadata": {
+            "metadataValues": [
+              {
+                "name": "編號",
+                "value": "={{ $json.編號 }}"
+              },
+              {
+                "name": "菜名",
+                "value": "={{ $json.菜名 }}"
+              },
+              {
+                "name": "類別",
+                "value": "={{ $json.類別 }}"
+              },
+              {
+                "name": "價格",
+                "value": "={{ $json.價格 }}"
+              },
+              {
+                "name": "辣度",
+                "value": "={{ $json.辣度 }}"
+              },
+              {
+                "name": "素食",
+                "value": "={{ $json.素食 }}"
+              },
+              {
+                "name": "過敏原",
+                "value": "={{ $json.過敏原 }}"
+              }
+            ]
+          }
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        220
+      ],
+      "id": "249729da-c403-5c12-8b63-da6390baf8ad",
+      "name": "每道菜一筆文件"
+    },
+    {
+      "parameters": {
+        "content": "### 🅱️ 流程 B：從一句話抽出點餐條件\nInformation Extractor 抽出 6 個欄位 ➔ 吃素就用 `metadata.素食 = 是` 過濾 ➔ 依辣度、過敏原、預算挑菜並算總價\n試試看：`我吃素，完全不吃辣，對花生過敏，天氣好冷想吃熱的，預算 250`",
+        "height": 640,
+        "width": 1660,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        500
+      ],
+      "id": "5bc8364f-33ad-5206-99ae-e02270d5f843",
+      "name": "流程 B"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        680
+      ],
+      "id": "feac76a7-f22b-5f36-90b9-a2989d947d35",
+      "name": "客人點餐需求",
+      "webhookId": "f9fb5e39-5fe4-5f19-859b-90ed3d48078d"
+    },
+    {
+      "parameters": {
+        "text": "={{ $json.chatInput }}",
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"is_vegetarian\": {\n      \"type\": \"boolean\",\n      \"description\": \"客人是否吃素（全素或蛋奶素都算 true）\"\n    },\n    \"vegetarian_type\": {\n      \"type\": \"string\",\n      \"description\": \"素食種類：全素、蛋奶素；不吃素填「無」\"\n    },\n    \"max_spice_level\": {\n      \"type\": \"number\",\n      \"description\": \"可接受的最高辣度：0 不辣、1 微辣、2 小辣、3 大辣；沒提到填 3\"\n    },\n    \"allergens\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"string\"\n      },\n      \"description\": \"不能吃的食材或過敏原，例如：花生、大豆、乳製品、甲殼類；沒有則為空陣列\"\n    },\n    \"budget\": {\n      \"type\": \"number\",\n      \"description\": \"整餐預算上限（新台幣元）；沒提到填 500\"\n    },\n    \"search_query\": {\n      \"type\": \"string\",\n      \"description\": \"只保留口味、溫度、菜色類型等描述，用來做語意搜尋，例如「熱呼呼的湯品或燉飯」\"\n    }\n  },\n  \"required\": [\n    \"is_vegetarian\",\n    \"vegetarian_type\",\n    \"max_spice_level\",\n    \"allergens\",\n    \"budget\",\n    \"search_query\"\n  ]\n}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.informationExtractor",
+      "typeVersion": 1.2,
+      "position": [
+        240,
+        680
+      ],
+      "id": "657f2736-1ec8-54b9-bf32-89f7cd5ebf6a",
+      "name": "Information Extractor（抽取點餐條件）"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "1890107b-6cce-5738-ac94-91efc455d5b2",
+              "leftValue": "={{ $json.output.is_vegetarian }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        560,
+        680
+      ],
+      "id": "400fac1f-ee18-557a-98e6-06e2eaa63ec0",
+      "name": "是否吃素？"
+    },
+    {
+      "parameters": {
+        "mode": "load",
+        "qdrantCollection": {
+          "__rl": true,
+          "value": "menu",
+          "mode": "list",
+          "cachedResultName": "menu"
+        },
+        "prompt": "={{ $json.output.search_query }}",
+        "topK": 8,
+        "options": {
+          "searchFilterJson": "{\n  \"must\": [\n    {\n      \"key\": \"metadata.素食\",\n      \"match\": {\n        \"value\": \"是\"\n      }\n    }\n  ]\n}"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
+      "typeVersion": 1.4,
+      "position": [
+        820,
+        560
+      ],
+      "id": "a34beae1-30a6-5f81-8084-a533b8f4a69a",
+      "name": "檢索素食菜色（附加資料過濾）",
+      "credentials": {
+        "qdrantApi": {
+          "id": "YOUR_QDRANT_CREDENTIAL_ID",
+          "name": "Qdrant"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "load",
+        "qdrantCollection": {
+          "__rl": true,
+          "value": "menu",
+          "mode": "list",
+          "cachedResultName": "menu"
+        },
+        "prompt": "={{ $json.output.search_query }}",
+        "topK": 8,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
+      "typeVersion": 1.4,
+      "position": [
+        820,
+        800
+      ],
+      "id": "838ecdb2-5f69-52d1-8f19-5c6598f27655",
+      "name": "檢索全部菜色",
+      "credentials": {
+        "qdrantApi": {
+          "id": "YOUR_QDRANT_CREDENTIAL_ID",
+          "name": "Qdrant"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-embedding-001"
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        820,
+        1000
+      ],
+      "id": "d5bce142-7814-5d97-b8bf-d926ba9eccb4",
+      "name": "Embeddings Google Gemini（查詢）",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "YOUR_GOOGLE_GEMINI_CREDENTIAL_ID",
+          "name": "Google Gemini"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// 把 8 道候選菜合併成 1 筆，並帶上抽取出的條件\nconst items = $input.all();\nconst order = $('Information Extractor（抽取點餐條件）').first().json.output;\n\nconst dishes = items\n  .map((item, i) => `【候選 ${i + 1}】\\n${item.json.document?.pageContent ?? ''}`)\n  .join('\\n\\n');\n\nreturn [{\n  json: {\n    customer_request: $('客人點餐需求').first().json.chatInput,\n    is_vegetarian: order.is_vegetarian ? '是' : '否',\n    vegetarian_type: order.vegetarian_type || '無',\n    max_spice_level: order.max_spice_level,\n    allergens: (order.allergens || []).join('、') || '無',\n    budget: order.budget,\n    search_query: order.search_query,\n    candidate_dishes: dishes || '（沒有找到符合的菜色）'\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1080,
+        680
+      ],
+      "id": "c2fac142-5001-5fd1-84f0-efb5b4c9c9a8",
+      "name": "整理候選菜色"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=你是「巷弄食堂」的點餐小幫手。請根據抽取出的點餐條件，從候選菜色中挑選餐點。\n\n【客人原話】\n{{ $json.customer_request }}\n\n【抽取出的點餐條件】\n- 吃素：{{ $json.is_vegetarian }}（{{ $json.vegetarian_type }}）\n- 最高辣度：{{ $json.max_spice_level }}（0 不辣～3 大辣）\n- 不能吃：{{ $json.allergens }}\n- 預算上限：{{ $json.budget }} 元\n- 口味描述：{{ $json.search_query }}\n\n【Qdrant 找到的候選菜色】\n{{ $json.candidate_dishes }}\n\n規則：\n1. 只能從候選菜色中挑選，不可推薦清單外的菜。\n2. 排除辣度高於上限、或過敏原含有「不能吃」食材的菜。\n3. 若素食種類是「全素」，再排除介紹寫「蛋奶素」或過敏原含蛋、乳製品的菜。\n4. 挑 1～3 道搭配成一餐，總價不可超過預算。\n\n輸出格式：\n🧾 我理解的點餐條件：（用一行列出上面的條件）\n🍽️ 推薦組合：（每道菜寫菜名、價格、辣度與推薦理由）\n💰 總價：（列出算式）\n⚠️ 提醒：（過敏或辣度相關提醒；沒有就寫「無」）"
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        1320,
+        680
+      ],
+      "id": "c14ee9c5-76b4-589e-941e-5ccb74f0e80b",
+      "name": "推薦菜色並計算總價"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.8-flash",
+        "options": {
+          "temperature": 0.2
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        560,
+        1000
+      ],
+      "id": "6dbe23f1-2987-5b38-9af7-368e83bd3081",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "YOUR_GOOGLE_GEMINI_CREDENTIAL_ID",
+          "name": "Google Gemini"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "上傳菜單 CSV": {
+      "main": [
+        [
+          {
+            "node": "解析 CSV",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "解析 CSV": {
+      "main": [
+        [
+          {
+            "node": "寫入 Qdrant（menu）",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Google Gemini（寫入）": {
+      "ai_embedding": [
+        [
+          {
+            "node": "寫入 Qdrant（menu）",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "每道菜一筆文件": {
+      "ai_document": [
+        [
+          {
+            "node": "寫入 Qdrant（menu）",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "客人點餐需求": {
+      "main": [
+        [
+          {
+            "node": "Information Extractor（抽取點餐條件）",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Information Extractor（抽取點餐條件）": {
+      "main": [
+        [
+          {
+            "node": "是否吃素？",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "是否吃素？": {
+      "main": [
+        [
+          {
+            "node": "檢索素食菜色（附加資料過濾）",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "檢索全部菜色",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "檢索素食菜色（附加資料過濾）": {
+      "main": [
+        [
+          {
+            "node": "整理候選菜色",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "檢索全部菜色": {
+      "main": [
+        [
+          {
+            "node": "整理候選菜色",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "整理候選菜色": {
+      "main": [
+        [
+          {
+            "node": "推薦菜色並計算總價",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Google Gemini（查詢）": {
+      "ai_embedding": [
+        [
+          {
+            "node": "檢索素食菜色（附加資料過濾）",
+            "type": "ai_embedding",
+            "index": 0
+          },
+          {
+            "node": "檢索全部菜色",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Information Extractor（抽取點餐條件）",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "推薦菜色並計算總價",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Taipei"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

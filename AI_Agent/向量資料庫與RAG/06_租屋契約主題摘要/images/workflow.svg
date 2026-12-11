@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1200 434"
+     width="100%"
+     height="100%"
+     preserveAspectRatio="xMidYMid meet"
+     role="img"
+     aria-labelledby="title">
+  <title id="title">範例 6 租屋契約主題摘要懶人包</title>
+  <rect width="100%" height="100%" fill="#FFFFFF" />
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+    </marker>
+  </defs>
+  <style>
+    text { font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; fill: #0F172A; }
+    .title { font-size: 25px; font-weight: 700; }
+    .label { font-size: 16px; font-weight: 700; }
+    .body { font-size: 14px; fill: #334155; }
+    .arrow { fill: none; stroke: #475569; stroke-width: 2; marker-end: url(#arrow); }
+  </style>
+  <text x="600" y="45" text-anchor="middle" class="title">範例 6 租屋契約主題摘要懶人包</text>
+  <rect x="24" y="82" width="1152" height="128" rx="13" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4" />
+  <text x="44" y="109" class="label">流程 A　建立契約說明知識庫</text>
+  <rect x="50.0" y="123" width="254.0" height="71" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" />
+  <text x="177" y="153.5" text-anchor="middle" class="label">上傳契約說明</text>
+  <text x="177" y="176.5" text-anchor="middle" class="body">Form Trigger</text>
+  <rect x="332.0" y="123" width="254.0" height="71" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" />
+  <text x="459" y="153.5" text-anchor="middle" class="label">切成小段</text>
+  <text x="459" y="176.5" text-anchor="middle" class="body">800 字元／重疊 150</text>
+  <rect x="614.0" y="123" width="254.0" height="71" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" />
+  <text x="741" y="153.5" text-anchor="middle" class="label">生成嵌入向量</text>
+  <text x="741" y="176.5" text-anchor="middle" class="body">Gemini 3072 維</text>
+  <rect x="896.0" y="123" width="254.0" height="71" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" />
+  <text x="1023" y="153.5" text-anchor="middle" class="label">寫入 Qdrant</text>
+  <text x="1023" y="176.5" text-anchor="middle" class="body">rental-guide</text>
+  <path d="M 304 158.5 L 332 158.5" class="arrow" />
+  <path d="M 586 158.5 L 614 158.5" class="arrow" />
+  <path d="M 868 158.5 L 896 158.5" class="arrow" />
+  <rect x="24" y="224" width="1152" height="128" rx="13" fill="#ECFDF5" stroke="#047857" stroke-width="1.4" />
+  <text x="44" y="251" class="label">流程 B　輸入主題，產生一頁懶人包</text>
+  <rect x="50.0" y="265" width="200.8" height="71" rx="12" fill="#FFFFFF" stroke="#047857" stroke-width="1.5" />
+  <text x="150.4" y="295.5" text-anchor="middle" class="label">輸入主題</text>
+  <text x="150.4" y="318.5" text-anchor="middle" class="body">Chat Trigger</text>
+  <rect x="274.8" y="265" width="200.8" height="71" rx="12" fill="#FFFFFF" stroke="#047857" stroke-width="1.5" />
+  <text x="375.2" y="295.5" text-anchor="middle" class="label">檢索 8 段</text>
+  <text x="375.2" y="318.5" text-anchor="middle" class="body">Qdrant rental-guide</text>
+  <rect x="499.6" y="265" width="200.8" height="71" rx="12" fill="#FFFFFF" stroke="#047857" stroke-width="1.5" />
+  <text x="600" y="295.5" text-anchor="middle" class="label">合併成長文</text>
+  <text x="600" y="318.5" text-anchor="middle" class="body">Code</text>
+  <rect x="724.4000000000001" y="265" width="200.8" height="71" rx="12" fill="#FFFFFF" stroke="#047857" stroke-width="1.5" />
+  <text x="824.8" y="295.5" text-anchor="middle" class="label">分塊摘要再合併</text>
+  <text x="824.8" y="318.5" text-anchor="middle" class="body">Summarization Chain</text>
+  <rect x="949.2" y="265" width="200.8" height="71" rx="12" fill="#FFFFFF" stroke="#047857" stroke-width="1.5" />
+  <text x="1049.6" y="295.5" text-anchor="middle" class="label">整理成回覆</text>
+  <text x="1049.6" y="318.5" text-anchor="middle" class="body">Edit Fields</text>
+  <path d="M 250.8 300.5 L 274.8 300.5" class="arrow" />
+  <path d="M 475.6 300.5 L 499.6 300.5" class="arrow" />
+  <path d="M 700.4 300.5 L 724.4 300.5" class="arrow" />
+  <path d="M 925.2 300.5 L 949.2 300.5" class="arrow" />
+  <text x="600" y="385" text-anchor="middle" class="body">散落在不同章節的條文先集中成一篇主題長文，再交給摘要鏈濃縮。</text>
+</svg>

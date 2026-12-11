@@ -18,7 +18,7 @@
 | **Web Dashboard** | 雲端控制台 | ✅ 內建 `http://localhost:6333/dashboard` |
 | **適用情境** | 課堂快速練習、n8n Cloud 用戶 | 長期專案、企業內部知識庫、自架 Docker n8n 用戶 |
 
-> 💡 **切換零成本**：Qdrant 範例 1～4 使用相同版本的 Qdrant API，只要在 n8n 把 Qdrant 節點的憑證從 `Qdrant` 切換為 `Qdrant Docker`，工作流完全不用修改就能無痛切換！
+> 💡 **切換零成本**：Qdrant 範例 1～6 使用相同版本的 Qdrant API，只要在 n8n 把 Qdrant 節點的憑證從 `Qdrant` 切換為 `Qdrant Docker`，工作流完全不用修改就能無痛切換！
 
 ---
 
@@ -154,7 +154,7 @@ curl http://localhost:6333/healthz
 
 ## 🗂️ 建立 3072 維 Collection（對應 gemini-embedding-001）
 
-打開 `http://localhost:6333/dashboard#/console`，依範例選擇指令。範例 1 使用 `credit-card`，範例 2 使用 `handbook`，範例 3 使用 `menu` 與附加資料索引，範例 4 使用 `repair-faq`。
+打開 `http://localhost:6333/dashboard#/console`，依範例選擇指令。範例 1 使用 `credit-card`，範例 2 使用 `handbook`，範例 3 使用 `menu` 與附加資料索引，範例 4 使用 `repair-faq`，範例 5 使用 `appliance-manuals` 與附加資料索引，範例 6 使用 `rental-guide`。
 
 ```http
 PUT collections/credit-card
@@ -194,9 +194,31 @@ PUT collections/repair-faq
     "distance": "Cosine"
   }
 }
+
+PUT collections/appliance-manuals
+{
+  "vectors": {
+    "size": 3072,
+    "distance": "Cosine"
+  }
+}
+
+PUT collections/appliance-manuals/index
+{
+  "field_name": "metadata.產品",
+  "field_schema": "keyword"
+}
+
+PUT collections/rental-guide
+{
+  "vectors": {
+    "size": 3072,
+    "distance": "Cosine"
+  }
+}
 ```
 
-> ⚠️ **注意**：地端 Docker 版 Qdrant 預設未強制開啟 Strict Mode，但仍強烈建議替範例 3 建立 `metadata.素食` 的 `keyword` Payload Index，除了能大幅加速過濾搜尋，也能確保設定與 Qdrant Cloud 完全一致。
+> ⚠️ **注意**：地端 Docker 版 Qdrant 預設未強制開啟 Strict Mode，但仍強烈建議替範例 3 的 `metadata.素食` 與範例 5 的 `metadata.產品` 建立 `keyword` 附加資料索引（Payload Index），除了能大幅加速過濾搜尋，也能確保設定與 Qdrant Cloud 完全一致。
 
 ---
 

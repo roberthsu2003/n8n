@@ -88,7 +88,7 @@ curl -X POST "https://openrouter.ai/api/v1/chat/completions" \
 
 ## 4. 在 n8n 中串接 OpenRouter
 
-OpenRouter 完全相容於 OpenAI 規範，在 n8n 中只需透過內建的 **OpenAI Chat Model** 節點並設定自訂 Base URL 即可直接連線。
+OpenRouter 完全相容於 OpenAI 規範，在 n8n 中只要在 **OpenAI 憑證（Credential）** 填入 OpenRouter 的 Base URL，再搭配內建的 **OpenAI Chat Model** 節點即可直接連線。
 
 ### 步驟一：建立 OpenAI Credential 憑證（填入 Base URL）
 
@@ -121,11 +121,11 @@ OpenRouter 完全相容於 OpenAI 規範，在 n8n 中只需透過內建的 **Op
        ```
        *(或 `google/gemini-2.0-flash-001`)*
      - **清單選取（From list）**：切換為 `From list`，等待系統從 OpenRouter 自動同步載入模型清單後點選。
-   - **Base URL (關鍵設定)**：展開下方 **Options** ➔ 點擊 **Add Option** ➔ 勾選 **Base URL**，輸入：
-     ```text
-     https://openrouter.ai/api/v1
-     ```
+   - **Use Responses API（關閉）**：新版節點預設開啟，會改用 OpenAI 專屬的 Responses API。OpenRouter 主要提供一般的對話補全（Chat Completions）介面，建議把這個開關 **關閉**，相容性最好。
    - **Sampling Temperature**：公務分析與法規諮詢建議設為 `0.2`；一般問答建議設為 `0.7`。
+
+> [!NOTE]
+> **節點裡找不到 Base URL 選項？** 這是正常的。OpenAI Chat Model 節點從 1.1 版起就移除了 Options 裡的 Base URL，連線網址一律讀取 **憑證（Credential）** 中的設定。只要步驟一的憑證填好 `https://openrouter.ai/api/v1`，節點就會自動連到 OpenRouter。
 
 ### 🚀 一鍵複製測試工作流 (Workflow JSON)
 
@@ -162,7 +162,7 @@ OpenRouter 完全相容於 OpenAI 規範，在 n8n 中只需透過內建的 **Op
         "options": {}
       },
       "type": "@n8n/n8n-nodes-langchain.chatTrigger",
-      "typeVersion": 1.4,
+      "typeVersion": 1.5,
       "position": [
         1200,
         1390
@@ -194,6 +194,7 @@ OpenRouter 完全相容於 OpenAI 規範，在 n8n 中只需透過內建的 **Op
           "value": "meta-llama/llama-3.3-70b-instruct",
           "mode": "id"
         },
+        "responsesApiEnabled": false,
         "options": {
           "maxTokens": 1024,
           "temperature": 0.5
@@ -206,7 +207,7 @@ OpenRouter 完全相容於 OpenAI 規範，在 n8n 中只需透過內建的 **Op
         1420,
         1600
       ],
-      "typeVersion": 1.2
+      "typeVersion": 1.3
     }
   ],
   "connections": {
@@ -261,3 +262,11 @@ OpenRouter 完全相容於 OpenAI 規範，在 n8n 中只需透過內建的 **Op
   1. **重新貼上 API Key（最有效解法）**：進入 Credentials 編輯該憑證，**清空 API Key 欄位並重新複製貼上**（可先貼到純文字記事本過濾格式，確保前後無多餘空格）。
   2. **檢查工作流程名稱**：點擊 n8n 左上角的工作流程名稱，確認已改為 **純英文或數字**（例如 `OpenRouter-Test`），並按下儲存。
   3. **重新整理頁面**：按下 `F5` / `Cmd + R` 重新整理瀏覽器後重新執行測試即可！
+
+### Q5：連線時出現 `404`，或錯誤訊息提到 `responses` 端點？
+- **原因**：OpenAI Chat Model 節點新版預設開啟 **Use Responses API**，會改呼叫 OpenAI 的 `/responses` 端點。OpenRouter 主要提供一般的對話補全（Chat Completions）介面，部分模型不支援這個端點。
+- **解決方式**：打開 OpenAI Chat Model 節點，把 **Use Responses API** 開關關閉後重新執行。
+
+### Q6：節點的 Options 裡找不到 Base URL？
+- **原因**：新版節點已移除這個選項，連線網址改由憑證決定。
+- **解決方式**：到 **Credentials** 編輯 `OpenRouter API` 憑證，確認 **Base URL** 欄位填的是 `https://openrouter.ai/api/v1`。

@@ -1,0 +1,613 @@
+{
+  "name": "Qdrant 範例 5：家電客服意圖分類與手冊檢索",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "### 🅰️ 流程 A：建立知識庫（上傳一次即可）\n選產品 ➔ 上傳手冊 ➔ 每一段都帶上 `metadata.產品` ➔ 存進 `appliance-manuals`\n⚠️ 請先在 Qdrant 為 `metadata.產品` 建立 `keyword` 索引",
+        "height": 560,
+        "width": 900,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        -120
+      ],
+      "id": "c6c61cf9-1818-5d81-a984-9b777ff886ec",
+      "name": "流程 A"
+    },
+    {
+      "parameters": {
+        "formTitle": "📤 上傳產品手冊",
+        "formDescription": "選擇產品類別並上傳對應的使用手冊（.txt）。三本手冊各上傳一次，都會寫入 Qdrant 的 appliance-manuals 集合。",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "產品類別",
+              "fieldName": "產品",
+              "fieldType": "dropdown",
+              "requiredField": true,
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "冷氣機"
+                  },
+                  {
+                    "option": "洗衣機"
+                  },
+                  {
+                    "option": "路由器"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "上傳檔案",
+              "fieldName": "檔案",
+              "fieldType": "file",
+              "requiredField": true,
+              "multipleFiles": false,
+              "acceptFileTypes": ".txt,.md"
+            }
+          ]
+        },
+        "options": {
+          "appendAttribution": false,
+          "buttonLabel": "上傳並寫入 Qdrant"
+        }
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.7,
+      "position": [
+        0,
+        0
+      ],
+      "id": "f504802b-c306-590f-83a3-5efd871254f7",
+      "name": "上傳產品手冊",
+      "webhookId": "299fe91d-7321-547c-9a09-394f30308136"
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "qdrantCollection": {
+          "__rl": true,
+          "value": "appliance-manuals",
+          "mode": "list",
+          "cachedResultName": "appliance-manuals"
+        },
+        "options": {
+          "collectionConfig": "{\n  \"vectors\": {\n    \"size\": 3072,\n    \"distance\": \"Cosine\"\n  }\n}"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
+      "typeVersion": 1.4,
+      "position": [
+        300,
+        0
+      ],
+      "id": "29dba7b3-bb47-5944-9fac-2ff9f20a4c09",
+      "name": "寫入 Qdrant（appliance-manuals）",
+      "credentials": {
+        "qdrantApi": {
+          "id": "YOUR_QDRANT_CREDENTIAL_ID",
+          "name": "Qdrant"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-embedding-001"
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        240,
+        220
+      ],
+      "id": "efc17320-a392-5bfa-8a83-69cbfb91cf93",
+      "name": "Embeddings Google Gemini（寫入）",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "YOUR_GOOGLE_GEMINI_CREDENTIAL_ID",
+          "name": "Google Gemini"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "dataType": "binary",
+        "loader": "textLoader",
+        "textSplittingMode": "custom",
+        "options": {
+          "metadata": {
+            "metadataValues": [
+              {
+                "name": "產品",
+                "value": "={{ $json.產品 }}"
+              },
+              {
+                "name": "來源",
+                "value": "={{ $json.產品 }}使用手冊"
+              }
+            ]
+          }
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        460,
+        220
+      ],
+      "id": "a3dec32c-684f-5c2c-bafd-f41f8432effc",
+      "name": "讀取上傳檔案"
+    },
+    {
+      "parameters": {
+        "chunkSize": 800,
+        "chunkOverlap": 150,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
+      "typeVersion": 1,
+      "position": [
+        540,
+        380
+      ],
+      "id": "cf5ceb0f-b68f-5db5-bf52-008cef851087",
+      "name": "切成小段"
+    },
+    {
+      "parameters": {
+        "content": "### 🅱️ 流程 B：先分類意圖，再到對應的手冊找答案\nText Classifier 判斷是哪一種產品 ➔ 設定 `產品` ➔ 匯流到同一個 Qdrant 節點，用 `metadata.產品` 過濾 ➔ 依手冊回答\n分類不到的問題走 Other，轉給真人客服。試試看：`冷氣遙控器一直顯示 E3 是什麼意思？`",
+        "height": 900,
+        "width": 1660,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        500
+      ],
+      "id": "53eae632-014e-5c00-87bb-aed64870772f",
+      "name": "流程 B"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        820
+      ],
+      "id": "5376ca04-1d57-5d93-a380-29b5909eb0ba",
+      "name": "顧客諮詢",
+      "webhookId": "ac34bf6a-a858-510c-8f23-8148d8d628b1"
+    },
+    {
+      "parameters": {
+        "inputText": "={{ $json.chatInput }}",
+        "categories": {
+          "categories": [
+            {
+              "category": "air_conditioner",
+              "description": "冷氣機：冷房與暖房、遙控器操作、濾網清潔、漏水、異音、錯誤代碼 E1～E5、冷氣安裝與保固"
+            },
+            {
+              "category": "washing_machine",
+              "description": "洗衣機：洗衣程式、衣物分類與容量、排水、異味、滾筒清潔、錯誤代碼 E01～E05、洗衣機保固"
+            },
+            {
+              "category": "router",
+              "description": "無線路由器：WiFi 設定、上網斷線、訊號強度、2.4G 與 5G、管理員密碼、恢復原廠設定"
+            }
+          ]
+        },
+        "options": {
+          "fallback": "other"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.textClassifier",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        820
+      ],
+      "id": "a019c844-37f6-55de-a0cf-cbaa7838a87c",
+      "name": "Text Classifier（判斷產品）"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8d2be3d3-191f-59e5-bd47-530ff5e79a1b",
+              "name": "產品",
+              "value": "冷氣機",
+              "type": "string"
+            },
+            {
+              "id": "c2e74177-a120-5060-809d-1f3a13e8dddb",
+              "name": "問題",
+              "value": "={{ $('顧客諮詢').item.json.chatInput }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        580,
+        620
+      ],
+      "id": "9632dde7-da50-522b-9fd0-8d9698b46b4a",
+      "name": "設定產品：冷氣機"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5abb2564-7ebe-5c36-b8b2-eea717cbe7cd",
+              "name": "產品",
+              "value": "洗衣機",
+              "type": "string"
+            },
+            {
+              "id": "52180194-7e58-551a-ab9d-0b4cf53c3b46",
+              "name": "問題",
+              "value": "={{ $('顧客諮詢').item.json.chatInput }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        580,
+        800
+      ],
+      "id": "f2587d06-dcf5-5bb3-ad4f-b2d984d69cec",
+      "name": "設定產品：洗衣機"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f0d27018-3641-500a-8944-18f00c04e6a9",
+              "name": "產品",
+              "value": "路由器",
+              "type": "string"
+            },
+            {
+              "id": "2d51ae81-c926-5c9d-9373-9762f3795b60",
+              "name": "問題",
+              "value": "={{ $('顧客諮詢').item.json.chatInput }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        580,
+        980
+      ],
+      "id": "3005d105-8f99-51c2-872c-d745ff3975e8",
+      "name": "設定產品：路由器"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "9f5bbbce-b89b-58e5-8733-4f382b6489c4",
+              "name": "output",
+              "value": "=這個問題不在冷氣機、洗衣機、路由器的產品手冊範圍內，已幫您轉給真人客服，將於上班時間內回覆您。\n\n（意圖分類結果：Other，未查詢知識庫）",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        580,
+        1180
+      ],
+      "id": "ea9f1cf3-889f-580a-b6d0-3ee6ec486cef",
+      "name": "其他問題：轉真人客服"
+    },
+    {
+      "parameters": {
+        "mode": "load",
+        "qdrantCollection": {
+          "__rl": true,
+          "value": "appliance-manuals",
+          "mode": "list",
+          "cachedResultName": "appliance-manuals"
+        },
+        "prompt": "={{ $json.問題 }}",
+        "topK": 4,
+        "options": {
+          "searchFilterJson": "={\n  \"must\": [\n    {\n      \"key\": \"metadata.產品\",\n      \"match\": {\n        \"value\": \"{{ $json.產品 }}\"\n      }\n    }\n  ]\n}"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
+      "typeVersion": 1.4,
+      "position": [
+        860,
+        800
+      ],
+      "id": "e66545a2-fe7c-5be5-b159-492a433adc6c",
+      "name": "依產品檢索手冊（metadata 過濾）",
+      "credentials": {
+        "qdrantApi": {
+          "id": "YOUR_QDRANT_CREDENTIAL_ID",
+          "name": "Qdrant"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-embedding-001"
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        860,
+        1020
+      ],
+      "id": "d09ecf6b-0f8b-5ab9-b01f-e2eabb8cc5d9",
+      "name": "Embeddings Google Gemini（查詢）",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "YOUR_GOOGLE_GEMINI_CREDENTIAL_ID",
+          "name": "Google Gemini"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Qdrant 一次回傳多筆段落（多個 item），先合併成 1 筆，下一個節點才只會呼叫一次模型\nconst items = $input.all();\n// 過濾後的段落都來自同一本手冊，從 metadata 取出產品名稱\nconst product = items[0]?.json.document?.metadata?.產品 ?? '未知產品';\n\nconst context = items\n  .map((item, i) => {\n    const doc = item.json.document ?? item.json;\n    const score = item.json.score !== undefined ? Number(item.json.score).toFixed(3) : 'N/A';\n    return `【手冊段落 ${i + 1}｜相似度 ${score}】\\n${doc.pageContent ?? ''}`;\n  })\n  .join('\\n\\n---\\n\\n');\n\nreturn [{\n  json: {\n    product,\n    question: $('顧客諮詢').first().json.chatInput,\n    context: context || '（沒有找到相關段落）'\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        800
+      ],
+      "id": "ffe5583e-8caa-5f47-8975-d6aa78db8058",
+      "name": "合併手冊段落"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=你是「樂居家電」的售後客服，負責回答{{ $json.product }}的問題。請只根據下方手冊段落回答，使用繁體中文。\n\n【顧客問題】\n{{ $json.question }}\n\n【{{ $json.product }}使用手冊段落】\n{{ $json.context }}\n\n規則：\n1. 先用一句話說明可能的原因，再用編號步驟寫出顧客可以自己做的處理方式。\n2. 手冊寫明需要聯絡維修或涉及保固時，清楚說明並提醒顧客準備購買證明。\n3. 手冊沒有提到的內容不可自行補充，請改說「這部分需要專人確認」。\n4. 第一行寫「🏷️ 產品：{{ $json.product }}」，最後一行寫「📖 依據：手冊的章節名稱」。"
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        1360,
+        800
+      ],
+      "id": "34b73722-3541-5b92-bb5f-94a19b325cd4",
+      "name": "依手冊產生客服回覆"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.8-flash",
+        "options": {
+          "temperature": 0.1
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        240,
+        1060
+      ],
+      "id": "346dd01f-263a-570c-9c3e-b9907d9f82ae",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "YOUR_GOOGLE_GEMINI_CREDENTIAL_ID",
+          "name": "Google Gemini"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "上傳產品手冊": {
+      "main": [
+        [
+          {
+            "node": "寫入 Qdrant（appliance-manuals）",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Google Gemini（寫入）": {
+      "ai_embedding": [
+        [
+          {
+            "node": "寫入 Qdrant（appliance-manuals）",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "讀取上傳檔案": {
+      "ai_document": [
+        [
+          {
+            "node": "寫入 Qdrant（appliance-manuals）",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "切成小段": {
+      "ai_textSplitter": [
+        [
+          {
+            "node": "讀取上傳檔案",
+            "type": "ai_textSplitter",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Text Classifier（判斷產品）": {
+      "main": [
+        [
+          {
+            "node": "設定產品：冷氣機",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "設定產品：洗衣機",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "設定產品：路由器",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "其他問題：轉真人客服",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "顧客諮詢": {
+      "main": [
+        [
+          {
+            "node": "Text Classifier（判斷產品）",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "設定產品：冷氣機": {
+      "main": [
+        [
+          {
+            "node": "依產品檢索手冊（metadata 過濾）",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "設定產品：洗衣機": {
+      "main": [
+        [
+          {
+            "node": "依產品檢索手冊（metadata 過濾）",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "設定產品：路由器": {
+      "main": [
+        [
+          {
+            "node": "依產品檢索手冊（metadata 過濾）",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "依產品檢索手冊（metadata 過濾）": {
+      "main": [
+        [
+          {
+            "node": "合併手冊段落",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "合併手冊段落": {
+      "main": [
+        [
+          {
+            "node": "依手冊產生客服回覆",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Google Gemini（查詢）": {
+      "ai_embedding": [
+        [
+          {
+            "node": "依產品檢索手冊（metadata 過濾）",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Text Classifier（判斷產品）",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "依手冊產生客服回覆",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Taipei"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

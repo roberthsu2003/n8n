@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1200 560"
+     width="100%"
+     height="100%"
+     preserveAspectRatio="xMidYMid meet"
+     role="img"
+     aria-labelledby="title">
+  <title id="title">範例 3 點餐需求欄位抽取與菜單推薦</title>
+  <rect width="100%" height="100%" fill="#FFFFFF" />
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+    </marker>
+  </defs>
+  <style>
+    text { font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; fill: #0F172A; }
+    .title { font-size: 25px; font-weight: 700; }
+    .label { font-size: 16px; font-weight: 700; }
+    .body { font-size: 14px; fill: #334155; }
+    .arrow { fill: none; stroke: #475569; stroke-width: 2; marker-end: url(#arrow); }
+  </style>
+  <text x="600" y="45" text-anchor="middle" class="title">範例 3 點餐需求欄位抽取與菜單推薦</text>
+  <rect x="24" y="82" width="1152" height="128" rx="13" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4" />
+  <text x="44" y="109" class="label">流程 A　菜單上架</text>
+  <rect x="50.0" y="123" width="254.0" height="71" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" />
+  <text x="177" y="153.5" text-anchor="middle" class="label">上傳菜單 CSV</text>
+  <text x="177" y="176.5" text-anchor="middle" class="body">Form Trigger</text>
+  <rect x="332.0" y="123" width="254.0" height="71" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" />
+  <text x="459" y="153.5" text-anchor="middle" class="label">解析 CSV</text>
+  <text x="459" y="176.5" text-anchor="middle" class="body">40 道菜</text>
+  <rect x="614.0" y="123" width="254.0" height="71" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" />
+  <text x="741" y="153.5" text-anchor="middle" class="label">每道菜一筆文件</text>
+  <text x="741" y="176.5" text-anchor="middle" class="body">附上素食等 Metadata</text>
+  <rect x="896.0" y="123" width="254.0" height="71" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" />
+  <text x="1023" y="153.5" text-anchor="middle" class="label">寫入 Qdrant</text>
+  <text x="1023" y="176.5" text-anchor="middle" class="body">menu</text>
+  <path d="M 304 158.5 L 332 158.5" class="arrow" />
+  <path d="M 586 158.5 L 614 158.5" class="arrow" />
+  <path d="M 868 158.5 L 896 158.5" class="arrow" />
+  <rect x="24" y="224" width="1152" height="280" rx="13" fill="#ECFDF5" stroke="#047857" stroke-width="1.4" />
+  <text x="44" y="251" class="label">流程 B　從一句話抽出點餐條件</text>
+  <rect x="44" y="320" width="150" height="71" rx="12" fill="#FFFFFF" stroke="#047857" stroke-width="1.5" />
+  <text x="119" y="350.5" text-anchor="middle" class="label">客人點餐</text>
+  <text x="119" y="373.5" text-anchor="middle" class="body">Chat Trigger</text>
+  <rect x="218" y="320" width="190" height="71" rx="12" fill="#FFFFFF" stroke="#047857" stroke-width="1.5" />
+  <text x="313" y="350.5" text-anchor="middle" class="label">抽取 6 個欄位</text>
+  <text x="313" y="373.5" text-anchor="middle" class="body">Information Extractor</text>
+  <rect x="432" y="320" width="130" height="71" rx="12" fill="#FFFFFF" stroke="#047857" stroke-width="1.5" />
+  <text x="497" y="350.5" text-anchor="middle" class="label">是否吃素？</text>
+  <text x="497" y="373.5" text-anchor="middle" class="body">IF</text>
+  <rect x="588" y="262" width="200" height="71" rx="12" fill="#FFFFFF" stroke="#047857" stroke-width="1.5" />
+  <text x="688" y="292.5" text-anchor="middle" class="label">檢索素食菜色</text>
+  <text x="688" y="315.5" text-anchor="middle" class="body">過濾 素食 = 是</text>
+  <rect x="588" y="378" width="200" height="71" rx="12" fill="#FFFFFF" stroke="#047857" stroke-width="1.5" />
+  <text x="688" y="408.5" text-anchor="middle" class="label">檢索全部菜色</text>
+  <text x="688" y="431.5" text-anchor="middle" class="body">不加過濾</text>
+  <rect x="814" y="320" width="140" height="71" rx="12" fill="#FFFFFF" stroke="#047857" stroke-width="1.5" />
+  <text x="884" y="350.5" text-anchor="middle" class="label">整理候選</text>
+  <text x="884" y="373.5" text-anchor="middle" class="body">Code</text>
+  <rect x="978" y="320" width="178" height="71" rx="12" fill="#FFFFFF" stroke="#047857" stroke-width="1.5" />
+  <text x="1067" y="350.5" text-anchor="middle" class="label">推薦並算總價</text>
+  <text x="1067" y="373.5" text-anchor="middle" class="body">Basic LLM Chain</text>
+  <path d="M 194 355.5 L 218 355.5" class="arrow" />
+  <path d="M 408 355.5 L 432 355.5" class="arrow" />
+  <path d="M 562 355.5 L 575 355.5 L 575 297.5 L 588 297.5" class="arrow" />
+  <path d="M 562 355.5 L 575 355.5 L 575 413.5 L 588 413.5" class="arrow" />
+  <path d="M 788 297.5 L 801 297.5 L 801 355.5 L 814 355.5" class="arrow" />
+  <path d="M 788 413.5 L 801 413.5 L 801 355.5 L 814 355.5" class="arrow" />
+  <path d="M 954 355.5 L 978 355.5" class="arrow" />
+  <rect x="218" y="408" width="344" height="80" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-dasharray="5 4" />
+  <text x="234" y="432" class="body">is_vegetarian・vegetarian_type・budget</text>
+  <text x="234" y="456" class="body">max_spice_level・allergens・search_query</text>
+  <text x="234" y="478" class="body">硬性條件拿去過濾，口味描述拿去語意搜尋</text>
+  <text x="600" y="535" text-anchor="middle" class="body">先把口語需求拆成欄位，再分別交給過濾器、語意搜尋與推薦提示詞。</text>
+</svg>

@@ -1,0 +1,535 @@
+{
+  "name": "Qdrant 範例 4：顧客留言情緒分流與 FAQ 回覆",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "### 🅰️ 流程 A：建立知識庫（上傳一次即可）\n上傳 FAQ ➔ 依 Markdown 標題切塊 ➔ Gemini 轉成 3072 維向量 ➔ 存進 `repair-faq`",
+        "height": 560,
+        "width": 900,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        -120
+      ],
+      "id": "c232d50b-539c-5aac-898c-b1a25b6ad8d1",
+      "name": "流程 A"
+    },
+    {
+      "parameters": {
+        "formTitle": "📤 上傳維修 FAQ",
+        "formDescription": "上傳 快修通維修服務FAQ.md，系統會切塊並寫入 Qdrant 的 repair-faq 集合（重複上傳前請先清空集合）。",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "上傳檔案",
+              "fieldName": "檔案",
+              "fieldType": "file",
+              "requiredField": true,
+              "multipleFiles": false,
+              "acceptFileTypes": ".md,.txt"
+            }
+          ]
+        },
+        "options": {
+          "appendAttribution": false,
+          "buttonLabel": "上傳並寫入 Qdrant"
+        }
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.7,
+      "position": [
+        0,
+        0
+      ],
+      "id": "cae99bfe-9cc8-518f-8771-3c57bd5e2d30",
+      "name": "上傳維修 FAQ",
+      "webhookId": "1ce6a6e6-a6db-5731-b51f-a83520db2921"
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "qdrantCollection": {
+          "__rl": true,
+          "value": "repair-faq",
+          "mode": "list",
+          "cachedResultName": "repair-faq"
+        },
+        "options": {
+          "collectionConfig": "{\n  \"vectors\": {\n    \"size\": 3072,\n    \"distance\": \"Cosine\"\n  }\n}"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
+      "typeVersion": 1.4,
+      "position": [
+        300,
+        0
+      ],
+      "id": "9d61504a-fc20-51fb-b2ab-282c39f534af",
+      "name": "寫入 Qdrant（repair-faq）",
+      "credentials": {
+        "qdrantApi": {
+          "id": "YOUR_QDRANT_CREDENTIAL_ID",
+          "name": "Qdrant"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-embedding-001"
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        240,
+        220
+      ],
+      "id": "84a6ce81-244b-5398-b458-66ab2cce782a",
+      "name": "Embeddings Google Gemini（寫入）",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "YOUR_GOOGLE_GEMINI_CREDENTIAL_ID",
+          "name": "Google Gemini"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "dataType": "binary",
+        "loader": "textLoader",
+        "textSplittingMode": "custom",
+        "options": {
+          "metadata": {
+            "metadataValues": [
+              {
+                "name": "來源",
+                "value": "快修通維修服務FAQ"
+              }
+            ]
+          }
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        460,
+        220
+      ],
+      "id": "dc4795c5-11cc-5578-90b3-1bd742bfa107",
+      "name": "讀取上傳檔案"
+    },
+    {
+      "parameters": {
+        "chunkSize": 600,
+        "chunkOverlap": 100,
+        "options": {
+          "splitCode": "markdown"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
+      "typeVersion": 1,
+      "position": [
+        540,
+        380
+      ],
+      "id": "0d0b7c82-bc89-5b69-83d1-abbfe521df20",
+      "name": "切成小段"
+    },
+    {
+      "parameters": {
+        "content": "### 🅱️ 流程 B：依顧客情緒決定怎麼回覆\n🟢 正面：直接致謝，**不查資料庫**　⚪ 中立：查 FAQ 回答　🔴 負面：查保固條款，產出安撫回覆與主管告警\n試試看：`上個月才換的螢幕，這禮拜觸控又失靈，太誇張了！`",
+        "height": 800,
+        "width": 1600,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        500
+      ],
+      "id": "54603cb9-5d32-516a-bf24-598b1c740303",
+      "name": "流程 B"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        760
+      ],
+      "id": "4cfb0254-b0a5-54f6-afff-35cf70e7a05c",
+      "name": "顧客留言",
+      "webhookId": "ed7c2f74-ecab-5022-ae39-c7a889c179d6"
+    },
+    {
+      "parameters": {
+        "inputText": "={{ $json.chatInput }}",
+        "options": {
+          "categories": "Positive, Neutral, Negative",
+          "includeDetailedResults": true
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.sentimentAnalysis",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        760
+      ],
+      "id": "88aeb355-66c0-54ed-8a9a-4b6c9a759686",
+      "name": "Sentiment Analysis（判斷情緒）"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "12159489-ef99-5996-a9bc-ceedd11867e5",
+              "name": "output",
+              "value": "=💖 感謝您的肯定！我們已把您的留言轉給負責的技師。\n\n（情緒判斷：{{ $json.sentimentAnalysis.category }}，信心 {{ $json.sentimentAnalysis.confidence }}；正面留言不需要查詢知識庫，省下一次檢索與模型呼叫）",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        560,
+        600
+      ],
+      "id": "4d1ac486-988e-5a07-a5d8-e45e5fc8308c",
+      "name": "🟢 正面：致謝回覆"
+    },
+    {
+      "parameters": {
+        "mode": "load",
+        "qdrantCollection": {
+          "__rl": true,
+          "value": "repair-faq",
+          "mode": "list",
+          "cachedResultName": "repair-faq"
+        },
+        "prompt": "={{ $('顧客留言').first().json.chatInput }}",
+        "topK": 4,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
+      "typeVersion": 1.4,
+      "position": [
+        560,
+        800
+      ],
+      "id": "0dc19b9c-bcbf-5f22-a8d3-0aef2cf054ff",
+      "name": "⚪ 查詢 FAQ（一般詢問）",
+      "credentials": {
+        "qdrantApi": {
+          "id": "YOUR_QDRANT_CREDENTIAL_ID",
+          "name": "Qdrant"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "load",
+        "qdrantCollection": {
+          "__rl": true,
+          "value": "repair-faq",
+          "mode": "list",
+          "cachedResultName": "repair-faq"
+        },
+        "prompt": "=保固範圍 人為損壞 收費 {{ $('顧客留言').first().json.chatInput }}",
+        "topK": 5,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
+      "typeVersion": 1.4,
+      "position": [
+        560,
+        1060
+      ],
+      "id": "2d7114a0-23b4-59f3-8fa0-c6d2f9b6c2fc",
+      "name": "🔴 查詢保固與收費條款（客訴）",
+      "credentials": {
+        "qdrantApi": {
+          "id": "YOUR_QDRANT_CREDENTIAL_ID",
+          "name": "Qdrant"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-embedding-001"
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        460,
+        1220
+      ],
+      "id": "36d7f7c0-3f07-50a8-b3c9-55887728a824",
+      "name": "Embeddings Google Gemini（查詢）",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "YOUR_GOOGLE_GEMINI_CREDENTIAL_ID",
+          "name": "Google Gemini"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Qdrant 一次回傳多筆段落（多個 item），先合併成 1 筆，下一個節點才只會呼叫一次模型\nconst items = $input.all();\nconst context = items\n  .map((item, i) => {\n    const doc = item.json.document ?? item.json;\n    const score = item.json.score !== undefined ? Number(item.json.score).toFixed(3) : 'N/A';\n    return `【FAQ 段落 ${i + 1}｜相似度 ${score}】\\n${doc.pageContent ?? ''}`;\n  })\n  .join('\\n\\n---\\n\\n');\n\nreturn [{\n  json: {\n    message: $('顧客留言').first().json.chatInput,\n    context: context || '（沒有找到相關段落）'\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        820,
+        800
+      ],
+      "id": "9a5d1892-46bd-5941-82a1-2ffce8e67def",
+      "name": "合併 FAQ 段落（一般）"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Qdrant 一次回傳多筆段落（多個 item），先合併成 1 筆，下一個節點才只會呼叫一次模型\nconst items = $input.all();\nconst context = items\n  .map((item, i) => {\n    const doc = item.json.document ?? item.json;\n    const score = item.json.score !== undefined ? Number(item.json.score).toFixed(3) : 'N/A';\n    return `【FAQ 段落 ${i + 1}｜相似度 ${score}】\\n${doc.pageContent ?? ''}`;\n  })\n  .join('\\n\\n---\\n\\n');\n\nreturn [{\n  json: {\n    message: $('顧客留言').first().json.chatInput,\n    context: context || '（沒有找到相關段落）'\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        820,
+        1060
+      ],
+      "id": "14bfdad5-ef1f-5468-85fd-d5cdac35fd73",
+      "name": "合併 FAQ 段落（客訴）"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=你是「快修通 3C 維修中心」的客服人員。請只根據下方 FAQ 段落回答顧客，語氣親切專業，使用繁體中文。\n\n【顧客留言】\n{{ $json.message }}\n\n【FAQ 段落】\n{{ $json.context }}\n\n規則：\n1. 直接回答顧客問的每一件事，寫出時間、金額與條件。\n2. FAQ 沒有提到的內容，請回覆「這部分需要由專人確認，請來電 02-2311-0000」，不要自行猜測。\n3. 結尾附上「📖 依據：Q○」標示引用的 FAQ 題號。"
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        1060,
+        800
+      ],
+      "id": "f3177a7a-10ea-5f11-9041-448d3ed4ace8",
+      "name": "產生 FAQ 標準回覆"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=你是「快修通 3C 維修中心」的資深客服。顧客留言被判斷為負面情緒，請只根據下方 FAQ 段落處理，使用繁體中文。\n\n【顧客留言】\n{{ $json.message }}\n\n【FAQ 段落（保固與收費條款）】\n{{ $json.context }}\n\n請輸出兩個區塊：\n\n### 💬 給顧客的回覆\n- 先同理顧客的感受並致歉，再依 FAQ 說明保固範圍與可能的費用。\n- 不可承諾 FAQ 沒寫的補償或免費維修；需要檢測才能判斷時，請邀請顧客帶維修單據到店免費檢測。\n\n### 🚨 給店長的內部告警\n- 問題摘要（一句話）\n- 可能適用的 FAQ 條款與題號\n- 建議的下一步處理"
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        1060,
+        1060
+      ],
+      "id": "849f2eec-ab00-542a-b24f-c6d1f45961e7",
+      "name": "產生安撫回覆與主管告警"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.8-flash",
+        "options": {
+          "temperature": 0.2
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        240,
+        1000
+      ],
+      "id": "dd1710cc-7999-57dc-ae06-4465e1c7fb6d",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "YOUR_GOOGLE_GEMINI_CREDENTIAL_ID",
+          "name": "Google Gemini"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "上傳維修 FAQ": {
+      "main": [
+        [
+          {
+            "node": "寫入 Qdrant（repair-faq）",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Google Gemini（寫入）": {
+      "ai_embedding": [
+        [
+          {
+            "node": "寫入 Qdrant（repair-faq）",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "讀取上傳檔案": {
+      "ai_document": [
+        [
+          {
+            "node": "寫入 Qdrant（repair-faq）",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "切成小段": {
+      "ai_textSplitter": [
+        [
+          {
+            "node": "讀取上傳檔案",
+            "type": "ai_textSplitter",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "顧客留言": {
+      "main": [
+        [
+          {
+            "node": "Sentiment Analysis（判斷情緒）",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sentiment Analysis（判斷情緒）": {
+      "main": [
+        [
+          {
+            "node": "🟢 正面：致謝回覆",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "⚪ 查詢 FAQ（一般詢問）",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "🔴 查詢保固與收費條款（客訴）",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "⚪ 查詢 FAQ（一般詢問）": {
+      "main": [
+        [
+          {
+            "node": "合併 FAQ 段落（一般）",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "合併 FAQ 段落（一般）": {
+      "main": [
+        [
+          {
+            "node": "產生 FAQ 標準回覆",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🔴 查詢保固與收費條款（客訴）": {
+      "main": [
+        [
+          {
+            "node": "合併 FAQ 段落（客訴）",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "合併 FAQ 段落（客訴）": {
+      "main": [
+        [
+          {
+            "node": "產生安撫回覆與主管告警",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Google Gemini（查詢）": {
+      "ai_embedding": [
+        [
+          {
+            "node": "⚪ 查詢 FAQ（一般詢問）",
+            "type": "ai_embedding",
+            "index": 0
+          },
+          {
+            "node": "🔴 查詢保固與收費條款（客訴）",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Sentiment Analysis（判斷情緒）",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "產生 FAQ 標準回覆",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "產生安撫回覆與主管告警",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Taipei"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

@@ -141,6 +141,7 @@
 ## 📥 相關檔案下載
 
 - [🚀 下載完整工作流（JSON）](./Information_Extractor.json)
+- [🔎 Qdrant 版練習：點餐需求欄位抽取](../../向量資料庫與RAG/03_點餐需求欄位抽取/README.md)
 - [🔑 OpenRouter 多模型聚合平台設定](../../../openrouter/README.md)
 - [🔑 NVIDIA NIM 微服務模型設定](../../../nvidia_nim/README.md)
 - [📚 JSON Schema 官方範例](https://json-schema.org/learn/miscellaneous-examples)

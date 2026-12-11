@@ -1,4 +1,4 @@
-📍 **目前位置**：[🏠 AI Agent 與 LLM 模型整合](../../README.md) › [02 向量資料庫實作](../README.md) › **範例 1／4 · 信用卡知識庫問答**<br>
+📍 **目前位置**：[🏠 AI Agent 與 LLM 模型整合](../../README.md) › [02 向量資料庫實作](../README.md) › **範例 1／6 · 信用卡知識庫問答**<br>
 ⬅️ **上一步**：[Qdrant 前置設定](../README.md#qdrant-setup)
 
 ---
@@ -74,4 +74,4 @@
 
 | ⬅️ 上一步 | 🏠 回總覽 | 下一步 ➔ |
 | :--- | :---: | ---: |
-| ⬅️ [Qdrant 前置設定](../README.md#qdrant-setup) | [🏠 向量資料庫實作總覽](../README.md) | [範例 2 公司員工手冊問答](../05_公司員工手冊問答機器人/README.md) ➔ |
+| ⬅️ [Qdrant 前置設定](../README.md#qdrant-setup) | [🏠 向量資料庫實作總覽](../README.md) | [範例 2 外籍同仁手冊翻譯問答](../02_外籍同仁手冊翻譯問答/README.md) ➔ |

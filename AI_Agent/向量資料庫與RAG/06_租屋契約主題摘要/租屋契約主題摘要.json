@@ -1,0 +1,421 @@
+{
+  "name": "Qdrant 範例 6：租屋契約主題摘要懶人包",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "### 🅰️ 流程 A：建立知識庫（上傳一次即可）\n上傳契約說明 ➔ 切塊 ➔ Gemini 轉成 3072 維向量 ➔ 存進 `rental-guide`",
+        "height": 560,
+        "width": 900,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        -120
+      ],
+      "id": "1938a799-5596-5feb-8e83-dece053fa1fb",
+      "name": "流程 A"
+    },
+    {
+      "parameters": {
+        "formTitle": "📤 上傳租屋契約說明",
+        "formDescription": "上傳 租屋契約範本與說明.txt，系統會切塊並寫入 Qdrant 的 rental-guide 集合（重複上傳前請先清空集合）。",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "上傳檔案",
+              "fieldName": "檔案",
+              "fieldType": "file",
+              "requiredField": true,
+              "multipleFiles": false,
+              "acceptFileTypes": ".txt,.md"
+            }
+          ]
+        },
+        "options": {
+          "appendAttribution": false,
+          "buttonLabel": "上傳並寫入 Qdrant"
+        }
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.7,
+      "position": [
+        0,
+        0
+      ],
+      "id": "ea085d71-c40d-5c39-8601-14dc303ad370",
+      "name": "上傳租屋契約說明",
+      "webhookId": "6684e5db-82c6-580f-994f-dbef89368e96"
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "qdrantCollection": {
+          "__rl": true,
+          "value": "rental-guide",
+          "mode": "list",
+          "cachedResultName": "rental-guide"
+        },
+        "options": {
+          "collectionConfig": "{\n  \"vectors\": {\n    \"size\": 3072,\n    \"distance\": \"Cosine\"\n  }\n}"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
+      "typeVersion": 1.4,
+      "position": [
+        300,
+        0
+      ],
+      "id": "1178e7c8-7f8c-5f99-b78c-54eed51b4ecf",
+      "name": "寫入 Qdrant（rental-guide）",
+      "credentials": {
+        "qdrantApi": {
+          "id": "YOUR_QDRANT_CREDENTIAL_ID",
+          "name": "Qdrant"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-embedding-001"
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        240,
+        220
+      ],
+      "id": "7db0671d-2d19-50b2-a749-8942919f662c",
+      "name": "Embeddings Google Gemini（寫入）",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "YOUR_GOOGLE_GEMINI_CREDENTIAL_ID",
+          "name": "Google Gemini"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "dataType": "binary",
+        "loader": "textLoader",
+        "textSplittingMode": "custom",
+        "options": {
+          "metadata": {
+            "metadataValues": [
+              {
+                "name": "來源",
+                "value": "租屋契約範本與說明"
+              }
+            ]
+          }
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        460,
+        220
+      ],
+      "id": "a78f9d75-a20f-514a-840b-077dfb574473",
+      "name": "讀取上傳檔案"
+    },
+    {
+      "parameters": {
+        "chunkSize": 800,
+        "chunkOverlap": 150,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
+      "typeVersion": 1,
+      "position": [
+        540,
+        380
+      ],
+      "id": "c999f364-1bbc-5a2e-9ac9-91ed1a3ff063",
+      "name": "切成小段"
+    },
+    {
+      "parameters": {
+        "content": "### 🅱️ 流程 B：輸入主題，產生一頁懶人包\n依主題撈出 8 段 ➔ 合併成一篇主題長文 ➔ Summarization Chain 分塊摘要再合併 ➔ 整理成聊天回覆\n試試看：`押金怎麼退？房東可以扣哪些錢？`",
+        "height": 560,
+        "width": 1400,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        500
+      ],
+      "id": "a808dc87-1ccc-5a9f-af24-dc09ddb8bcec",
+      "name": "流程 B"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        640
+      ],
+      "id": "f16eea05-158b-55ae-9000-a09c639cb916",
+      "name": "輸入摘要主題",
+      "webhookId": "7c7526c3-71f7-55fc-9b59-9425a5b73852"
+    },
+    {
+      "parameters": {
+        "mode": "load",
+        "qdrantCollection": {
+          "__rl": true,
+          "value": "rental-guide",
+          "mode": "list",
+          "cachedResultName": "rental-guide"
+        },
+        "prompt": "={{ $json.chatInput }}",
+        "topK": 8,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
+      "typeVersion": 1.4,
+      "position": [
+        240,
+        640
+      ],
+      "id": "21ae4848-5149-5732-bcf5-ef6cfe864b72",
+      "name": "依主題檢索契約段落",
+      "credentials": {
+        "qdrantApi": {
+          "id": "YOUR_QDRANT_CREDENTIAL_ID",
+          "name": "Qdrant"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-embedding-001"
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        240,
+        860
+      ],
+      "id": "ca3aedc9-0487-5a62-a85a-9dd5cb38e28e",
+      "name": "Embeddings Google Gemini（查詢）",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "YOUR_GOOGLE_GEMINI_CREDENTIAL_ID",
+          "name": "Google Gemini"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// 把 8 段契約內容依原文順序合併成一篇主題長文。\n// 注意：Summarization Chain 會摘要這個 item 的所有文字欄位，所以只輸出 document_content 一個欄位。\nconst items = $input.all();\n\nconst documentContent = items\n  .map((item) => item.json.document?.pageContent ?? '')\n  .filter(Boolean)\n  .join('\\n\\n');\n\nreturn [{ json: { document_content: documentContent || '（沒有找到相關段落）' } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        500,
+        640
+      ],
+      "id": "36bd7436-f7f8-5fab-852d-fd8ce8fd6a9b",
+      "name": "合併成主題長文"
+    },
+    {
+      "parameters": {
+        "operationMode": "nodeInputJson",
+        "chunkingMode": "simple",
+        "chunkSize": 2000,
+        "chunkOverlap": 200,
+        "options": {
+          "summarizationMethodAndPrompts": {
+            "values": {
+              "summarizationMethod": "map_reduce",
+              "combineMapPrompt": "=以下是「租屋契約範本與說明」的部分段落：\n\n\"{text}\"\n\n請用繁體中文條列這些段落中與「{{ $('輸入摘要主題').first().json.chatInput }}」有關的重點，保留金額、期限、比例與條件；與主題無關的內容請略過。\n\n重點：",
+              "prompt": "=以下是從租屋契約各段落整理出的重點：\n\n\"{text}\"\n\n請整合成一份給租屋族看的繁體中文懶人包，主題是「{{ $('輸入摘要主題').first().json.chatInput }}」。\n\n格式：\n🎯 一句話結論\n📌 重點整理（最多 6 點，寫出金額、期限與條件）\n⚠️ 簽約或退租前必看（最多 3 點）\n\n只根據上面的重點撰寫，不要加入外部資訊。\n\n懶人包："
+            }
+          }
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainSummarization",
+      "typeVersion": 2.1,
+      "position": [
+        760,
+        640
+      ],
+      "id": "c03884d6-bfaa-5146-9f1f-c9892da4c24a",
+      "name": "Summarization Chain（分塊摘要）"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "db9c0362-4b82-5454-acce-c1829e2c6a73",
+              "name": "output",
+              "value": "={{ $json.output.text }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1040,
+        640
+      ],
+      "id": "89cf3763-2d3d-5a75-9dea-660a2fa43d0e",
+      "name": "整理成聊天回覆"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.8-flash",
+        "options": {
+          "temperature": 0.3
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        760,
+        860
+      ],
+      "id": "0ce06ace-da79-526c-a2e8-56d81c7bd8c0",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "YOUR_GOOGLE_GEMINI_CREDENTIAL_ID",
+          "name": "Google Gemini"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "上傳租屋契約說明": {
+      "main": [
+        [
+          {
+            "node": "寫入 Qdrant（rental-guide）",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Google Gemini（寫入）": {
+      "ai_embedding": [
+        [
+          {
+            "node": "寫入 Qdrant（rental-guide）",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "讀取上傳檔案": {
+      "ai_document": [
+        [
+          {
+            "node": "寫入 Qdrant（rental-guide）",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "切成小段": {
+      "ai_textSplitter": [
+        [
+          {
+            "node": "讀取上傳檔案",
+            "type": "ai_textSplitter",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "輸入摘要主題": {
+      "main": [
+        [
+          {
+            "node": "依主題檢索契約段落",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "依主題檢索契約段落": {
+      "main": [
+        [
+          {
+            "node": "合併成主題長文",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "合併成主題長文": {
+      "main": [
+        [
+          {
+            "node": "Summarization Chain（分塊摘要）",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Summarization Chain（分塊摘要）": {
+      "main": [
+        [
+          {
+            "node": "整理成聊天回覆",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Google Gemini（查詢）": {
+      "ai_embedding": [
+        [
+          {
+            "node": "依主題檢索契約段落",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Summarization Chain（分塊摘要）",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Taipei"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

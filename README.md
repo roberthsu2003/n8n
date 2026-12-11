@@ -90,7 +90,7 @@
 ---
 
 ### 🗄️ 5. [雲端資料庫整合：Supabase（PostgreSQL）](./雲端資料庫整合/README.md)
-四個生活化關聯式資料庫情境範例（皆附自動產生的 SQL 測試資料），提供**完全免綁信用卡方案**；向量資料庫（Qdrant）與 Qdrant 範例 1～4 已整合至 [AI Agent 專區](./AI_Agent/向量資料庫與RAG/README.md)：
+四個生活化關聯式資料庫情境範例（皆附自動產生的 SQL 測試資料），提供**完全免綁信用卡方案**；向量資料庫（Qdrant）與 Qdrant 範例 1～6 已整合至 [AI Agent 專區](./AI_Agent/向量資料庫與RAG/README.md)：
 1. **社團活動報名系統**：Supabase 節點免寫 SQL 完成 CRUD，View 即時計算剩餘名額、防重複報名
 2. **早餐店每日營收日報**：Postgres 參數化查詢、`JOIN` / `GROUP BY` 統計，每天自動寄出 HTML 日報
 3. **圖書館逾期還書提醒**：日期運算與 `json_agg`，一人一封提醒信並回寫狀態防止重複寄送
@@ -101,7 +101,7 @@
 ### 🤖 6. [AI Agent 與 LLM 模型整合](./AI_Agent/README.md)
 
 * **[基礎 AI 節點](./AI_Agent/階段一_基礎專用AI節點/README.md)**。六個範例，從提示詞到記憶體知識庫問答。
-* **[Qdrant](./AI_Agent/向量資料庫與RAG/README.md)**。四個獨立範例，從 `credit-card` 信用卡問答開始。
+* **[Qdrant](./AI_Agent/向量資料庫與RAG/README.md)**。六個獨立範例，從 `credit-card` 信用卡問答開始，再把翻譯、欄位抽取、情緒分流、意圖分類與摘要接上知識庫。
 
 ---
 

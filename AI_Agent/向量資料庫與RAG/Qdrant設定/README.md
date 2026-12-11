@@ -5,7 +5,7 @@
 
 # 🔷 Qdrant Cloud 設定總覽
 
-- 🎯 **適用範例**：Qdrant 範例 1～4 與基礎節點的 5 篇 Qdrant 延伸練習
+- 🎯 **適用範例**：Qdrant 範例 1～6
 - 📚 **章節與費用**：3 個設定章節加 1 篇延伸閱讀，**完全免費、不用綁信用卡**
 - 🐳 **地端自架選項**：若希望資料留在自己電腦，或不受免費叢集 7 天未活動休眠限制，可改看 [Qdrant Docker 地端安裝與 n8n 連線指南](../Qdrant_Docker設定/README.md)（所有範例只需切換憑證即可無痛互通）
 
@@ -29,9 +29,11 @@
 | 集合（Collection）名稱 | 向量維度 (`size`) | 距離公式 (`distance`) | 額外設定 | 共用範例 |
 | :---: | :---: | :---: | :--- | :--- |
 | `credit-card` | `3072` | `Cosine` | — | [範例 1 信用卡知識庫問答](../01_信用卡知識庫問答/README.md) |
-| `handbook` | `3072` | `Cosine` | — | [範例 2 員工手冊問答](../05_公司員工手冊問答機器人/README.md) |
-| `menu` | `3072` | `Cosine` | 須建立 `metadata.素食` 的 `keyword` 索引 | [範例 3 餐廳菜單推薦](../06_餐廳菜單智慧推薦/README.md) |
-| `repair-faq` | `3072` | `Cosine` | — | [範例 4 維修客服回覆](../07_維修中心客服信自動回覆/README.md) |
+| `handbook` | `3072` | `Cosine` | — | [範例 2 外籍同仁手冊翻譯問答](../02_外籍同仁手冊翻譯問答/README.md) |
+| `menu` | `3072` | `Cosine` | 須建立 `metadata.素食` 的 `keyword` 索引 | [範例 3 點餐需求欄位抽取](../03_點餐需求欄位抽取/README.md) |
+| `repair-faq` | `3072` | `Cosine` | — | [範例 4 顧客留言情緒分流](../04_顧客留言情緒分流/README.md) |
+| `appliance-manuals` | `3072` | `Cosine` | 須建立 `metadata.產品` 的 `keyword` 索引 | [範例 5 家電客服意圖分類](../05_家電客服意圖分類/README.md) |
+| `rental-guide` | `3072` | `Cosine` | — | [範例 6 租屋契約主題摘要](../06_租屋契約主題摘要/README.md) |
 
 ---
 

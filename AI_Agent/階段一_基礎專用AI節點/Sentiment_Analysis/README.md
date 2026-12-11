@@ -121,7 +121,7 @@
 - [🚀 下載完整工作流（JSON）](./Sentiment_Analysis.json)
 - [🔑 OpenRouter 多模型聚合平台設定](../../../openrouter/README.md)
 - [🔑 NVIDIA NIM 微服務模型設定](../../../nvidia_nim/README.md)
-- [🔎 延伸練習：情緒分流＋Qdrant 保固條文檢索](./RAG整合版.md)
+- [🔎 Qdrant 版練習：顧客留言情緒分流](../../向量資料庫與RAG/04_顧客留言情緒分流/README.md)
 
 ---
 

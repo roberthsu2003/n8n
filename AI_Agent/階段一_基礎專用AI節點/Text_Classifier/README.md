@@ -125,7 +125,7 @@
 - [🚀 下載完整工作流（JSON）](./Text_Classifier.json)
 - [🔑 OpenRouter 多模型聚合平台設定](../../../openrouter/README.md)
 - [🔑 NVIDIA NIM 微服務模型設定](../../../nvidia_nim/README.md)
-- [🔎 延伸練習：意圖分類＋Qdrant 客服草稿](./RAG整合版.md)
+- [🔎 Qdrant 版練習：家電客服意圖分類](../../向量資料庫與RAG/05_家電客服意圖分類/README.md)
 
 ---
 

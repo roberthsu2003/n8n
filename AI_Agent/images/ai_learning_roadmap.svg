@@ -37,7 +37,7 @@
   <rect x="617" y="198" width="299" height="102" rx="12" fill="#FFFFFF" stroke="#A7DACC" />
   <text class="label" x="295" y="240">信用卡問答寫入 Qdrant</text>
   <text class="detail" x="295" y="271">同一份手冊，改存到資料庫</text>
-  <text class="label" x="637" y="240">AI 代理（AI Agent）</text>
-  <text class="detail" x="637" y="271">員工問答、菜單、維修客服</text>
+  <text class="label" x="637" y="240">基礎節點接上知識庫</text>
+  <text class="detail" x="637" y="271">翻譯、抽取、分流、分類、摘要</text>
   <path class="step" d="M583 249h27" />
 </svg>
