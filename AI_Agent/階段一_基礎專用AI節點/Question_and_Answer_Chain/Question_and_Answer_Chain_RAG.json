@@ -1,0 +1,393 @@
+{
+  "name": "基礎_6_Question_and_Answer_Chain_Qdrant_RAG",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 基礎 6 整合版：Question & Answer Chain ＋ Qdrant 持久化信用卡知識庫\n\n將基礎版的「記憶體向量庫」升級為 **Qdrant 持久化集合 `credit-card`**：\n• **流程 A（建庫一次）**：透過表單上傳 `信用卡權益說明.txt`，切片 600 字（重疊 120 字）並以 `models/gemini-embedding-001`（3072 維）寫入 Qdrant `credit-card`。\n• **流程 B（永久問答）**：透過 **Chat Trigger** 即時收問，經 **Vector Store Retriever** 檢索 Qdrant `credit-card`，搭配 **OpenRouter 免費模型** 精準回答。\n\n📌 重啟 n8n 不需重新灌資料，且與範例 5（RAG 版）共用 `credit-card` 集合！",
+        "height": 340,
+        "width": 720,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -220,
+        -440
+      ],
+      "typeVersion": 1,
+      "id": "b6r-sticky-main",
+      "name": "說明"
+    },
+    {
+      "parameters": {
+        "content": "### 流程 A：上傳《信用卡權益說明.txt》建立知識庫（執行一次即可）",
+        "height": 520,
+        "width": 940,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -200,
+        -80
+      ],
+      "typeVersion": 1,
+      "id": "b6r-sticky-a",
+      "name": "A"
+    },
+    {
+      "parameters": {
+        "content": "### 流程 B：卡友即時權益問答（Chat Trigger 永久查詢）",
+        "height": 540,
+        "width": 940,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -200,
+        480
+      ],
+      "typeVersion": 1,
+      "id": "b6r-sticky-b",
+      "name": "B"
+    },
+    {
+      "parameters": {
+        "formTitle": "📤 上傳信用卡權益說明",
+        "formDescription": "上傳 信用卡權益說明.txt，系統會自動切片並寫入 Qdrant（credit-card 集合）。重複上傳前請先清空 credit-card 集合。",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "檔案",
+              "fieldType": "file",
+              "requiredField": true,
+              "multipleFiles": false,
+              "acceptFileTypes": ".txt,.md"
+            }
+          ]
+        },
+        "options": {
+          "appendAttribution": false,
+          "buttonLabel": "上傳並建立知識庫"
+        }
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        80
+      ],
+      "id": "b6r-form-trigger",
+      "name": "上傳信用卡權益說明",
+      "webhookId": "a91f7b2c-8b3d-4c11-9e12-4d3f5a6b7c8d"
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "qdrantCollection": {
+          "__rl": true,
+          "value": "credit-card",
+          "mode": "list",
+          "cachedResultName": "credit-card"
+        },
+        "options": {
+          "collectionConfig": "{\n  \"vectors\": {\n    \"size\": 3072,\n    \"distance\": \"Cosine\"\n  }\n}"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
+      "typeVersion": 1.3,
+      "position": [
+        280,
+        80
+      ],
+      "id": "b6r-qdrant-insert",
+      "name": "寫入 Qdrant（credit-card）",
+      "credentials": {
+        "qdrantApi": {
+          "id": "YOUR_QDRANT_CREDENTIAL_ID",
+          "name": "Qdrant"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-embedding-001"
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        180,
+        300
+      ],
+      "id": "b6r-embed-write",
+      "name": "Embeddings Google Gemini（寫入）",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "YOUR_GOOGLE_GEMINI_CREDENTIAL_ID",
+          "name": "Google Gemini"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "dataType": "binary",
+        "loader": "textLoader",
+        "textSplittingMode": "custom",
+        "options": {
+          "metadata": {
+            "metadataValues": [
+              {
+                "name": "來源",
+                "value": "台灣聯合銀行信用卡權益說明"
+              }
+            ]
+          }
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        400,
+        300
+      ],
+      "id": "b6r-loader",
+      "name": "讀取信用卡規章 (Default Data Loader)"
+    },
+    {
+      "parameters": {
+        "chunkSize": 600,
+        "chunkOverlap": 120,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
+      "typeVersion": 1,
+      "position": [
+        520,
+        420
+      ],
+      "id": "b6r-splitter",
+      "name": "Recursive Character Text Splitter"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        620
+      ],
+      "id": "b6r-chat-trigger",
+      "name": "卡友提問 (Chat Trigger)",
+      "webhookId": "c45e8a1b-3f22-4a79-b811-7d9c0e2a1f3b"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.chatInput }}",
+        "options": {
+          "systemPromptTemplate": "你是台灣聯合銀行的信用卡客服專員，請嚴格根據下方檢索到的《信用卡權益說明》段落，以清晰親切的繁體中文回答卡友問題。\n\n規則：\n1. 只依據提供的規章條文回答，明確列出金額、比例、天數與條件。\n2. 若規章段落中沒有提到該資訊，請誠實回覆：「目前信用卡權益說明中未載明這項資訊，建議撥打 24 小時客服專線 02-8888-9999 洽詢。」不可自行猜測或編造。\n\n參考規章段落：\n{context}"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainRetrievalQa",
+      "typeVersion": 1.4,
+      "position": [
+        280,
+        620
+      ],
+      "id": "b6r-qa-chain",
+      "name": "Question and Answer Chain"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "meta-llama/llama-3.3-70b-instruct:free",
+          "mode": "id"
+        },
+        "options": {
+          "baseURL": "https://openrouter.ai/api/v1",
+          "temperature": 0.1
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        200,
+        840
+      ],
+      "id": "b6r-openrouter",
+      "name": "OpenRouter 免費模型 (OpenAI Chat Model)",
+      "credentials": {
+        "openAiApi": {
+          "id": "YOUR_OPENROUTER_CREDENTIAL_ID",
+          "name": "OpenRouter API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "topK": 5
+      },
+      "type": "@n8n/n8n-nodes-langchain.retrieverVectorStore",
+      "typeVersion": 1,
+      "position": [
+        440,
+        800
+      ],
+      "id": "b6r-retriever",
+      "name": "Vector Store Retriever"
+    },
+    {
+      "parameters": {
+        "mode": "retrieve",
+        "qdrantCollection": {
+          "__rl": true,
+          "value": "credit-card",
+          "mode": "list",
+          "cachedResultName": "credit-card"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
+      "typeVersion": 1.3,
+      "position": [
+        580,
+        920
+      ],
+      "id": "b6r-qdrant-retrieve",
+      "name": "Qdrant Vector Store（查詢 credit-card）",
+      "credentials": {
+        "qdrantApi": {
+          "id": "YOUR_QDRANT_CREDENTIAL_ID",
+          "name": "Qdrant"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-embedding-001"
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        740,
+        920
+      ],
+      "id": "b6r-embed-read",
+      "name": "Embeddings Google Gemini（查詢）",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "YOUR_GOOGLE_GEMINI_CREDENTIAL_ID",
+          "name": "Google Gemini"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "上傳信用卡權益說明": {
+      "main": [
+        [
+          {
+            "node": "寫入 Qdrant（credit-card）",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Google Gemini（寫入）": {
+      "ai_embedding": [
+        [
+          {
+            "node": "寫入 Qdrant（credit-card）",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "讀取信用卡規章 (Default Data Loader)": {
+      "ai_document": [
+        [
+          {
+            "node": "寫入 Qdrant（credit-card）",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Recursive Character Text Splitter": {
+      "ai_textSplitter": [
+        [
+          {
+            "node": "讀取信用卡規章 (Default Data Loader)",
+            "type": "ai_textSplitter",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "卡友提問 (Chat Trigger)": {
+      "main": [
+        [
+          {
+            "node": "Question and Answer Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter 免費模型 (OpenAI Chat Model)": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Question and Answer Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Vector Store Retriever": {
+      "ai_retriever": [
+        [
+          {
+            "node": "Question and Answer Chain",
+            "type": "ai_retriever",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Qdrant Vector Store（查詢 credit-card）": {
+      "ai_vectorStore": [
+        [
+          {
+            "node": "Vector Store Retriever",
+            "type": "ai_vectorStore",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Google Gemini（查詢）": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Qdrant Vector Store（查詢 credit-card）",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": []
+}

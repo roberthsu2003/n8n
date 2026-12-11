@@ -1,3 +1,5 @@
+📍 **學習進度**：[🏠 階段一總覽](../README.md) ➔ **基礎範例 3（情緒分流）** ➔ [🔷 整合 Qdrant RAG 版](./RAG整合版.md)
+
 # 基礎範例 3：Sentiment Analysis（AI 語意情緒分流與客訴預警）
 
 ## 📚 工作流程說明
@@ -15,8 +17,8 @@
 AI 會根據語意分析結果，**自動將資料導向對應的輸出通道**，完全不需手動撰寫條件判斷式！
 
 > 🤖 **模型註冊與串接指南（推薦資安合規主軸）**：
-> - [**NVIDIA NIM 微服務模型串接**](../../nvidia_nim/README.md)（推薦 `meta/llama-3.3-70b-instruct`）
-> - [**OpenRouter 多模型聚合平台**](../../openrouter/README.md)（推薦 `meta-llama/llama-3.3-70b-instruct`）
+> - [**NVIDIA NIM 微服務模型串接**](../../../nvidia_nim/README.md)（推薦 `meta/llama-3.3-70b-instruct`）
+> - [**OpenRouter 多模型聚合平台**](../../../openrouter/README.md)（推薦 `meta-llama/llama-3.3-70b-instruct`）
 
 ---
 
@@ -157,3 +159,11 @@ flowchart LR
 請幫我建立所有目標節點並完成三路連線！
 ```
 </details>
+
+---
+
+> 🔗 **進階延伸**：當顧客發出負面客訴時，如何先檢索 **Qdrant 維修保固條款** 再產出安撫草稿？請前往 👉 [**範例 3（整合 Qdrant RAG 版）**](./RAG整合版.md)
+
+| ⬅️ 上一頁 | 🏠 回總覽 | 下一章 ➔ |
+| :--- | :---: | ---: |
+| [📄 範例 2：Information Extractor](../Information_Extractor/README.md) | [🟢 階段一總覽](../README.md) | [🔷 範例 3（整合 Qdrant RAG 版）](./RAG整合版.md) |

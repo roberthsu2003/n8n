@@ -4,7 +4,11 @@
 
 這是本章第一個 **向量資料庫（RAG）** 範例。
 
-> ⚠️ **先修課程提醒**：本範例會使用 **AI Agent**、**Chat Model**、**對話記憶（Memory）** 與 **Tool 工具調用**，開始前**請務必先學習 [🤖 AI Agent 與 LLM 模型整合](../../AI_Agent/README.md)**。
+> ⚠️ **先修課程提醒**：本範例會使用 **AI 代理（AI Agent）**、**對話模型（Chat Model）**、**對話記憶（Memory）** 與 **工具調用（Tool）**，開始前**請務必先學習 [🤖 AI 代理（AI Agent）與大型語言模型整合](../../README.md)**。
+>
+> 🔗 **共用知識庫與模型切換提示**：
+> - 上傳 [`星橋數位員工手冊.md`](./星橋數位員工手冊.md) 至 `handbook` 集合後，即可直接用於 [階段一範例 1：Basic LLM Chain（整合 Qdrant RAG 版）](../../階段一_基礎專用AI節點/Basic_LLM_Chain/RAG整合版.md)！
+> - 若想節省 Gemini 呼叫額度，聊天模型也可直接改接 [OpenRouter 免費模型](../../../openrouter/README.md)（例如 `meta-llama/llama-3.3-70b-instruct:free`），僅保留 `Embeddings Google Gemini` 負責向量化即可。
 
 ### 🎯 本範例功能
 
@@ -19,7 +23,7 @@
 ## ⚙️ 使用前準備
 
 1. **建立 Qdrant Collection**：依照 [Qdrant Cloud 設定指南](../Qdrant設定/README.md) 建立 `handbook`（`size: 3072`、`distance: "Cosine"`）並建立憑證（若想自架本機版，也可改看 [🐳 Qdrant Docker 地端安裝指南](../Qdrant_Docker設定/README.md)）。
-2. **建立 Gemini 憑證**：參考 [Gemini 與 Gmail 憑證設定](../Gemini與Gmail憑證/README.md)。
+2. **建立 Gemini 憑證**：參考 [Gemini 與 Gmail 憑證設定](../../../雲端資料庫整合/Gemini與Gmail憑證/README.md)。
 3. **匯入工作流**：匯入 [`公司員工手冊問答機器人.json`](./公司員工手冊問答機器人.json)，Qdrant 節點選 **Qdrant** 憑證，Gemini 相關節點選 **Google Gemini** 憑證。
 4. **建立知識庫**：
    - 點兩下「上傳員工手冊」➔ **Test step**，在開啟的表單上傳 [`星橋數位員工手冊.md`](./星橋數位員工手冊.md)。

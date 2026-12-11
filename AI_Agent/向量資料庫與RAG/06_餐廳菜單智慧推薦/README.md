@@ -17,7 +17,11 @@
 
 ## ⚙️ 使用前準備
 
-1. **Qdrant 與 Gemini**：參考 [Qdrant Cloud 設定指南](../Qdrant設定/README.md) 與 [Gemini 與 Gmail 憑證設定](../Gemini與Gmail憑證/README.md)（若使用本機 Docker，請看 [🐳 Qdrant Docker 安裝指南](../Qdrant_Docker設定/README.md)）。
+> 🔗 **共用知識庫與模型切換提示**：
+> - 完成本範例的 `menu` 集合建立與 `metadata.素食` 索引後，即可直接用於 [階段一範例 2：Information Extractor（整合 Qdrant RAG 版）](../../階段一_基礎專用AI節點/Information_Extractor/RAG整合版.md)！
+> - 聊天模型預設為 Gemini，亦可替換為 [OpenRouter 免費模型](../../../openrouter/README.md)（`meta-llama/llama-3.3-70b-instruct:free`）。
+
+1. **Qdrant 與 Gemini**：參考 [Qdrant Cloud 設定指南](../Qdrant設定/README.md) 與 [Gemini 與 Gmail 憑證設定](../../../雲端資料庫整合/Gemini與Gmail憑證/README.md)（若使用本機 Docker，請看 [🐳 Qdrant Docker 安裝指南](../Qdrant_Docker設定/README.md)）。
 2. **建立 `menu` Collection 與 Payload Index（必做！）**：
    在 Qdrant Cloud Cluster 頁面右側點選 **Manage Collections** ➔ 左側 **Console**（或本機 Dashboard 的 **Console**）執行以下指令（`size: 3072` 對應 `models/gemini-embedding-001`）：
    ```http

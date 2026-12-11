@@ -1,3 +1,5 @@
+📍 **學習進度**：[🏠 階段一總覽](../README.md) ➔ **基礎範例 1（純提示詞）** ➔ [🔷 整合 Qdrant RAG 版](./RAG整合版.md)
+
 # 基礎範例 1：Basic LLM Chain（基礎提示詞與文字生成）
 
 ### 📚 工作流程說明
@@ -7,8 +9,8 @@
 不同於具備自主決策與工具調用循環的 AI Agent，**Basic LLM Chain 採用確定性的「單向處理鏈」**：接收輸入資料 ➔ 組合 Prompt 提示詞 ➔ 呼叫語言模型（LLM）➔ 輸出結果。適用於文字翻譯、格式潤飾、摘要生成、以及固定規則的內容產出。
 
 > 🤖 **模型註冊與串接指南（推薦資安合規主軸）**：
-> - [**NVIDIA NIM 微服務模型串接**](../../nvidia_nim/README.md)（免費取得 API Key，使用 `meta/llama-3.3-70b-instruct`）
-> - [**OpenRouter 多模型聚合平台**](../../openrouter/README.md)（單一 Key 調用多種主流合規模型）
+> - [**NVIDIA NIM 微服務模型串接**](../../../nvidia_nim/README.md)（免費取得 API Key，使用 `meta/llama-3.3-70b-instruct`）
+> - [**OpenRouter 多模型聚合平台**](../../../openrouter/README.md)（單一 Key 調用多種主流合規模型）
 
 ---
 
@@ -111,3 +113,11 @@ flowchart LR
 請幫我調整提示詞表達式！
 ```
 </details>
+
+---
+
+> 🔗 **進階延伸**：想看這個節點如何搭配 **Qdrant 向量資料庫** 與 **OpenRouter 免費模型** 回答員工手冊問題？請前往 👉 [**範例 1（整合 Qdrant RAG 版）**](./RAG整合版.md)
+
+| ⬅️ 上一頁 | 🏠 回總覽 | 下一章 ➔ |
+| :--- | :---: | ---: |
+| — | [🟢 階段一總覽](../README.md) | [🔷 範例 1（整合 Qdrant RAG 版）](./RAG整合版.md) |

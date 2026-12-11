@@ -25,7 +25,11 @@
 ## ⚙️ 使用前準備
 
 1. **建立工單資料表**：Supabase ➔ **SQL Editor**，執行 [`setup.sql`](./setup.sql)。
-2. **憑證**：需要 **Supabase Postgres**、**Qdrant**、**Google Gemini**、**Gmail** 四種憑證（見 [Supabase 設定](../Supabase設定/README.md)、[Qdrant Cloud 設定](../Qdrant設定/README.md)、[Gemini 與 Gmail 憑證](../Gemini與Gmail憑證/README.md)；若想使用本機 Qdrant 亦可參考 [Qdrant Docker 安裝指南](../Qdrant_Docker設定/README.md)）。
+> 🔗 **共用知識庫與模型切換提示**：
+> - 完成本範例 `repair-faq` 集合建置後，即可直接共用給階段一 [範例 3：Sentiment Analysis（RAG 版）](../../階段一_基礎專用AI節點/Sentiment_Analysis/RAG整合版.md) 與 [範例 4：Text Classifier（RAG 版）](../../階段一_基礎專用AI節點/Text_Classifier/RAG整合版.md)！
+> - 聊天模型預設為 Gemini，亦可替換為 [OpenRouter 免費模型](../../../openrouter/README.md)（`meta-llama/llama-3.3-70b-instruct:free`）。
+
+2. **憑證**：需要 **Supabase Postgres**、**Qdrant**、**Google Gemini**、**Gmail** 四種憑證（見 [Supabase 設定](../../../雲端資料庫整合/Supabase設定/README.md)、[Qdrant Cloud 設定](../Qdrant設定/README.md)、[Gemini 與 Gmail 憑證](../../../雲端資料庫整合/Gemini與Gmail憑證/README.md)；若想使用本機 Qdrant 亦可參考 [Qdrant Docker 安裝指南](../Qdrant_Docker設定/README.md)）。
 3. **建立 `repair-faq` Collection**：確認已在 Qdrant 建立 `repair-faq`（`size: 3072`、`distance: "Cosine"`）。
 4. **匯入工作流**：匯入 [`維修中心客服信自動回覆.json`](./維修中心客服信自動回覆.json)，逐一選擇憑證。
 5. **建立 FAQ 知識庫**：點兩下「上傳維修 FAQ」➔ **Test step**，上傳 [`快修通維修服務FAQ.md`](./快修通維修服務FAQ.md)。

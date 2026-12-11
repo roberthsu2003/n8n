@@ -1,3 +1,5 @@
+📍 **學習進度**：[🏠 階段一總覽](../README.md) ➔ **基礎範例 5（長文摘要）** ➔ [🔷 整合 Qdrant RAG 版](./RAG整合版.md)
+
 # 基礎範例 5：Summarization Chain（長篇文檔智慧分塊摘要）
 
 ## 📚 工作流程說明
@@ -7,8 +9,8 @@
 **Summarization Chain（摘要鏈）** 節點是 n8n 專門為長文摘要設計的高階專用 AI 節點。它具備 **「自動分塊（Chunking）」** 與 **「分階段濃縮（Map-Reduce / Stuff / Refine）」** 機制，即使是數萬字的大篇幅內容，也能自動切片、分段閱讀並最終融合為一份結構嚴謹的專業摘要！
 
 > 🤖 **模型註冊與串接指南（推薦資安合規主軸）**：
-> - [**NVIDIA NIM 微服務模型串接**](../../nvidia_nim/README.md)（推薦 `meta/llama-3.3-70b-instruct`）
-> - [**OpenRouter 多模型聚合平台**](../../openrouter/README.md)（推薦 `meta-llama/llama-3.3-70b-instruct`）
+> - [**NVIDIA NIM 微服務模型串接**](../../../nvidia_nim/README.md)（推薦 `meta/llama-3.3-70b-instruct`）
+> - [**OpenRouter 多模型聚合平台**](../../../openrouter/README.md)（推薦 `meta-llama/llama-3.3-70b-instruct`）
 
 ---
 
@@ -145,3 +147,11 @@ flowchart LR
 請幫我建立推播節點並完成訊息排版連線！
 ```
 </details>
+
+---
+
+> 🔗 **進階延伸**：如何先從 **Qdrant 向量資料庫** 撈出特定主題的多個條文段落，再交給摘要鏈濃縮成一頁式懶人包？請前往 👉 [**範例 5（整合 Qdrant RAG 版）**](./RAG整合版.md)
+
+| ⬅️ 上一頁 | 🏠 回總覽 | 下一章 ➔ |
+| :--- | :---: | ---: |
+| [📄 範例 4：Text Classifier](../Text_Classifier/README.md) | [🟢 階段一總覽](../README.md) | [🔷 範例 5（整合 Qdrant RAG 版）](./RAG整合版.md) |

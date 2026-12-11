@@ -47,8 +47,8 @@ graph LR
 
 ## 📋 前置準備
 
-1. 🐳 **已安裝 Docker**：若尚未安裝，請先參考 [Docker 安裝指南](../../docker安裝/README.md)。
-2. ⚡ **已安裝本機版 n8n**（Docker 或 npm）：可參考 [n8n 獨立容器安裝與啟動](../../n8n簡介與安裝/README.md) 或 [n8n + ngrok 容器化整合方案](../../n8n_ngrok/README.md)。
+1. 🐳 **已安裝 Docker**：若尚未安裝，請先參考 [Docker 安裝指南](../../../docker安裝/README.md)。
+2. ⚡ **已安裝本機版 n8n**（Docker 或 npm）：可參考 [n8n 獨立容器安裝與啟動](../../../n8n簡介與安裝/README.md) 或 [n8n + ngrok 容器化整合方案](../../../n8n_ngrok/README.md)。
 
 > ⚠️ **注意**：若您使用的是 **n8n Cloud（官方雲端版）**，雲端伺服器無法直接連入您電腦本機的 `localhost`，請直接使用 [Qdrant Cloud 設定指南](../Qdrant設定/README.md)，或另外透過 Cloudflare Tunnel 暴露內網（不建議新手直接對外開放資料庫）。
 
@@ -165,7 +165,7 @@ curl http://localhost:6333/healthz
 
 ## 🗂️ 建立 3072 維 Collection（對應 gemini-embedding-001）
 
-打開 `http://localhost:6333/dashboard#/console`，貼上以下指令並依序執行（▶），即可一次建好範例 05～07 所需的所有 Collection 與範例 06 的 Payload Index：
+打開 `http://localhost:6333/dashboard#/console`，貼上以下指令並依序執行（▶），即可一次建好全課程共用的 4 個集合與 `menu` 的附加資料索引：
 
 ```http
 PUT collections/handbook
@@ -197,6 +197,14 @@ PUT collections/repair-faq
     "distance": "Cosine"
   }
 }
+
+PUT collections/credit-card
+{
+  "vectors": {
+    "size": 3072,
+    "distance": "Cosine"
+  }
+}
 ```
 
 > ⚠️ **注意**：地端 Docker 版 Qdrant 預設未強制開啟 Strict Mode，但仍強烈建議替範例 06 建立 `metadata.素食` 的 `keyword` Payload Index，除了能大幅加速過濾搜尋，也能確保設定與 Qdrant Cloud 完全一致。
@@ -212,7 +220,7 @@ PUT collections/repair-faq
 | :--- | :--- | :--- |
 | **本機直接執行（npm / npx）** | `http://localhost:6333` | n8n 與瀏覽器在同一台主機，可直接連 `localhost` |
 | **獨立 Docker 容器（macOS / Windows）** | `http://host.docker.internal:6333` | 容器內的 `localhost` 是容器自己，必須用 `host.docker.internal` 連回宿主的 6333 埠 |
-| **獨立 Docker 容器（Linux / Raspberry Pi）** | `http://host.docker.internal:6333` | ⚠️ 啟動 n8n 容器時必須有加上 `--add-host=host.docker.internal:host-gateway`（詳見 [n8n 獨立容器安裝](../../n8n簡介與安裝/README.md)） |
+| **獨立 Docker 容器（Linux / Raspberry Pi）** | `http://host.docker.internal:6333` | ⚠️ 啟動 n8n 容器時必須有加上 `--add-host=host.docker.internal:host-gateway`（詳見 [n8n 獨立容器安裝](../../../n8n簡介與安裝/README.md)） |
 | **與 Qdrant 在同一個 Docker Compose** | `http://qdrant:6333` | 直接透過 Compose 的服務名稱 `qdrant` 內部互通 |
 
 3. **API Key**：
@@ -221,7 +229,7 @@ PUT collections/repair-faq
 4. 憑證名稱改為 `Qdrant Docker`，點 **Save**，確認出現 `Connection tested successfully`。
 
 > 💡 **想要 100% 完全離線、連 Google Gemini API 都不用嗎？**
-> 本章範例預設採用 Google 免費的 `models/gemini-embedding-001`（3072 維）搭配 Qdrant；如果您想打造完全斷網也能跑的本地 RAG，可以參考 [Ollama 安裝指南](../../ollama安裝/README.md)，改用本地 Embedding 模型（例如 `bge-m3`，1024 維），並把 Qdrant Collection 的 `size` 改建為對應維度即可！
+> 本章範例預設採用 Google 免費的 `models/gemini-embedding-001`（3072 維）搭配 Qdrant；如果您想打造完全斷網也能跑的本地 RAG，可以參考 [Ollama 安裝指南](../../../ollama安裝/README.md)，改用本地 Embedding 模型（例如 `bge-m3`，1024 維），並把 Qdrant Collection 的 `size` 改建為對應維度即可！
 
 ---
 

@@ -25,7 +25,7 @@
 
 ![Qdrant 四層管理架構圖](./images/qdrant_hierarchy.svg)
 
-> 💡 Qdrant 沒有 Pinecone 的 **命名空間（Namespace）** 概念，而是直接用不同的 **集合（Collection）** 來區隔不同專案的知識庫（例如 `handbook`、`menu`、`repair-faq`）。
+> 💡 Qdrant 沒有 Pinecone 的 **命名空間（Namespace）** 概念，而是直接用不同的 **集合（Collection）** 來區隔不同專案的知識庫（例如 `handbook`、`menu`、`repair-faq`、`credit-card`）。
 
 ---
 
@@ -62,9 +62,10 @@
 
 | 對應範例 | 集合（Collection）名稱 | 向量維度 (`size`) | 距離公式 (`distance`) | 額外設定 |
 | :---: | :---: | :---: | :---: | :--- |
-| 範例 05 員工手冊問答 | `handbook` | `3072` | `Cosine` | — |
-| 範例 06 餐廳菜單推薦 | `menu` | `3072` | `Cosine` | **必須建立 `metadata.素食` 的 `keyword` 附加資料索引（Payload Index）** |
-| 範例 07 維修客服回覆 | `repair-faq` | `3072` | `Cosine` | — |
+| 範例 1（RAG 版）／範例 05 員工手冊問答 | `handbook` | `3072` | `Cosine` | — |
+| 範例 2（RAG 版）／範例 06 餐廳菜單推薦 | `menu` | `3072` | `Cosine` | **必須建立 `metadata.素食` 的 `keyword` 附加資料索引（Payload Index）** |
+| 範例 3 &amp; 4（RAG 版）／範例 07 維修客服回覆 | `repair-faq` | `3072` | `Cosine` | — |
+| 範例 5 &amp; 6（RAG 版）信用卡權益問答 | `credit-card` | `3072` | `Cosine` | — |
 
 > ⚠️ **為什麼 `size` 一定要設成 `3072`？**
 > 本章統一使用 `models/gemini-embedding-001`（原生輸出 3072 維）。**集合（Collection）建立後維度不能修改**；若設錯維度，寫入或查詢會報 `400 Bad Request`，只能刪除集合重建。
@@ -73,7 +74,7 @@
 
 1. 在網頁管理介面左側點選 **`Collections`**。
 2. 點選右上角的 **`+ Create Collection`** 按鈕。
-3. 依序填入設定並送出（範例 05～07 請依序建立 `handbook`、`menu`、`repair-faq`）：
+3. 依序填入設定並送出（全課程共用 `handbook`、`menu`、`repair-faq`、`credit-card`）：
    - **Collection Name**：輸入集合名稱（例如 `handbook`）
    - **Vector Size**：輸入 `3072`
    - **Distance**：選擇 `Cosine`
@@ -96,7 +97,7 @@ Qdrant Cloud 預設開啟 **嚴格模式（Strict Mode）**。若工作流會透
 <details>
 <summary>⚡ <strong>進階快捷方式：使用主控台（Console）一次建好所有集合（Collection）與附加資料索引（可選）</strong></summary>
 
-如果您想一次建立完範例 05～07 所需的 3 個集合與範例 06 的 `metadata.素食` 索引，可以點選左側 **`Console`**，貼上以下四段指令並依序點擊每段上方的 **▶（Run）**：
+如果您想一次建立完 4 個共用集合與 `menu` 的 `metadata.素食` 索引，可以點選左側 **`Console`**，貼上以下五段指令並依序點擊每段上方的 **▶（Run）**：
 
 ```http
 PUT collections/handbook
@@ -128,9 +129,17 @@ PUT collections/repair-faq
     "distance": "Cosine"
   }
 }
+
+PUT collections/credit-card
+{
+  "vectors": {
+    "size": 3072,
+    "distance": "Cosine"
+  }
+}
 ```
 
-每段執行後回傳 `{"result": true, "status": "ok"}` 即代表建立成功；切回左側 **`Collections`** 應可看到 `handbook`、`menu`、`repair-faq` 三個集合。
+每段執行後回傳 `{"result": true, "status": "ok"}` 即代表建立成功；切回左側 **`Collections`** 應可看到 `handbook`、`menu`、`repair-faq`、`credit-card` 四個集合。
 
 </details>
 

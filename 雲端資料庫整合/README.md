@@ -1,41 +1,44 @@
-# 雲端資料庫整合
+# 雲端資料庫整合（Supabase / PostgreSQL）
 
-歡迎來到 n8n 雲端資料庫整合教學！工作流執行完資料就消失了，想要「記住」報名名單、訂單、借閱紀錄，或讓 AI 讀懂公司文件，就需要資料庫。本章前半段使用 **Supabase（PostgreSQL）** 儲存與統計業務資料，後半段使用 **Qdrant Cloud 向量資料庫**（並提供 **Qdrant Docker 地端自架**選項）搭配免費的 **`gemini-embedding-001`** 打造會查文件的 AI 助理。
+歡迎來到 **n8n 雲端關聯式資料庫（Supabase / PostgreSQL）整合教學**！工作流執行完資料就消失了，想要「記住」報名名單、訂單、借閱紀錄，並進行統計報表與 SQL 查詢，就需要關聯式資料庫。本章使用 **Supabase（PostgreSQL）**（支援 **雲端免費版** 與 **Docker 地端自架**）完成四個生活化實作範例。
 
-每個範例都是一個生活化的情境，並附上**自動產生的測試資料**（SQL 腳本、CSV、知識文件），不需要自己準備任何資料，匯入就能動手做。
+> 📦 **向量資料庫（Qdrant）與檢索增強生成（RAG）章節已搬移至 `AI_Agent` 專區！**  
+> 為了讓 **基礎 AI 節點 ➔ Qdrant 向量知識庫 ➔ AI Agent 工具調用** 的學習路徑更加連貫，原「Qdrant 設定」、「Qdrant Docker 地端安裝」、「共用知識庫文件」以及「範例 05～07」已完整搬移至：  
+> 👉 [**🔷 AI_Agent / 向量資料庫與 RAG 專區**](../AI_Agent/向量資料庫與RAG/README.md)
+
+每個範例都是一個生活化的情境，並附上**自動產生的測試資料**（SQL 腳本），不需要自己準備任何資料，匯入就能動手做。
 
 **資料表與欄位都用繁體中文命名**（例如 `SELECT 品名, 單價 FROM 早餐品項`），SQL、Supabase 畫面和 n8n 節點輸出都看得懂，不用再對照英文欄位。
 
-> 💡 **AI 協作時代學習法**：在學習完基礎節點操作並透過 MCP 連線 AI（Gemini、ChatGPT 或 Claude）後，您可以直接複製每個範例下方的 **「AI 賦能延伸實作」** 折疊區塊（`<details>`）內的 Prompt，交由 AI 助理替您在畫布上全自動建構與擴充進階邏輯！
+> 💡 **AI 協作時代學習法**：在學習完基礎節點操作並透過 **模型上下文協定（MCP）** 連線 AI（Gemini、ChatGPT 或 Claude）後，您可以直接複製每個範例下方的 **「AI 賦能延伸實作」** 折疊區塊（`<details>`）內的提詞，交由 AI 助理替您在畫布上全自動建構與擴充進階邏輯！
 
 ## 🔑 前置準備
 
-> ⚠️ **學習順序提醒**：學習本章後半段的 **向量資料庫範例（05～07）** 前，**必須先學習 [🤖 AI Agent 與 LLM 模型整合（AI_Agent）](../AI_Agent/README.md)**，先掌握 Chat Model、System Prompt、Memory、Tool 工具調用與 Structured Output Parser 等觀念。
-
 本章使用的服務都有免費方案，**不需要綁信用卡**：
 
-1. [🐘 Supabase 設定與 n8n 連線指南（雲端免費版／Docker 地端自架）](./Supabase設定/README.md)（範例 01～04、07）
-2. [🔷 Qdrant Cloud 註冊與 n8n 連線設定](./Qdrant設定/README.md)（範例 05～07）
-3. [🤖 Gemini 與 Gmail 憑證設定](./Gemini與Gmail憑證/README.md)（AI 與寄信）
-4. [🐳 Qdrant Docker 地端安裝與 n8n 連線指南（選讀）](./Qdrant_Docker設定/README.md)（想改用本機自架 Qdrant 時參考）
+1. [🐘 Supabase 設定與 n8n 連線指南（雲端免費版／Docker 地端自架）](./Supabase設定/README.md)（範例 01～04）
+2. [🤖 Gemini 與 Gmail 憑證設定](./Gemini與Gmail憑證/README.md)（寄信通知與 AI 資料助理）
+3. [🔷 前往向量資料庫與 RAG 專區（Qdrant Cloud／Docker 與範例 05～07）](../AI_Agent/向量資料庫與RAG/README.md)（需要建立知識庫與語意檢索時前往）
 
 ## 📚 範例導覽
 
-本教學提供七個完整的實作範例，從免寫 SQL 的資料表操作、SQL 統計報表、排程提醒，到讓 AI 查資料庫、查文件，最後整合兩種資料庫完成自動客服：
+本教學提供四個完整的關聯式資料庫實作範例，從免寫 SQL 的資料表操作、SQL 統計報表、排程提醒，到讓 AI Agent 自己寫 SQL 查資料庫：
 
 | 範例 | 情境 | 資料庫 | 核心技術 |
 | :---: | :--- | :--- | :--- |
-| 01 | 社團活動報名系統 | 🐘 Supabase | Supabase 節點 CRUD、View、表單 |
+| 01 | 社團活動報名系統 | 🐘 Supabase | Supabase 節點 CRUD、檢視表（View）、表單 |
 | 02 | 早餐店每日營收日報 | 🐘 Supabase | SQL JOIN／GROUP BY、參數化查詢、HTML 郵件 |
-| 03 | 圖書館逾期還書提醒 | 🐘 Supabase | 日期運算、json_agg、狀態回寫防重複 |
+| 03 | 圖書館逾期還書提醒 | 🐘 Supabase | 日期運算、`json_agg`、狀態回寫防重複 |
 | 04 | 網拍小賣家 AI 資料助理 | 🐘 Supabase | AI Agent + Postgres Tool、唯讀帳號 |
-| 05 | 公司員工手冊問答機器人 | 🔷 Qdrant | RAG、切塊、`gemini-embedding-001`、Collection |
-| 06 | 餐廳菜單智慧推薦 | 🔷 Qdrant | CSV 向量化、Payload Filter & Index |
-| 07 | 維修中心客服信自動回覆 | 🔷 + 🐘 | Gmail Trigger、結構化輸出、草稿審核、Upsert |
+
+> 🔗 **想找原本的範例 05～07（Qdrant 向量資料庫實戰）？**  
+> - [範例 05：公司員工手冊問答機器人](../AI_Agent/向量資料庫與RAG/05_公司員工手冊問答機器人/README.md)  
+> - [範例 06：餐廳菜單智慧推薦](../AI_Agent/向量資料庫與RAG/06_餐廳菜單智慧推薦/README.md)  
+> - [範例 07：維修中心客服信自動回覆（Qdrant ＋ Supabase 雙資料庫整合）](../AI_Agent/向量資料庫與RAG/07_維修中心客服信自動回覆/README.md)
 
 ---
 
-## 第一部分：Supabase（PostgreSQL）
+## Supabase（PostgreSQL）實戰範例
 
 ### 1. [範例：社團活動報名系統](./01_社團活動報名系統/README.md)
 
@@ -164,123 +167,10 @@
 
 ---
 
-## 第二部分：Qdrant Cloud 向量資料庫
+## 🔷 延伸前往：向量資料庫（Qdrant）與檢索增強生成（RAG）
 
-> ⚠️ **先修課程提醒**：在開始操作下方向量資料庫（RAG）範例（05～07）之前，**請務必先完成 [🤖 AI Agent 與 LLM 模型整合（AI_Agent）](../AI_Agent/README.md)** 章節！  
-> 後半段範例會直接運用到該章所教的 **LLM Chat Model**、**System Prompt**、**對話記憶（Memory）**、**AI Agent 工具調用（Tool）** 與 **Structured Output Parser（結構化輸出）** 等核心概念，再進一步將 Qdrant 向量資料庫掛載為 AI Agent 的檢索工具。
+當您掌握了關聯式資料庫（Supabase）的表單寫入、SQL 統計與 AI 資料查詢後，歡迎前往 `AI_Agent` 專區繼續學習 **Qdrant 向量資料庫** 與 **檢索增強生成（RAG）** 實戰（包含雙資料庫整合的範例 07）：
 
-### 5. [範例：公司員工手冊問答機器人](./05_公司員工手冊問答機器人/README.md)
+- 👉 [**🔷 向量資料庫與 RAG 專區（Qdrant Cloud／Docker 與範例 05～07）**](../AI_Agent/向量資料庫與RAG/README.md)
 
-把員工手冊放進 Qdrant Cloud，新人用自己的話問「年假有幾天？」「出差住宿可以報多少？」，AI 從手冊找到相關段落後回答，並註明依據的章節。
-
-**學習重點**：
-- RAG（檢索增強生成）的運作原理
-- 文件切塊（Chunk Size、Overlap、Markdown 切分）
-- 免費 `gemini-embedding-001` 與 Qdrant Collection 維度必須一致（`3072`、`Cosine`）
-- 用不同 Collection 區隔知識庫，並在 Qdrant Console 檢視與清空資料點
-- Qdrant 檢索工具搭配 AI Agent，工具節點需用英文命名
-
-<details>
-<summary>🤖 <strong>AI 賦能延伸實作（附 Prompt 提詞）</strong></summary>
-
-> 💡 **任務目標**：HR 只要更新 Google Drive 裡的手冊，知識庫就自動重建，不用再手動上傳。
-
-**可直接複製給 AI 的 Prompt 提詞**：
-```text
-請幫我修改「05 公司員工手冊問答機器人」的流程 A（建立知識庫）：
-1. 新增 Google Drive Trigger 節點，監控「HR 文件」資料夾，事件為 File Updated 與 File Created，每 5 分鐘檢查一次。
-2. 串接 Google Drive 節點（Download file），下載觸發的檔案；若是 Google 文件，轉換為純文字（text/plain）格式下載。
-3. 在寫入之前，先用 HTTP Request 節點（使用 Qdrant API 憑證）對 {你的 Qdrant URL}/collections/handbook/points/delete 送出 POST（Body: {"filter": {}}）清空舊資料，再透過 Merge 節點保留下載的檔案後接到原本的「寫入 Qdrant」節點（Collection: handbook），沿用原本的 Data Loader、Text Splitter 與 Gemini Embeddings（models/gemini-embedding-001）。
-4. 寫入完成後，用 Gmail 寄一封通知給 HR：「員工手冊知識庫已更新：檔名、更新時間、寫入段落數」。
-5. 保留原本的表單上傳流程作為備用。請幫我建立節點並完成連線！
-```
-</details>
-
----
-
-### 6. [範例：餐廳菜單智慧推薦](./06_餐廳菜單智慧推薦/README.md)
-
-40 道菜的菜單 CSV 一鍵上架到 Qdrant Cloud，每道菜帶有價格、辣度、素食、過敏原標籤。客人說「不吃辣、吃素、預算 250」，AI 就能精準推薦並算好總價。
-
-**學習重點**：
-- 把表格資料（CSV）的每一列轉成一筆向量
-- Default Data Loader 自訂文字內容與 Metadata（存入 Qdrant `payload.metadata`）
-- Payload Index 與 Search Filter JSON：先精確篩選、再語意搜尋
-- 一個 AI Agent 搭配多個檢索工具
-- 在 System Prompt 中處理飲食限制與預算計算
-
-<details>
-<summary>🤖 <strong>AI 賦能延伸實作（附 Prompt 提詞）</strong></summary>
-
-> 💡 **任務目標**：新增「不吃辣」專用工具，並把客人最後決定的點餐內容記錄到 Supabase。
-
-**可直接複製給 AI 的 Prompt 提詞**：
-```text
-請幫我擴充「06 餐廳菜單智慧推薦」工作流程：
-1. 我會先在 Qdrant Console 對 menu 集合建立 metadata.辣度 的 keyword Payload Index。
-2. 複製「search_vegetarian_menu」節點，命名為 search_mild_menu：
-   - Options ➔ Search Filter JSON 改為過濾 metadata.辣度 等於 "0"（{"must": [{"key": "metadata.辣度", "match": {"value": "0"}}]}）。
-   - 工具描述：「只搜尋完全不辣的菜色，客人說不吃辣、怕辣、帶小孩時使用」。
-   - 連接同一個 Gemini Embeddings 與 AI Agent。
-3. 新增一個 Postgres Tool 節點，命名為 save_order，讓 AI 在客人說「就點這些」時呼叫：
-   - 執行 INSERT INTO 點餐紀錄 (點了哪些菜, 總金額, 備註) VALUES ($1, $2, $3)，參數由 $fromAI 提供。
-   - 我會先在 Supabase 建立「點餐紀錄」資料表（編號, 點了哪些菜 text, 總金額 int, 備註 text, 建立時間），名稱都是中文。
-4. 更新 AI Agent 的 System Message，說明兩個新工具的使用時機。
-請幫我建立節點、設定參數並完成連線！
-```
-</details>
-
----
-
-### 7. [範例：維修中心客服信自動回覆](./07_維修中心客服信自動回覆/README.md)
-
-本章總結範例。Gmail 收到客服信後，AI 查 Qdrant Cloud 的維修 FAQ 寫好回覆並存成草稿，同時在 Supabase 建立客服工單。Qdrant 負責「找答案」，Supabase 負責「記錄與統計」。
-
-**學習重點**：
-- Gmail Trigger 自動讀信、Gmail 建立草稿與標記已讀
-- Structured Output Parser 讓 AI 回傳固定格式 JSON
-- 讓 AI 同時做分類、判斷緊急程度、撰寫回覆
-- Human-in-the-loop：只建草稿、由真人審核
-- Postgres Insert or Update（Upsert）避免重複工單
-- 向量資料庫與關聯式資料庫的分工
-
-<details>
-<summary>🤖 <strong>AI 賦能延伸實作（附 Prompt 提詞）</strong></summary>
-
-> 💡 **任務目標**：依分類自動加上 Gmail 標籤，緊急件即時通知店長，並每天寄出待處理工單清單。
-
-**可直接複製給 AI 的 Prompt 提詞**：
-```text
-請幫我擴充「07 維修中心客服信自動回覆」工作流程：
-1. 在「標記為已讀」之後新增 Gmail 節點（Message ➔ Add Label），依 $('AI 客服').item.json.output.問題分類 加上對應標籤（例如「維修/費用」「維修/保固」），標籤我會先在 Gmail 建立好。
-2. 新增 IF 節點判斷 緊急程度 是否為「緊急」，若是則用 Gmail 寄一封通知給店長，主旨「🚨 緊急維修件：{{問題摘要}}」，內容包含客人 Email 與原信內容。
-3. 另外建立一條排程分支（每天 18:00）：
-   - Postgres 查詢 維修工單 中今天建立、處理狀態 為「需人工處理」或「草稿待審」的工單。
-   - 用 HTML 表格整理後，以 Gmail 寄給客服主管。
-請幫我建立所需節點、設定表達式並完成連線！
-```
-</details>
-
----
-
-## 第三部分：Qdrant Docker 地端部署（選讀）
-
-### 🐳 [Qdrant Docker 地端安裝與 n8n 連線指南](./Qdrant_Docker設定/README.md)
-
-想把公司文件留在自己的電腦／內網，或擔心免費雲端叢集 7 天未活動會自動休眠？只要一條 Docker 指令就能在本機架設完全免費、不休眠的 Qdrant 向量資料庫，且**範例 05～07 工作流不用改任何節點，只需切換憑證就能無痛互通**！
-
-**學習重點**：
-- Qdrant Cloud 與 Qdrant Docker 的差異與選型建議
-- `docker run` 與 `Docker Compose` 啟動 Qdrant 容器與持久化 `qdrant_storage` 資料卷
-- 區分本機與 Docker 容器內的連線網址（`localhost` vs `host.docker.internal` vs `qdrant` 服務名稱）
-- 使用內建 Web Dashboard（`http://localhost:6333/dashboard`）檢視切塊結果與管理 Collection
-- Collection 快照備份（Snapshot）、升級與資料重置
-
----
-
-## 📁 其他資料夾
-
-- [共用知識庫文件](./共用知識庫文件/)：更多可以拿來練習 RAG 的文件（家電手冊、健保指南、租屋契約等），可替換範例 05 的員工手冊做練習。
-- [舊版範例](./舊版範例/README.md)：改版前的範例，僅供參考。
-
-**🎓 完成這些範例後，您將能夠用資料庫保存與分析業務資料，並打造會查文件、會查資料庫的 AI 助理！**
+**🎓 完成這些範例後，您將能夠用關聯式資料庫保存與分析業務資料，並搭配向量知識庫打造會查文件、會查資料庫的 AI 助理！**

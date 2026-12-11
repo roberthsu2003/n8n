@@ -47,7 +47,7 @@
 * ⭐ **一鍵容器化整合推薦**：[n8n + ngrok 雙容器方案 (快速開發測試)](./n8n_ngrok/README.md) ｜ [n8n + Cloudflare 雙容器方案 (自訂網域生產級)](./n8n_cloudflare/README.md)
 * 💬 **通訊軟體開發者註冊**：[LINE Developers 註冊與 Messaging API 設定](./line設定/README.md) ｜ [Telegram BotFather 機器人申請與憑證設定](./通訊軟體整合/Telegram/README.md#telegram-setup)
 * ☁️ **Google 雲端平台註冊**：[Google Cloud Platform (GCP) 專案建立與 API 啟用](./google_cloud設定/README.md) ｜ [OAuth 2.0 開放授權概念解析](./OAuth/README.md)
-* 🗄️ **雲端資料庫平台註冊**：[Supabase 雲端資料庫註冊與連線設定 (免信用卡)](./雲端資料庫整合/Supabase設定/README.md) ｜ [Qdrant Cloud 向量資料庫註冊與連線設定 (免信用卡)](./雲端資料庫整合/Qdrant設定/README.md) ｜ [Qdrant Docker 地端安裝指南](./雲端資料庫整合/Qdrant_Docker設定/README.md)
+* 🗄️ **雲端資料庫與向量知識庫平台註冊**：[Supabase 雲端資料庫註冊與連線設定 (免信用卡)](./雲端資料庫整合/Supabase設定/README.md) ｜ [Qdrant Cloud 向量資料庫註冊與連線設定 (免信用卡)](./AI_Agent/向量資料庫與RAG/Qdrant設定/README.md) ｜ [Qdrant Docker 地端安裝指南](./AI_Agent/向量資料庫與RAG/Qdrant_Docker設定/README.md)
 * 🤖 **AI 助手與模型註冊**：[NVIDIA NIM 微服務模型串接](./nvidia_nim/README.md) ｜ [OpenRouter 多模型聚合平台 (資安合規)](./openrouter/README.md) ｜ [n8n Chat Hub 企業級對話中心](./chat_hub/README.md) ｜ [n8n MCP 協議設定 (Claude / OpenAI / Gemini)](./n8n_mcp/README.md) ｜ [Ollama 本機模型整合](./ollama安裝/README.md)
 * 🛡️ **資料維運與備份**：[n8n 資料備份與還原指南](./n8n的備份方式/README.md)
 
@@ -89,9 +89,10 @@
 
 ---
 
-### 🤖 5. [AI Agent 與 LLM 模型整合：打造智慧多代理團隊](./AI_Agent/README.md)
-結合大型語言模型（NVIDIA NIM、OpenRouter、Gemini、OpenAI）與企業自動化工作流：
-* **[🟢 階段一：基礎專用 AI 節點](./AI_Agent/階段一_基礎專用AI節點/README.md)**：Basic LLM Chain、Information Extractor、Sentiment Analysis、Text Classifier、Summarization Chain 與 Q&A Chain 確定性單向處理鏈。
+### 🤖 5. [AI Agent 與向量知識庫（RAG）整合：打造智慧多代理團隊](./AI_Agent/README.md)
+結合大型語言模型（OpenRouter、NVIDIA NIM、Google Gemini）與企業向量知識庫、自動化工作流：
+* **[🟢 階段一：基礎專用 AI 節點（含整合 Qdrant RAG 版）](./AI_Agent/階段一_基礎專用AI節點/README.md)**：Basic LLM Chain、Information Extractor、Sentiment Analysis、Text Classifier、Summarization Chain 與 Q&A Chain（改用《信用卡權益說明.txt》）皆提供基礎版與整合 Qdrant RAG 版。
+* **[🔷 向量資料庫與檢索增強生成（RAG）專區](./AI_Agent/向量資料庫與RAG/README.md)**：Qdrant Cloud / Docker 設定、繁體中文嵌入模型推薦，以及「員工手冊問答機器人」、「餐廳菜單智慧推薦」、「維修中心客服信自動回覆」三大實戰。
 * **[🟡 階段二：AI Agent 核心與工具調用](./AI_Agent/階段二_AI_Agent核心與工具調用/README.md)**：智能客服聊天機器人（Memory 記憶）、臺北市 YouBike 2.0 即時查詢（API Tool）、即時天氣與新聞助理（多工具自主決策）。
 * **[🔴 階段三：企業級進階實戰與多代理](./AI_Agent/階段三_企業級進階實戰與多代理/README.md)**：萬能工作流助理（Call Workflow Tool）、Gmail 客服郵件分類與工單閉環、Multi-Agent Supervisor 多代理人協同團隊、端到端全渠道客服中樞。
 
@@ -106,15 +107,13 @@
 
 ---
 
-### 🗄️ 7. [雲端資料庫整合：Supabase & Qdrant](./雲端資料庫整合/README.md)
-七個生活化情境範例（皆附自動產生的測試資料），提供**完全免綁信用卡方案**，並附 **Qdrant Docker 地端安裝指南**：
+### 🗄️ 7. [雲端資料庫整合：Supabase（PostgreSQL）](./雲端資料庫整合/README.md)
+四個生活化關聯式資料庫情境範例（皆附自動產生的 SQL 測試資料），提供**完全免綁信用卡方案**；向量資料庫（Qdrant）與範例 05～07 已整合至 [AI Agent 專區](./AI_Agent/向量資料庫與RAG/README.md)：
 1. **社團活動報名系統**：Supabase 節點免寫 SQL 完成 CRUD，View 即時計算剩餘名額、防重複報名
 2. **早餐店每日營收日報**：Postgres 參數化查詢、`JOIN` / `GROUP BY` 統計，每天自動寄出 HTML 日報
 3. **圖書館逾期還書提醒**：日期運算與 `json_agg`，一人一封提醒信並回寫狀態防止重複寄送
 4. **網拍小賣家 AI 資料助理**：AI Agent + Postgres Tool 自己寫 SQL 回答問題，唯讀帳號保護資料
-5. **公司員工手冊問答機器人**：Qdrant Cloud RAG 入門，切塊、免費 `gemini-embedding-001` 與 Collection
-6. **餐廳菜單智慧推薦**：CSV 每列向量化，Payload Index & Search Filter JSON 精準篩選素食、辣度與過敏原
-7. **維修中心客服信自動回覆**：Gmail 讀信 ➔ Qdrant 查 FAQ ➔ 建立回覆草稿 ➔ Supabase 記錄工單
+5. 👉 **延伸向量知識庫（Qdrant 05～07）**：已移至 [**AI_Agent / 向量資料庫與 RAG 專區**](./AI_Agent/向量資料庫與RAG/README.md)
 
 ---
 

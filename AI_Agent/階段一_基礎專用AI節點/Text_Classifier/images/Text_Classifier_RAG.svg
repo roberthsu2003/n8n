@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1240 520"
+     width="100%"
+     height="100%"
+     preserveAspectRatio="xMidYMid meet">
+  <rect width="100%" height="100%" fill="#FFFFFF" />
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB" />
+    </marker>
+    <marker id="arrowDashed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C3AED" />
+    </marker>
+  </defs>
+  <style>
+    .title { font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 21px; font-weight: 700; fill: #0F172A; }
+    .sub { font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 13px; fill: #475569; }
+    .btitle { font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 14px; font-weight: 700; fill: #0F172A; }
+    .bsub { font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 12px; fill: #475569; }
+  </style>
+
+  <text x="620" y="38" text-anchor="middle" class="title">範例 4（RAG 整合版）：Text Classifier ＋ 專員角色 Qdrant FAQ 檢索</text>
+  <text x="620" y="64" text-anchor="middle" class="sub">動態 4 路意圖分流 ➔ 強化檢索詞（Query Enrichment）與專員角色 ➔ 共用 repair-faq 集合精準回覆</text>
+
+  <!-- 左側 -->
+  <rect x="30" y="190" width="150" height="82" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.8" />
+  <text x="105" y="225" text-anchor="middle" class="btitle">模擬維修諮詢</text>
+  <text x="105" y="247" text-anchor="middle" class="bsub">換螢幕價格與交期</text>
+
+  <rect x="215" y="180" width="170" height="102" rx="12" fill="#F0F9FF" stroke="#0284C7" stroke-width="2" />
+  <text x="300" y="216" text-anchor="middle" class="btitle">Text Classifier</text>
+  <text x="300" y="238" text-anchor="middle" class="bsub">動態 4 端口意圖分類</text>
+  <text x="300" y="256" text-anchor="middle" class="bsub">無需外接 Switch</text>
+
+  <!-- 中欄 4 個分支 -->
+  <rect x="440" y="88" width="210" height="64" rx="10" fill="#FEFCE8" stroke="#CA8A04" stroke-width="1.6" />
+  <text x="545" y="114" text-anchor="middle" class="btitle">1. 保固專員 (warranty)</text>
+  <text x="545" y="135" text-anchor="middle" class="bsub">強化詞：「保固規定與除外條款」</text>
+
+  <rect x="440" y="170" width="210" height="64" rx="10" fill="#FEFCE8" stroke="#CA8A04" stroke-width="1.6" />
+  <text x="545" y="196" text-anchor="middle" class="btitle">2. 報價專員 (pricing)</text>
+  <text x="545" y="217" text-anchor="middle" class="bsub">強化詞：「維修價格與所需時間」</text>
+
+  <rect x="440" y="252" width="210" height="64" rx="10" fill="#FEFCE8" stroke="#CA8A04" stroke-width="1.6" />
+  <text x="545" y="278" text-anchor="middle" class="btitle">3. 送修專員 (shipping)</text>
+  <text x="545" y="299" text-anchor="middle" class="bsub">強化詞：「送修流程與寄送備份」</text>
+
+  <rect x="440" y="346" width="210" height="64" rx="10" fill="#F1F5F9" stroke="#64748B" stroke-width="1.6" />
+  <text x="545" y="372" text-anchor="middle" class="btitle">4. 其他特殊洽詢 (other)</text>
+  <text x="545" y="393" text-anchor="middle" class="bsub">不查 FAQ，直接轉人工待辦</text>
+
+  <!-- 右側匯流 -->
+  <rect x="705" y="160" width="185" height="86" rx="12" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2" />
+  <text x="797" y="194" text-anchor="middle" class="btitle">Qdrant 檢索 FAQ</text>
+  <text x="797" y="216" text-anchor="middle" class="bsub">collection: repair-faq</text>
+  <text x="797" y="234" text-anchor="middle" class="bsub">topK: 5 · 匯流共用</text>
+
+  <rect x="920" y="160" width="120" height="86" rx="12" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6" />
+  <text x="980" y="196" text-anchor="middle" class="btitle">合併段落</text>
+  <text x="980" y="218" text-anchor="middle" class="bsub">帶入角色名</text>
+
+  <rect x="1065" y="160" width="150" height="86" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="2" />
+  <text x="1140" y="196" text-anchor="middle" class="btitle">依專員角色</text>
+  <text x="1140" y="218" text-anchor="middle" class="bsub">產出 FAQ 回覆</text>
+
+  <!-- 箭頭 -->
+  <line x1="180" y1="231" x2="215" y2="231" stroke="#2563EB" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M 385 204 L 440 120" stroke="#2563EB" stroke-width="1.8" fill="none" marker-end="url(#arrow)" />
+  <path d="M 385 222 L 440 202" stroke="#2563EB" stroke-width="1.8" fill="none" marker-end="url(#arrow)" />
+  <path d="M 385 240 L 440 284" stroke="#2563EB" stroke-width="1.8" fill="none" marker-end="url(#arrow)" />
+  <path d="M 385 258 L 440 378" stroke="#64748B" stroke-width="1.8" fill="none" marker-end="url(#arrow)" />
+
+  <path d="M 650 120 L 705 186" stroke="#2563EB" stroke-width="1.8" fill="none" marker-end="url(#arrow)" />
+  <line x1="650" y1="202" x2="705" y2="202" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrow)" />
+  <path d="M 650 284 L 705 218" stroke="#2563EB" stroke-width="1.8" fill="none" marker-end="url(#arrow)" />
+
+  <line x1="890" y1="203" x2="920" y2="203" stroke="#2563EB" stroke-width="2" marker-end="url(#arrow)" />
+  <line x1="1040" y1="203" x2="1065" y2="203" stroke="#2563EB" stroke-width="2" marker-end="url(#arrow)" />
+
+  <!-- 下方模型 -->
+  <rect x="180" y="424" width="240" height="52" rx="10" fill="#F0FDF4" stroke="#059669" stroke-width="1.5" />
+  <text x="300" y="455" text-anchor="middle" class="bsub">OpenRouter 免費模型（分類＋生成）</text>
+
+  <rect x="690" y="424" width="220" height="52" rx="10" fill="#FAF5FF" stroke="#9333EA" stroke-width="1.5" />
+  <text x="800" y="455" text-anchor="middle" class="bsub">Embeddings Google Gemini (3072)</text>
+
+  <line x1="300" y1="424" x2="300" y2="282" stroke="#7C3AED" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrowDashed)" />
+  <path d="M 420 450 L 1140 450 L 1140 246" stroke="#7C3AED" stroke-width="1.8" stroke-dasharray="5,4" fill="none" marker-end="url(#arrowDashed)" />
+  <line x1="797" y1="424" x2="797" y2="246" stroke="#7C3AED" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrowDashed)" />
+
+  <rect x="30" y="486" width="1185" height="24" rx="5" fill="#F8FAFC" stroke="#E2E8F0" />
+  <text x="622" y="502" text-anchor="middle" class="bsub">共用資料集：repair-faq（與範例 3、範例 07 共用同一份快修通維修服務FAQ.md 知識庫，無須重複建立）</text>
+</svg>

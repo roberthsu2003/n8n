@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1200 560"
+     width="100%"
+     height="100%"
+     preserveAspectRatio="xMidYMid meet">
+  <rect width="100%" height="100%" fill="#FFFFFF" />
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB" />
+    </marker>
+    <marker id="arrowDashed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C3AED" />
+    </marker>
+  </defs>
+  <style>
+    .title { font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 21px; font-weight: 700; fill: #0F172A; }
+    .sub { font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 13px; fill: #475569; }
+    .btitle { font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 14.5px; font-weight: 700; fill: #0F172A; }
+    .bsub { font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 12px; fill: #475569; }
+    .zone { font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 14px; font-weight: 700; fill: #1E293B; }
+  </style>
+
+  <text x="600" y="38" text-anchor="middle" class="title">範例 6（RAG 整合版）：Question &amp; Answer Chain ＋ Qdrant 持久化信用卡知識庫</text>
+  <text x="600" y="64" text-anchor="middle" class="sub">拆分為「流程 A：表單建庫（執行一次）」與「流程 B：Chat Trigger 永久問答」，徹底擺脫記憶體重啟清空問題</text>
+
+  <!-- 流程 A -->
+  <rect x="40" y="90" width="1120" height="196" rx="14" fill="#F0F9FF" stroke="#BAE6FD" stroke-width="1.8" />
+  <text x="64" y="118" class="zone">流程 A：建立持久化知識庫（上傳《信用卡權益說明.txt》一次即可）</text>
+
+  <rect x="64" y="142" width="210" height="72" rx="10" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.8" />
+  <text x="169" y="172" text-anchor="middle" class="btitle">上傳信用卡權益說明</text>
+  <text x="169" y="194" text-anchor="middle" class="bsub">Form Trigger (.txt / .md)</text>
+
+  <rect x="330" y="142" width="235" height="72" rx="10" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2" />
+  <text x="447" y="172" text-anchor="middle" class="btitle">寫入 Qdrant（credit-card）</text>
+  <text x="447" y="194" text-anchor="middle" class="bsub">mode: insert · 3072 維 · Cosine</text>
+
+  <rect x="625" y="138" width="245" height="62" rx="10" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.5" />
+  <text x="747" y="164" text-anchor="middle" class="btitle">Default Data Loader (Binary)</text>
+  <text x="747" y="184" text-anchor="middle" class="bsub">Metadata: 台灣聯合銀行信用卡權益說明</text>
+
+  <rect x="910" y="138" width="225" height="62" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="1.5" />
+  <text x="1022" y="164" text-anchor="middle" class="btitle">Recursive Text Splitter</text>
+  <text x="1022" y="184" text-anchor="middle" class="bsub">Chunk 600 · Overlap 120</text>
+
+  <rect x="625" y="212" width="245" height="58" rx="10" fill="#FAF5FF" stroke="#9333EA" stroke-width="1.5" />
+  <text x="747" y="238" text-anchor="middle" class="btitle">Embeddings Gemini（寫入）</text>
+  <text x="747" y="256" text-anchor="middle" class="bsub">models/gemini-embedding-001</text>
+
+  <line x1="274" y1="178" x2="330" y2="178" stroke="#2563EB" stroke-width="2" marker-end="url(#arrow)" />
+  <line x1="625" y1="169" x2="565" y2="169" stroke="#7C3AED" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrowDashed)" />
+  <line x1="910" y1="169" x2="870" y2="169" stroke="#7C3AED" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrowDashed)" />
+  <path d="M 625 241 L 510 241 L 510 214" stroke="#7C3AED" stroke-width="1.8" stroke-dasharray="5,4" fill="none" marker-end="url(#arrowDashed)" />
+
+  <!-- 流程 B -->
+  <rect x="40" y="308" width="1120" height="224" rx="14" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.8" />
+  <text x="64" y="336" class="zone">流程 B：卡友即時權益問答（Chat Trigger 永久查詢，可與範例 5 RAG 版共用 credit-card）</text>
+
+  <rect x="64" y="362" width="210" height="72" rx="10" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.8" />
+  <text x="169" y="392" text-anchor="middle" class="btitle">卡友提問 (Chat Trigger)</text>
+  <text x="169" y="414" text-anchor="middle" class="bsub">支援連續互動測試提問</text>
+
+  <rect x="330" y="362" width="235" height="72" rx="10" fill="#FFFFFF" stroke="#10B981" stroke-width="2" />
+  <text x="447" y="392" text-anchor="middle" class="btitle">Question &amp; Answer Chain</text>
+  <text x="447" y="414" text-anchor="middle" class="bsub">嚴格依規章條文回覆、防幻覺</text>
+
+  <rect x="625" y="354" width="245" height="66" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.6" />
+  <text x="747" y="382" text-anchor="middle" class="btitle">OpenRouter 免費模型</text>
+  <text x="747" y="402" text-anchor="middle" class="bsub">meta-llama/llama-3.3-70b-instruct:free</text>
+
+  <rect x="625" y="438" width="220" height="72" rx="10" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.6" />
+  <text x="735" y="468" text-anchor="middle" class="btitle">Vector Store Retriever</text>
+  <text x="735" y="488" text-anchor="middle" class="bsub">topK: 5（檢索最相似 5 段）</text>
+
+  <rect x="895" y="354" width="240" height="66" rx="10" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2" />
+  <text x="1015" y="382" text-anchor="middle" class="btitle">Qdrant（查詢 credit-card）</text>
+  <text x="1015" y="402" text-anchor="middle" class="bsub">mode: retrieve · 3072 維</text>
+
+  <rect x="895" y="438" width="240" height="72" rx="10" fill="#FAF5FF" stroke="#9333EA" stroke-width="1.6" />
+  <text x="1015" y="468" text-anchor="middle" class="btitle">Embeddings Gemini（查詢）</text>
+  <text x="1015" y="488" text-anchor="middle" class="bsub">與寫入端同模型：gemini-embedding-001</text>
+
+  <line x1="274" y1="398" x2="330" y2="398" stroke="#2563EB" stroke-width="2" marker-end="url(#arrow)" />
+  <line x1="625" y1="387" x2="565" y2="387" stroke="#7C3AED" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrowDashed)" />
+  <path d="M 625 474 L 447 474 L 447 434" stroke="#7C3AED" stroke-width="1.8" stroke-dasharray="5,4" fill="none" marker-end="url(#arrowDashed)" />
+  <path d="M 895 387 L 875 387 L 875 474 L 845 474" stroke="#7C3AED" stroke-width="1.8" stroke-dasharray="5,4" fill="none" marker-end="url(#arrowDashed)" />
+  <line x1="1015" y1="438" x2="1015" y2="420" stroke="#7C3AED" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrowDashed)" />
+</svg>

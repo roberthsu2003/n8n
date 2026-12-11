@@ -54,7 +54,7 @@ Embedding Model 的工作是把文字轉成代表語意的向量座標。如果�
 2. 點選左側 **Get API key** ➔ **Create API key**，選擇或建立專案後複製金鑰（以 `AIza` 開頭）。
 3. 回到 n8n 左側 **Credentials** ➔ **Add Credential** ➔ 搜尋 **`Google Gemini(PaLM) Api`**，貼上 API Key 並儲存。
 
-📘 完整圖文與注意事項請見：[Gemini 與 Gmail 憑證設定](../Gemini與Gmail憑證/README.md)。
+📘 完整圖文與注意事項請見：[Gemini 與 Gmail 憑證設定](../../../雲端資料庫整合/Gemini與Gmail憑證/README.md)。
 
 </details>
 
@@ -73,7 +73,7 @@ Embedding Model 的工作是把文字轉成代表語意的向量座標。如果�
 <details>
 <summary>🐳 <strong>Ollama 下載模型與 n8n 切換設定要點</strong>（點此展開）</summary>
 
-1. 先依照 [Ollama 安裝指南](../../ollama安裝/README.md) 完成本機安裝。
+1. 先依照 [Ollama 安裝指南](../../../ollama安裝/README.md) 完成本機安裝。
 2. 在終端機下載要使用的繁體中文模型（二選一即可）：
    ```bash
    # 穩定輕量首選（1024 維）

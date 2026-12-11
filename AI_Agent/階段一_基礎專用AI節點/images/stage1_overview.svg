@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1240 620"
+     width="100%"
+     height="100%"
+     preserveAspectRatio="xMidYMid meet">
+  <rect width="100%" height="100%" fill="#FFFFFF" />
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB" />
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C3AED" />
+    </marker>
+  </defs>
+  <style>
+    .title { font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 22px; font-weight: 700; fill: #0F172A; }
+    .sub { font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 13.5px; fill: #475569; }
+    .btitle { font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 14.5px; font-weight: 700; fill: #0F172A; }
+    .bsub { font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 12px; fill: #475569; }
+    .col { font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 15px; font-weight: 700; fill: #1E293B; }
+  </style>
+
+  <text x="620" y="38" text-anchor="middle" class="title">階段一：六大專用 AI 節點 ➔ 整合 Qdrant RAG 對應全圖</text>
+  <text x="620" y="64" text-anchor="middle" class="sub">每個基礎範例皆保留「單純節點版」，並擴充「整合 Qdrant RAG 版（OpenRouter 免費模型 ＋ 3072 維 Gemini 嵌入）」</text>
+
+  <!-- 欄標題 -->
+  <text x="200" y="100" text-anchor="middle" class="col">基礎專用 AI 節點（單向處理鏈）</text>
+  <text x="630" y="100" text-anchor="middle" class="col">整合 Qdrant RAG 實戰應用版</text>
+  <text x="1040" y="100" text-anchor="middle" class="col">共用 Qdrant 集合</text>
+
+  <!-- 6 列卡片 -->
+  <!-- 列 1 -->
+  <rect x="40" y="120" width="320" height="62" rx="10" fill="#F0F9FF" stroke="#38BDF8" stroke-width="1.8" />
+  <text x="58" y="146" class="btitle">1. Basic LLM Chain</text>
+  <text x="58" y="166" class="bsub">基礎提示詞、翻譯與文案潤飾</text>
+
+  <rect x="420" y="120" width="420" height="62" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.8" />
+  <text x="438" y="146" class="btitle">1-RAG：Basic LLM Chain ＋ 員工手冊檢索</text>
+  <text x="438" y="166" class="bsub">手動拆解 RAG：Qdrant Load ➔ 合併段落 ➔ 雙語解答</text>
+
+  <rect x="900" y="120" width="300" height="62" rx="10" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.8" />
+  <text x="1050" y="148" text-anchor="middle" class="btitle">handbook</text>
+  <text x="1050" y="168" text-anchor="middle" class="bsub">共用：範例 05 員工手冊</text>
+
+  <!-- 列 2 -->
+  <rect x="40" y="198" width="320" height="62" rx="10" fill="#F0F9FF" stroke="#38BDF8" stroke-width="1.8" />
+  <text x="58" y="224" class="btitle">2. Information Extractor</text>
+  <text x="58" y="244" class="bsub">非結構化留言轉強型別 JSON</text>
+
+  <rect x="420" y="198" width="420" height="62" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.8" />
+  <text x="438" y="224" class="btitle">2-RAG：條件抽取 ＋ 素食過濾菜單推薦</text>
+  <text x="438" y="244" class="bsub">抽取素食/辣度/預算 ➔ Payload Filter 精準推薦</text>
+
+  <rect x="900" y="198" width="300" height="62" rx="10" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.8" />
+  <text x="1050" y="226" text-anchor="middle" class="btitle">menu</text>
+  <text x="1050" y="246" text-anchor="middle" class="bsub">共用：範例 06 巷弄食堂菜單</text>
+
+  <!-- 列 3 -->
+  <rect x="40" y="276" width="320" height="62" rx="10" fill="#F0F9FF" stroke="#38BDF8" stroke-width="1.8" />
+  <text x="58" y="302" class="btitle">3. Sentiment Analysis</text>
+  <text x="58" y="322" class="bsub">原生三路情緒路由器（正／中／負）</text>
+
+  <rect x="420" y="276" width="420" height="62" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.8" />
+  <text x="438" y="302" class="btitle">3-RAG：情緒分流 ＋ 保固條款客訴安撫</text>
+  <text x="438" y="322" class="bsub">負面與中立分支檢索保固與進水條款，產出草稿＋告警</text>
+
+  <!-- 列 4 -->
+  <rect x="40" y="354" width="320" height="62" rx="10" fill="#F0F9FF" stroke="#38BDF8" stroke-width="1.8" />
+  <text x="58" y="380" class="btitle">4. Text Classifier</text>
+  <text x="58" y="400" class="bsub">動態多端口意圖分類路由</text>
+
+  <rect x="420" y="354" width="420" height="62" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.8" />
+  <text x="438" y="380" class="btitle">4-RAG：維修意圖分類 ＋ 專員查 FAQ</text>
+  <text x="438" y="400" class="bsub">保固／報價／寄修專員強化查詢詞並共用檢索回覆</text>
+
+  <rect x="900" y="276" width="300" height="140" rx="10" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.8" />
+  <text x="1050" y="340" text-anchor="middle" class="btitle">repair-faq</text>
+  <text x="1050" y="362" text-anchor="middle" class="bsub">共用：範例 07 維修中心 FAQ</text>
+
+  <!-- 列 5 -->
+  <rect x="40" y="432" width="320" height="62" rx="10" fill="#F0F9FF" stroke="#38BDF8" stroke-width="1.8" />
+  <text x="58" y="458" class="btitle">5. Summarization Chain</text>
+  <text x="58" y="478" class="bsub">長文自動分塊濃縮（Chunk＋Overlap）</text>
+
+  <rect x="420" y="432" width="420" height="62" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.8" />
+  <text x="438" y="458" class="btitle">5-RAG：主題檢索 ＋ 一頁式懶人包</text>
+  <text x="438" y="478" class="bsub">撈出保險理賠 8 個段落 ➔ 分塊濃縮懶人包</text>
+
+  <!-- 列 6 -->
+  <rect x="40" y="510" width="320" height="62" rx="10" fill="#F0F9FF" stroke="#38BDF8" stroke-width="1.8" />
+  <text x="58" y="536" class="btitle">6. Question &amp; Answer Chain</text>
+  <text x="58" y="556" class="bsub">記憶體向量庫（改用信用卡權益說明.txt）</text>
+
+  <rect x="420" y="510" width="420" height="62" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.8" />
+  <text x="438" y="536" class="btitle">6-RAG：Qdrant 持久化問答 ＋ 範例 7～8</text>
+  <text x="438" y="556" class="bsub">重啟不清空，可銜接 LINE 智慧客服機器人</text>
+
+  <rect x="900" y="432" width="300" height="140" rx="10" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.8" />
+  <text x="1050" y="496" text-anchor="middle" class="btitle">credit-card</text>
+  <text x="1050" y="518" text-anchor="middle" class="bsub">來源：信用卡權益說明.txt</text>
+
+  <!-- 箭頭 -->
+  <line x1="360" y1="151" x2="420" y2="151" stroke="#2563EB" stroke-width="2" marker-end="url(#arrow)" />
+  <line x1="360" y1="229" x2="420" y2="229" stroke="#2563EB" stroke-width="2" marker-end="url(#arrow)" />
+  <line x1="360" y1="307" x2="420" y2="307" stroke="#2563EB" stroke-width="2" marker-end="url(#arrow)" />
+  <line x1="360" y1="385" x2="420" y2="385" stroke="#2563EB" stroke-width="2" marker-end="url(#arrow)" />
+  <line x1="360" y1="463" x2="420" y2="463" stroke="#2563EB" stroke-width="2" marker-end="url(#arrow)" />
+  <line x1="360" y1="541" x2="420" y2="541" stroke="#2563EB" stroke-width="2" marker-end="url(#arrow)" />
+
+  <line x1="840" y1="151" x2="900" y2="151" stroke="#7C3AED" stroke-width="2" marker-end="url(#arrowPurple)" />
+  <line x1="840" y1="229" x2="900" y2="229" stroke="#7C3AED" stroke-width="2" marker-end="url(#arrowPurple)" />
+  <line x1="840" y1="307" x2="900" y2="322" stroke="#7C3AED" stroke-width="2" marker-end="url(#arrowPurple)" />
+  <line x1="840" y1="385" x2="900" y2="368" stroke="#7C3AED" stroke-width="2" marker-end="url(#arrowPurple)" />
+  <line x1="840" y1="463" x2="900" y2="478" stroke="#7C3AED" stroke-width="2" marker-end="url(#arrowPurple)" />
+  <line x1="840" y1="541" x2="900" y2="526" stroke="#7C3AED" stroke-width="2" marker-end="url(#arrowPurple)" />
+
+  <rect x="40" y="584" width="1160" height="24" rx="5" fill="#F8FAFC" stroke="#E2E8F0" />
+  <text x="620" y="601" text-anchor="middle" class="bsub">每個 Qdrant 集合只需建立與上傳一次，即可同時服務階段一整合版與進階 AI Agent 實戰範例</text>
+</svg>

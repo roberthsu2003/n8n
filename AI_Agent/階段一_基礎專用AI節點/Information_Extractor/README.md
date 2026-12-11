@@ -1,3 +1,5 @@
+📍 **學習進度**：[🏠 階段一總覽](../README.md) ➔ **基礎範例 2（結構化抽取）** ➔ [🔷 整合 Qdrant RAG 版](./RAG整合版.md)
+
 # 基礎範例 2：Information Extractor（非結構化文字轉結構化 JSON）
 
 ## 📚 工作流程說明
@@ -7,8 +9,8 @@
 過去我們必須撰寫極度脆弱且難以維護的 Regular Expression（正規表達式）來硬抓文字；現在透過 **Information Extractor** 節點，只要提供 **JSON Schema（欄位規格定義）**，AI 就會自動以強型別（String, Number, Array, Object）將目標資訊精準擷取出來，轉換為乾淨的 JSON 物件供後續資料庫儲存。
 
 > 🤖 **模型註冊與串接指南（推薦資安合規主軸）**：
-> - [**NVIDIA NIM 微服務模型串接**](../../nvidia_nim/README.md)（推薦 `meta/llama-3.3-70b-instruct`）
-> - [**OpenRouter 多模型聚合平台**](../../openrouter/README.md)（推薦 `anthropic/claude-3.5-sonnet` 或 `meta-llama/llama-3.3-70b-instruct`）
+> - [**NVIDIA NIM 微服務模型串接**](../../../nvidia_nim/README.md)（推薦 `meta/llama-3.3-70b-instruct`）
+> - [**OpenRouter 多模型聚合平台**](../../../openrouter/README.md)（推薦 `anthropic/claude-3.5-sonnet` 或 `meta-llama/llama-3.3-70b-instruct`）
 
 ---
 
@@ -157,3 +159,11 @@ flowchart LR
 請幫我建立相關節點並完成資料映射！
 ```
 </details>
+
+---
+
+> 🔗 **進階延伸**：抽取出的條件如何直接用來過濾 **Qdrant 向量資料庫** 的素食與辣度條件？請前往 👉 [**範例 2（整合 Qdrant RAG 版）**](./RAG整合版.md)
+
+| ⬅️ 上一頁 | 🏠 回總覽 | 下一章 ➔ |
+| :--- | :---: | ---: |
+| [📄 範例 1：Basic LLM Chain](../Basic_LLM_Chain/README.md) | [🟢 階段一總覽](../README.md) | [🔷 範例 2（整合 Qdrant RAG 版）](./RAG整合版.md) |

@@ -1,0 +1,236 @@
+{
+  "name": "基礎_1_Basic_LLM_Chain_Qdrant_RAG",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 基礎 1 整合版：Basic LLM Chain ＋ Qdrant RAG\n\n手動拆解 **檢索增強生成（RAG）** 的底層原理：\n1. 先呼叫 **Qdrant Vector Store（`mode: load`）** 從共用集合 `handbook` 撈出最相關的 5 段手冊。\n2. 透過 **Code 節點** 將 5 筆資料合併為單一背景文本（避免後續鏈式節點重複執行 5 次）。\n3. 交給 **Basic LLM Chain** 搭配 **OpenRouter 免費模型**（`meta-llama/llama-3.3-70b-instruct:free`）生成精準解答。\n\n📌 前置準備：請先至 `AI_Agent/向量資料庫與RAG/05_公司員工手冊問答機器人` 上傳 `星橋數位員工手冊.md` 建立 `handbook` 集合。",
+        "height": 260,
+        "width": 620,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -380,
+        -300
+      ],
+      "typeVersion": 1,
+      "id": "b1r-sticky-1",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -360,
+        0
+      ],
+      "id": "b1r-trigger",
+      "name": "執行工作流 (Manual Trigger)"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f-name",
+              "name": "employee_name",
+              "value": "林小雅",
+              "type": "string"
+            },
+            {
+              "id": "f-question",
+              "name": "employee_question",
+              "value": "我到職兩年半，年假有幾天？另外平日加班到晚上九點可以報晚餐嗎？",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -140,
+        0
+      ],
+      "id": "b1r-input",
+      "name": "模擬員工提問"
+    },
+    {
+      "parameters": {
+        "mode": "load",
+        "qdrantCollection": {
+          "__rl": true,
+          "value": "handbook",
+          "mode": "list",
+          "cachedResultName": "handbook"
+        },
+        "prompt": "={{ $json.employee_question }}",
+        "topK": 5,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
+      "typeVersion": 1.3,
+      "position": [
+        100,
+        0
+      ],
+      "id": "b1r-qdrant-load",
+      "name": "從 Qdrant 檢索員工手冊",
+      "credentials": {
+        "qdrantApi": {
+          "id": "YOUR_QDRANT_CREDENTIAL_ID",
+          "name": "Qdrant"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-embedding-001"
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        100,
+        220
+      ],
+      "id": "b1r-embed",
+      "name": "Embeddings Google Gemini",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "YOUR_GOOGLE_GEMINI_CREDENTIAL_ID",
+          "name": "Google Gemini"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nconst askNode = $('模擬員工提問').first().json;\n\nconst contextText = items\n  .map((item, idx) => {\n    const content = item.json.document?.pageContent || item.json.pageContent || '';\n    const score = item.json.score !== undefined ? Number(item.json.score).toFixed(3) : 'N/A';\n    return `【參考段落 ${idx + 1}（相似度：${score}）】\\n${content}`;\n  })\n  .join('\\n\\n---\\n\\n');\n\nreturn [\n  {\n    json: {\n      employee_name: askNode.employee_name,\n      employee_question: askNode.employee_question,\n      retrieved_count: items.length,\n      retrieved_context: contextText || '（未檢索到相關段落）'\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        340,
+        0
+      ],
+      "id": "b1r-merge-code",
+      "name": "合併檢索段落"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=你是「星橋數位科技」的人資（HR）專員。請嚴格依據下方「員工手冊檢索段落」回答同仁 {{ $json.employee_name }} 的提問，不可憑空猜測或編造未提及的規定。\n\n【同仁提問】\n{{ $json.employee_question }}\n\n【員工手冊檢索段落】\n{{ $json.retrieved_context }}\n\n請依下列格式輸出：\n1. 【繁體中文解答】（條列清楚，直接寫出天數、金額或條件）\n2. 【引用章節與依據】（寫出參考的手冊章節名稱）\n3. 【英文簡述（English Summary）】（方便外籍同仁快速閱讀）\n\n若檢索段落完全找不到相關資訊，請誠實回覆：「員工手冊目前未提及此規定，建議寄信至 hr@starbridge.example 詢問。」"
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.5,
+      "position": [
+        580,
+        0
+      ],
+      "id": "b1r-llm-chain",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "meta-llama/llama-3.3-70b-instruct:free",
+          "mode": "id"
+        },
+        "options": {
+          "baseURL": "https://openrouter.ai/api/v1",
+          "temperature": 0.2
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        580,
+        220
+      ],
+      "id": "b1r-openrouter",
+      "name": "OpenRouter 免費模型 (OpenAI Chat Model)",
+      "credentials": {
+        "openAiApi": {
+          "id": "YOUR_OPENROUTER_CREDENTIAL_ID",
+          "name": "OpenRouter API"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "執行工作流 (Manual Trigger)": {
+      "main": [
+        [
+          {
+            "node": "模擬員工提問",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "模擬員工提問": {
+      "main": [
+        [
+          {
+            "node": "從 Qdrant 檢索員工手冊",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Google Gemini": {
+      "ai_embedding": [
+        [
+          {
+            "node": "從 Qdrant 檢索員工手冊",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "從 Qdrant 檢索員工手冊": {
+      "main": [
+        [
+          {
+            "node": "合併檢索段落",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "合併檢索段落": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter 免費模型 (OpenAI Chat Model)": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": []
+}
