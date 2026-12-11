@@ -1,6 +1,8 @@
-📍 **學習進度**：[階段一總覽](../README.md) ➔ [範例 1 基礎提示詞](../Basic_LLM_Chain/README.md) ➔ **範例 2 資料抽取**
+[基礎 AI 節點總覽](../README.md)
 
 # 基礎範例 2：Information Extractor（非結構化文字轉結構化 JSON）
+
+**檔案**　[工作流程](./Information_Extractor.json)
 
 ## 📚 工作流程說明
 
@@ -9,32 +11,20 @@
 過去我們必須撰寫極度脆弱且難以維護的 Regular Expression（正規表達式）來硬抓文字；現在透過 **Information Extractor** 節點，只要提供 **JSON Schema（欄位規格定義）**，AI 就會自動以強型別（String, Number, Array, Object）將目標資訊精準擷取出來，轉換為乾淨的 JSON 物件供後續資料庫儲存。
 
 > 🤖 **模型註冊與串接指南（推薦資安合規主軸）**：
-> - [**NVIDIA NIM 微服務模型串接**](../../../nvidia_nim/README.md)（推薦 `meta/llama-3.3-70b-instruct`）
-> - [**OpenRouter 多模型聚合平台**](../../../openrouter/README.md)（推薦 `anthropic/claude-3.5-sonnet` 或 `meta-llama/llama-3.3-70b-instruct`）
+> - NVIDIA NIM 微服務模型串接（推薦 `meta/llama-3.3-70b-instruct`）
+> - OpenRouter 多模型聚合平台（推薦 `anthropic/claude-3.5-sonnet` 或 `meta-llama/llama-3.3-70b-instruct`）
 
 ---
 
 ## 🧭 工作流程架構
 
-```mermaid
-flowchart LR
-    Trigger["👆 Manual Trigger"] --> RawInput["📝 雜亂非結構化文字<br/>(自然語言留言/訂購需求)"]
-    RawInput --> Extractor["📄 Information Extractor<br/>(依據 JSON Schema 強型別抽取)"]
-    Model["🧠 NVIDIA NIM / OpenRouter<br/>(OpenAI Chat Model)"] -.->|解析語意| Extractor
-    Extractor --> JSONOutput["📦 結構化 JSON 輸出<br/>(姓名, 電話, 地址, 商品陣列)"]
-```
+![基礎範例 2：Information Extractor（非結構化文字轉結構化 JSON）流程圖](./images/workflow-diagram.svg)
 
 ---
 
 ## 預覽圖
 
 ![](./images/Information_Extractor.png)
-
----
-
-## 📥 工作流程圖下載
-
-- [下載範例流程：Information_Extractor.json](./Information_Extractor.json)
 
 ---
 
@@ -63,7 +53,7 @@ flowchart LR
 
 ## 📖 JSON Schema 格式設計與原理說明
 
-在 `Information Extractor` 節點中，我們所設定的不是一般的「資料 JSON」，而是遵循國際標準的 **[JSON Schema（JSON 結構規格定義）](https://json-schema.org/learn/miscellaneous-examples)**。
+在 `Information Extractor` 節點中，我們所設定的不是一般的「資料 JSON」，而是遵循國際標準的 **JSON Schema（JSON 結構規格定義）**。
 
 ### 1. 範例 Schema 完整結構
 
@@ -115,7 +105,7 @@ flowchart LR
 | **格式穩定度** | 容易夾帶 \`\`\`json 標籤或遺漏括號 | 底層 Grammar-Guided 採樣約束，輸出保證可被解析 |
 | **巢狀清單抽取** | 難以穩定抽取多筆訂購商品 | 透過 `items` 結構可精準一次抽出陣列物件 |
 
-> 📚 **延伸閱讀**：更多標準規範與語法可參考 [JSON Schema 官方範例](https://json-schema.org/learn/miscellaneous-examples)。
+> 📚 **延伸閱讀**：更多標準規範與語法可參考 JSON Schema 官方範例。
 
 ---
 
@@ -160,10 +150,13 @@ flowchart LR
 ```
 </details>
 
----
+<details>
+<summary>相關設定與文件</summary>
 
-> 🔗 **進階延伸**：抽取出的條件如何直接用來過濾 **Qdrant 向量資料庫** 的素食與辣度條件？請前往 👉 [**範例 2（整合 Qdrant RAG 版）**](./RAG整合版.md)
+- [NVIDIA NIM 微服務模型串接](../../../nvidia_nim/README.md)
+- [OpenRouter 多模型聚合平台](../../../openrouter/README.md)
+- [JSON Schema（JSON 結構規格定義）](https://json-schema.org/learn/miscellaneous-examples)
 
-| ⬅️ 上一頁 | 🏠 回總覽 | 下一章 ➔ |
-| :--- | :---: | ---: |
-| [📄 範例 1：Basic LLM Chain](../Basic_LLM_Chain/README.md) | [🟢 階段一總覽](../README.md) | [範例 3 情緒分流](../Sentiment_Analysis/README.md) |
+</details>
+
+← [範例 1：Basic LLM Chain](../Basic_LLM_Chain/README.md) · [基礎 AI 節點總覽](../README.md) · [範例 3 情緒分流](../Sentiment_Analysis/README.md) →

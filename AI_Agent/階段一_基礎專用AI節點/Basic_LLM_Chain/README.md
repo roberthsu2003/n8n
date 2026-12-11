@@ -1,6 +1,8 @@
-📍 **學習進度**：[階段一總覽](../README.md) ➔ **範例 1 基礎提示詞**
+[基礎 AI 節點總覽](../README.md)
 
 # 基礎範例 1：Basic LLM Chain（基礎提示詞與文字生成）
+
+**檔案**　[工作流程](./Basic_LLM_Chain.json)
 
 ### 📚 工作流程說明
 
@@ -9,32 +11,20 @@
 不同於具備自主決策與工具調用循環的 AI Agent，**Basic LLM Chain 採用確定性的「單向處理鏈」**：接收輸入資料 ➔ 組合 Prompt 提示詞 ➔ 呼叫語言模型（LLM）➔ 輸出結果。適用於文字翻譯、格式潤飾、摘要生成、以及固定規則的內容產出。
 
 > 🤖 **模型註冊與串接指南（推薦資安合規主軸）**：
-> - [**NVIDIA NIM 微服務模型串接**](../../../nvidia_nim/README.md)（免費取得 API Key，使用 `meta/llama-3.3-70b-instruct`）
-> - [**OpenRouter 多模型聚合平台**](../../../openrouter/README.md)（單一 Key 調用多種主流合規模型）
+> - NVIDIA NIM 微服務模型串接（免費取得 API Key，使用 `meta/llama-3.3-70b-instruct`）
+> - OpenRouter 多模型聚合平台（單一 Key 調用多種主流合規模型）
 
 ---
 
 ### 🧭 工作流程架構
 
-```mermaid
-flowchart LR
-    Trigger["👆 Manual Trigger<br/>(手動觸發)"] --> Input["📝 模擬客戶留言<br/>(Edit Fields / Set)"]
-    Input --> Chain["🔗 Basic LLM Chain<br/>(注入 Prompt 提示詞)"]
-    Model["🧠 NVIDIA NIM / OpenRouter<br/>(OpenAI Chat Model 節點)"] -.->|掛載模型| Chain
-    Chain --> Output["📤 結構化翻譯與建議回覆"]
-```
+![基礎範例 1：Basic LLM Chain（基礎提示詞與文字生成）流程圖](./images/workflow-diagram.svg)
 
 ---
 
 ### 預覽圖
 
 ![](./images/Basic_LLM_Chain.png)
-
----
-
-### 📥 工作流程圖下載
-
-- [下載範例流程：Basic_LLM_Chain.json](./Basic_LLM_Chain.json)
 
 ---
 
@@ -114,10 +104,12 @@ flowchart LR
 ```
 </details>
 
----
+<details>
+<summary>相關設定與文件</summary>
 
-> 🔗 **進階延伸**：想看這個節點如何搭配 **Qdrant 向量資料庫** 與 **OpenRouter 免費模型** 回答員工手冊問題？請前往 👉 [**範例 1（整合 Qdrant RAG 版）**](./RAG整合版.md)
+- [NVIDIA NIM 微服務模型串接](../../../nvidia_nim/README.md)
+- [OpenRouter 多模型聚合平台](../../../openrouter/README.md)
 
-| ⬅️ 上一頁 | 🏠 回總覽 | 下一章 ➔ |
-| :--- | :---: | ---: |
-| — | [🟢 階段一總覽](../README.md) | [範例 2 資料抽取](../Information_Extractor/README.md) |
+</details>
+
+[基礎 AI 節點總覽](../README.md) · [範例 2 資料抽取](../Information_Extractor/README.md) →

@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0.00 0.00 1093.00 343.00"
+     width="100%"
+     height="100%"
+     preserveAspectRatio="xMidYMid meet">
+  <rect width="100%" height="100%" fill="#FFFFFF" />
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(17.28 325.5)">
+<title>基礎範例 4：Text Classifier（AI 意圖分類與動態多路路由）</title>
+<polygon fill="#ffffff" stroke="none" points="-17.28,17.28 -17.28,-325.5 1076.2,-325.5 1076.2,17.28 -17.28,17.28"/>
+<!-- Trigger -->
+<g id="node1" class="node">
+<title>Trigger</title>
+<path fill="#eff6ff" stroke="#93c5fd" d="M111.48,-232.11C111.48,-232.11 12,-232.11 12,-232.11 6,-232.11 0,-226.11 0,-220.11 0,-220.11 0,-208.11 0,-208.11 0,-202.11 6,-196.11 12,-196.11 12,-196.11 111.48,-196.11 111.48,-196.11 117.48,-196.11 123.48,-202.11 123.48,-208.11 123.48,-208.11 123.48,-220.11 123.48,-220.11 123.48,-226.11 117.48,-232.11 111.48,-232.11"/>
+<text xml:space="preserve" text-anchor="middle" x="61.74" y="-207.74" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">Manual Trigger</text>
+</g>
+<!-- Msg -->
+<g id="node2" class="node">
+<title>Msg</title>
+<path fill="#eff6ff" stroke="#93c5fd" d="M339.09,-245.22C339.09,-245.22 182.61,-245.22 182.61,-245.22 176.61,-245.22 170.61,-239.22 170.61,-233.22 170.61,-233.22 170.61,-195 170.61,-195 170.61,-189 176.61,-183 182.61,-183 182.61,-183 339.09,-183 339.09,-183 345.09,-183 351.09,-189 351.09,-195 351.09,-195 351.09,-233.22 351.09,-233.22 351.09,-239.22 345.09,-245.22 339.09,-245.22"/>
+<text xml:space="preserve" text-anchor="middle" x="260.85" y="-221.61" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">模擬進線信件</text>
+<text xml:space="preserve" text-anchor="middle" x="260.85" y="-199.86" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">(採購 50 套企業版詢價)</text>
+</g>
+<!-- Trigger&#45;&gt;Msg -->
+<g id="edge1" class="edge">
+<title>Trigger&#45;&gt;Msg</title>
+<path fill="none" stroke="#64748b" d="M123.76,-214.11C135.81,-214.11 148.75,-214.11 161.68,-214.11"/>
+<polygon fill="#64748b" stroke="#64748b" points="161.45,-216.63 168.65,-214.11 161.45,-211.59 161.45,-216.63"/>
+</g>
+<!-- Classifier -->
+<g id="node3" class="node">
+<title>Classifier</title>
+<path fill="#eff6ff" stroke="#93c5fd" d="M621.94,-182.22C621.94,-182.22 457.21,-182.22 457.21,-182.22 451.21,-182.22 445.21,-176.22 445.21,-170.22 445.21,-170.22 445.21,-138 445.21,-138 445.21,-132 451.21,-126 457.21,-126 457.21,-126 621.94,-126 621.94,-126 627.94,-126 633.94,-132 633.94,-138 633.94,-138 633.94,-170.22 633.94,-170.22 633.94,-176.22 627.94,-182.22 621.94,-182.22"/>
+<text xml:space="preserve" text-anchor="middle" x="539.58" y="-158.61" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">Text Classifier</text>
+<text xml:space="preserve" text-anchor="middle" x="539.58" y="-142.86" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">(AI 意圖動態多路路由器)</text>
+</g>
+<!-- Msg&#45;&gt;Classifier -->
+<g id="edge2" class="edge">
+<title>Msg&#45;&gt;Classifier</title>
+<path fill="none" stroke="#64748b" d="M351.31,-194.71C378.62,-188.79 408.84,-182.24 436.9,-176.16"/>
+<polygon fill="#64748b" stroke="#64748b" points="437.15,-178.68 443.66,-174.69 436.09,-173.75 437.15,-178.68"/>
+</g>
+<!-- Route1 -->
+<g id="node5" class="node">
+<title>Route1</title>
+<path fill="#eff6ff" stroke="#93c5fd" d="M1046.92,-308.22C1046.92,-308.22 827.44,-308.22 827.44,-308.22 821.44,-308.22 815.44,-302.22 815.44,-296.22 815.44,-296.22 815.44,-258 815.44,-258 815.44,-252 821.44,-246 827.44,-246 827.44,-246 1046.92,-246 1046.92,-246 1052.92,-246 1058.92,-252 1058.92,-258 1058.92,-258 1058.92,-296.22 1058.92,-296.22 1058.92,-302.22 1052.92,-308.22 1046.92,-308.22"/>
+<text xml:space="preserve" text-anchor="middle" x="937.18" y="-284.61" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">業務商機分支</text>
+<text xml:space="preserve" text-anchor="middle" x="937.18" y="-262.86" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">(建立 CRM 潛在客戶並通知業務)</text>
+</g>
+<!-- Classifier&#45;&gt;Route1 -->
+<g id="edge4" class="edge">
+<title>Classifier&#45;&gt;Route1</title>
+<path fill="none" stroke="#64748b" d="M609.67,-182.71C623.57,-188.09 638.14,-193.48 651.94,-198.11 701.97,-214.9 757.78,-230.97 806.6,-244.18"/>
+<polygon fill="#64748b" stroke="#64748b" points="805.94,-246.61 813.54,-246.05 807.25,-241.74 805.94,-246.61"/>
+<text xml:space="preserve" text-anchor="middle" x="724.69" y="-241.25" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="12.00" fill="#334155">Output 0: sales_lead</text>
+</g>
+<!-- Route2 -->
+<g id="node6" class="node">
+<title>Route2</title>
+<path fill="#eff6ff" stroke="#93c5fd" d="M1004.55,-226.22C1004.55,-226.22 869.82,-226.22 869.82,-226.22 863.82,-226.22 857.82,-220.22 857.82,-214.22 857.82,-214.22 857.82,-176 857.82,-176 857.82,-170 863.82,-164 869.82,-164 869.82,-164 1004.55,-164 1004.55,-164 1010.55,-164 1016.55,-170 1016.55,-176 1016.55,-176 1016.55,-214.22 1016.55,-214.22 1016.55,-220.22 1010.55,-226.22 1004.55,-226.22"/>
+<text xml:space="preserve" text-anchor="middle" x="937.18" y="-202.61" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">技術支援分支</text>
+<text xml:space="preserve" text-anchor="middle" x="937.18" y="-180.86" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">(自動建立 Jira 工單)</text>
+</g>
+<!-- Classifier&#45;&gt;Route2 -->
+<g id="edge5" class="edge">
+<title>Classifier&#45;&gt;Route2</title>
+<path fill="none" stroke="#64748b" d="M634.33,-163.83C699.38,-170.57 785.43,-179.49 849,-186.07"/>
+<polygon fill="#64748b" stroke="#64748b" points="848.5,-188.56 855.92,-186.79 849.02,-183.54 848.5,-188.56"/>
+<text xml:space="preserve" text-anchor="middle" x="724.69" y="-182.03" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="12.00" fill="#334155">Output 1: technical_support</text>
+</g>
+<!-- Route3 -->
+<g id="node7" class="node">
+<title>Route3</title>
+<path fill="#eff6ff" stroke="#93c5fd" d="M1002.67,-144.22C1002.67,-144.22 871.69,-144.22 871.69,-144.22 865.69,-144.22 859.69,-138.22 859.69,-132.22 859.69,-132.22 859.69,-94 859.69,-94 859.69,-88 865.69,-82 871.69,-82 871.69,-82 1002.67,-82 1002.67,-82 1008.67,-82 1014.67,-88 1014.67,-94 1014.67,-94 1014.67,-132.22 1014.67,-132.22 1014.67,-138.22 1008.67,-144.22 1002.67,-144.22"/>
+<text xml:space="preserve" text-anchor="middle" x="937.18" y="-120.61" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">帳務發票分支</text>
+<text xml:space="preserve" text-anchor="middle" x="937.18" y="-98.86" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">(派送財務部收件匣)</text>
+</g>
+<!-- Classifier&#45;&gt;Route3 -->
+<g id="edge6" class="edge">
+<title>Classifier&#45;&gt;Route3</title>
+<path fill="none" stroke="#64748b" d="M634.33,-144.39C700.04,-137.58 787.16,-128.55 850.92,-121.95"/>
+<polygon fill="#64748b" stroke="#64748b" points="850.95,-124.48 857.85,-121.23 850.43,-119.46 850.95,-124.48"/>
+<text xml:space="preserve" text-anchor="middle" x="724.69" y="-143.34" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="12.00" fill="#334155">Output 2: billing_issue</text>
+</g>
+<!-- Route4 -->
+<g id="node8" class="node">
+<title>Route4</title>
+<path fill="#eff6ff" stroke="#93c5fd" d="M1005.67,-62.22C1005.67,-62.22 868.69,-62.22 868.69,-62.22 862.69,-62.22 856.69,-56.22 856.69,-50.22 856.69,-50.22 856.69,-12 856.69,-12 856.69,-6 862.69,0 868.69,0 868.69,0 1005.67,0 1005.67,0 1011.67,0 1017.67,-6 1017.67,-12 1017.67,-12 1017.67,-50.22 1017.67,-50.22 1017.67,-56.22 1011.67,-62.22 1005.67,-62.22"/>
+<text xml:space="preserve" text-anchor="middle" x="937.18" y="-38.61" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">一般諮詢分支</text>
+<text xml:space="preserve" text-anchor="middle" x="937.18" y="-16.86" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">(自動寄送常見 FAQ)</text>
+</g>
+<!-- Classifier&#45;&gt;Route4 -->
+<g id="edge7" class="edge">
+<title>Classifier&#45;&gt;Route4</title>
+<path fill="none" stroke="#64748b" d="M608.14,-125.54C622.49,-119.87 637.63,-114.19 651.94,-109.36 716.89,-87.45 791.66,-67.05 848.21,-52.58"/>
+<polygon fill="#64748b" stroke="#64748b" points="848.6,-55.08 854.96,-50.86 847.36,-50.19 848.6,-55.08"/>
+<text xml:space="preserve" text-anchor="middle" x="724.69" y="-110.71" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="12.00" fill="#334155">Output 3: general_inquiry</text>
+</g>
+<!-- Model -->
+<g id="node4" class="node">
+<title>Model</title>
+<path fill="#eff6ff" stroke="#93c5fd" d="M349.21,-163.22C349.21,-163.22 172.48,-163.22 172.48,-163.22 166.48,-163.22 160.48,-157.22 160.48,-151.22 160.48,-151.22 160.48,-125 160.48,-125 160.48,-119 166.48,-113 172.48,-113 172.48,-113 349.21,-113 349.21,-113 355.21,-113 361.21,-119 361.21,-125 361.21,-125 361.21,-151.22 361.21,-151.22 361.21,-157.22 355.21,-163.22 349.21,-163.22"/>
+<text xml:space="preserve" text-anchor="middle" x="260.85" y="-139.61" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">NVIDIA NIM / OpenRouter</text>
+<text xml:space="preserve" text-anchor="middle" x="260.85" y="-123.86" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">(OpenAI Chat Model)</text>
+</g>
+<!-- Model&#45;&gt;Classifier -->
+<g id="edge3" class="edge">
+<title>Model&#45;&gt;Classifier</title>
+<path fill="none" stroke="#7c3aed" stroke-dasharray="5,2" d="M361.36,-143.86C385.76,-145.27 411.9,-146.79 436.42,-148.2"/>
+<polygon fill="#7c3aed" stroke="#7c3aed" points="436.18,-150.71 443.51,-148.61 436.47,-145.68 436.18,-150.71"/>
+<text xml:space="preserve" text-anchor="middle" x="403.21" y="-153.39" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="12.00" fill="#334155">語意判定</text>
+</g>
+</g>
+</svg>

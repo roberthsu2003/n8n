@@ -1,6 +1,4 @@
-📍 **學習進度**：[🏠 總覽](./README.md) ➔ [1️⃣ 向量資料庫核心觀念](./01_向量資料庫核心觀念.md) ➔ [2️⃣ Qdrant 註冊與操作](./02_Qdrant介紹與雲端操作指南.md) ➔ [3️⃣ n8n 連線設定](./03_n8n連線與憑證設定.md) ➔ **4️⃣ 繁體中文 Embedding 推薦**
-
----
+[Qdrant Cloud 設定總覽](./README.md)
 
 # 🧠 第四章：繁體中文 Embedding 模型推薦指南
 
@@ -28,7 +26,7 @@ Embedding Model 的工作是把文字轉成代表語意的向量座標。如果�
 
 | 模型名稱 | 部署與費用 | 繁中能力 | 預設維度（`size`） | 最大輸入長度 | n8n 對應節點 | 適用情境 |
 | :--- | :--- | :---: | :---: | :---: | :--- | :--- |
-| **`models/gemini-embedding-001`** | ☁️ 雲端免費<br/>（須註冊 Gemini API Key） | ⭐⭐⭐⭐⭐ | **`3072`** | `2,048` tokens | `Embeddings Google Gemini` | **課程 Qdrant 範例 1～3 預設**、免裝軟體、免綁信用卡 |
+| **`models/gemini-embedding-001`** | ☁️ 雲端免費<br/>（須註冊 Gemini API Key） | ⭐⭐⭐⭐⭐ | **`3072`** | `2,048` tokens | `Embeddings Google Gemini` | **課程 Qdrant 範例 1～4 預設**、免裝軟體、免綁信用卡 |
 | **`bge-m3`** | 🖥️ 本機免費（Ollama） | ⭐⭐⭐⭐⭐ | **`1024`** | `8,192` tokens | `Embeddings Ollama` | **地端穩定首選**、資料不外流、無請求速率限制 |
 | **`qwen3-embedding`** | 🖥️ 本機免費（Ollama） | ⭐⭐⭐⭐⭐ | `0.6b`: **`1024`**<br/>`4b`: **`2560`**<br/>`8b`: **`4096`** | `32,768` tokens | `Embeddings Ollama` | **地端長文與中文旗艦**、支援超長段落與彈性維度 |
 | **`embed-multilingual-v3.0`** / **`embed-v4.0`** | ☁️ 雲端 API<br/>（免綁卡 Trial Key／商用付費） | ⭐⭐⭐⭐⭐ | `v3.0`: **`1024`**<br/>`v4.0`: **`1536`** | `512` (`v3.0`)<br/>`128k` (`v4.0`) | `Embeddings Cohere` | 多語言專業檢索、`v4.0` 支援圖文多模態與彈性維度 |
@@ -40,7 +38,7 @@ Embedding Model 的工作是把文字轉成代表語意的向量座標。如果�
 
 ### 1. 課堂與雲端免費首選：Google `models/gemini-embedding-001`
 
-本課程 Qdrant 範例 1～3 統一採用 **`models/gemini-embedding-001`**，原因很單純：它對繁體中文語意理解優秀、支援超過 100 種語言，而且 **免費方案不需要綁定信用卡**，也不用在本機電腦安裝龐大的 AI 模型，對所有同學最友善。
+本課程 Qdrant 範例 1～4 統一採用 **`models/gemini-embedding-001`**，原因很單純：它對繁體中文語意理解優秀、支援超過 100 種語言，而且 **免費方案不需要綁定信用卡**，也不用在本機電腦安裝龐大的 AI 模型，對所有同學最友善。
 
 **使用時必須注意的三件事**：
 1. **必須註冊取得 Gemini API Key**：使用 Google 官方模型前，必須先前往 Google AI Studio 申請一組免費金鑰並填入 n8n 憑證，無法免登入直接呼叫。
@@ -50,11 +48,11 @@ Embedding Model 的工作是把文字轉成代表語意的向量座標。如果�
 <details>
 <summary>🔑 <strong>快速檢視：如何免費取得 Gemini API Key 並在 n8n 建立憑證？</strong>（點此展開）</summary>
 
-1. 前往 [Google AI Studio](https://aistudio.google.com/) 並使用 Google 帳號登入（無須信用卡）。
+1. 前往 Google AI Studio 並使用 Google 帳號登入（無須信用卡）。
 2. 點選左側 **Get API key** ➔ **Create API key**，選擇或建立專案後複製金鑰（以 `AIza` 開頭）。
 3. 回到 n8n 左側 **Credentials** ➔ **Add Credential** ➔ 搜尋 **`Google Gemini(PaLM) Api`**，貼上 API Key 並儲存。
 
-📘 完整圖文與注意事項請見：[Gemini 與 Gmail 憑證設定](../../../雲端資料庫整合/Gemini與Gmail憑證/README.md)。
+📘 完整圖文與注意事項請見：Gemini 與 Gmail 憑證設定。
 
 </details>
 
@@ -62,7 +60,7 @@ Embedding Model 的工作是把文字轉成代表語意的向量座標。如果�
 
 ### 2. 本機離線免費首選：Ollama（`bge-m3` 與 `qwen3-embedding`）
 
-如果您希望 **資料 100% 留在本機、完全不受 API 速率限制、甚至斷網也能查詢**，可以將 n8n 搭配 [Qdrant Docker 地端自架](../Qdrant_Docker設定/README.md) 與 **Ollama** 本地模型使用：
+如果您希望 **資料 100% 留在本機、完全不受 API 速率限制、甚至斷網也能查詢**，可以將 n8n 搭配 Qdrant Docker 地端自架 與 **Ollama** 本地模型使用：
 
 - **`bge-m3`（穩定輕量首選）**：由智源研究院（BAAI）推出，在繁簡中文與跨語言檢索表現非常穩定。固定輸出 **`1024` 維**向量，支援最高 `8,192` tokens，對一般筆電或桌機的記憶體負擔小。
 - **`qwen3-embedding`（長文與中文旗艦）**：由阿里巴巴 Qwen3 系列延伸，繁體中文詞彙與台灣用語理解力極強，最大輸入長度高達 **`32,768` tokens**，並支援自訂縮減維度（MRL）。可依本機硬體規格挑選不同參數版本：
@@ -73,7 +71,7 @@ Embedding Model 的工作是把文字轉成代表語意的向量座標。如果�
 <details>
 <summary>🐳 <strong>Ollama 下載模型與 n8n 切換設定要點</strong>（點此展開）</summary>
 
-1. 先依照 [Ollama 安裝指南](../../../ollama安裝/README.md) 完成本機安裝。
+1. 先依照 Ollama 安裝指南 完成本機安裝。
 2. 在終端機下載要使用的繁體中文模型（二選一即可）：
    ```bash
    # 穩定輕量首選（1024 維）
@@ -120,7 +118,7 @@ Embedding Model 的工作是把文字轉成代表語意的向量座標。如果�
 
 1. **確認新模型維度**：先查清楚新模型在 n8n 預設輸出的向量維度（例如改用 `bge-m3` 就是 **`1024`**）。
 2. **重建 Qdrant Collection**：在 Qdrant Dashboard 刪除舊的 Collection（或改建新的 Collection 名稱），將 **`size`** 設為新維度、**`distance`** 設為 **`Cosine`**。
-   - 💡 若使用 [Qdrant 範例 2 餐廳菜單智慧推薦](../06_餐廳菜單智慧推薦/README.md)，別忘了順手補建 `metadata.素食` 的 `keyword` Payload Index。
+   - 💡 若使用 Qdrant 範例 3 餐廳菜單智慧推薦，別忘了順手補建 `metadata.素食` 的 `keyword` Payload Index。
 3. **雙邊同步切換 n8n 節點**：開啟工作流，將「**寫入知識庫（Insert Documents）**」與「**AI 問答檢索（Retrieve Documents）**」兩處的 Embedding 子節點**同時**更換成同一個新模型。
 4. **重新匯入所有文件**：重新執行一次上傳／建庫流程，讓所有文件以新模型重新計算向量並寫入 Qdrant。
 
@@ -132,8 +130,15 @@ Embedding Model 的工作是把文字轉成代表語意的向量座標。如果�
 2. **避開英文專用模型**：如 `nomic-embed-text`、`mxbai-embed-large`、`all-minilm` 都不適合繁體中文知識庫。
 3. **更換模型務必重建 Collection 並重新匯入資料**：確保寫入、查詢與 Qdrant 的 `size` 完全一致。
 
----
+<details>
+<summary>相關設定與文件</summary>
 
-| ⬅️ 上一章 | 🏠 回總覽 | 下一步實作 ➔ |
-| :--- | :---: | ---: |
-| [🔐 第三章：n8n 連線與憑證設定](./03_n8n連線與憑證設定.md) | [🏠 Qdrant 設定總覽](./README.md) | [📄 Qdrant 範例 1：公司員工手冊問答機器人](../05_公司員工手冊問答機器人/README.md) |
+- [Google AI Studio](https://aistudio.google.com/)
+- [Gemini 與 Gmail 憑證設定](../../../雲端資料庫整合/Gemini與Gmail憑證/README.md)
+- [Qdrant Docker 地端自架](../Qdrant_Docker設定/README.md)
+- [Ollama 安裝指南](../../../ollama安裝/README.md)
+- [Qdrant 範例 3 餐廳菜單智慧推薦](../06_餐廳菜單智慧推薦/README.md)
+
+</details>
+
+← [🔐 第三章：n8n 連線與憑證設定](./03_n8n連線與憑證設定.md) · [Qdrant 設定總覽](./README.md) · [範例 1 信用卡知識庫問答](../01_信用卡知識庫問答/README.md) →

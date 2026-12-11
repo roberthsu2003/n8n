@@ -1,9 +1,9 @@
 {
-  "name": "基礎_6_Question_and_Answer_Chain_Qdrant_RAG",
+  "name": "Qdrant 範例 1 信用卡知識庫問答",
   "nodes": [
     {
       "parameters": {
-        "content": "## 基礎 6 整合版：Question & Answer Chain ＋ Qdrant 持久化信用卡知識庫\n\n將基礎版的「記憶體向量庫」升級為 **Qdrant 持久化集合 `credit-card`**：\n• **流程 A（建庫一次）**：透過表單上傳 `信用卡權益說明.txt`，切片 600 字（重疊 120 字）並以 `models/gemini-embedding-001`（3072 維）寫入 Qdrant `credit-card`。\n• **流程 B（永久問答）**：透過 **Chat Trigger** 即時收問，經 **Vector Store Retriever** 檢索 Qdrant `credit-card`，搭配 **OpenRouter 免費模型** 精準回答。\n\n📌 重啟 n8n 不需重新灌資料，且與範例 5（RAG 版）共用 `credit-card` 集合！",
+        "content": "## Qdrant 範例 1：信用卡知識庫問答\n\n**流程 A（寫入）**：透過表單上傳 `信用卡權益說明.txt`，將文件分段後交給 Google Gemini 生成 3072 維向量，寫入 Qdrant 的 `credit-card` 集合。\n\n**流程 B（查詢）**：從聊天視窗輸入問題，透過檢索器（Vector Store Retriever）讀取 `credit-card` 裡的相關段落，再交給 OpenRouter 聊天模型回答。\n\n使用前請建立集合 `credit-card`（3072 維、`Cosine`），並選取 Qdrant、Google Gemini 與 OpenRouter 憑證。",
         "height": 340,
         "width": 720,
         "color": 7

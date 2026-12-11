@@ -3,7 +3,7 @@
   "nodes": [
     {
       "parameters": {
-        "content": "## 基礎 4 整合版：Text Classifier ＋ 專員角色 Qdrant FAQ 檢索\n\n展示「意圖分類 ➔ 查詢詞強化 ➔ 共用 Qdrant 知識庫」的企業客服派工架構：\n1. **Text Classifier** 依據維修信件意圖分成 4 路：`warranty_inquiry`、`pricing_and_time`、`shipping_and_process`、`other_inquiry`。\n2. 前三路各自注入「專屬專員角色」與「強化檢索詞（Query Enrichment）」，再匯流至同一顆 **Qdrant (`repair-faq`)** 檢索節點。\n3. 由 **Basic LLM Chain** 依專員口吻與真實 FAQ 條文撰寫專業回覆草稿。\n\n📌 前置準備：共用 `repair-faq` 集合（已於範例 3 或Qdrant 範例 3 上傳 `快修通維修服務FAQ.md` 即可直接執行）。",
+        "content": "## 基礎 4 整合版：Text Classifier ＋ 專員角色 Qdrant FAQ 檢索\n\n展示「意圖分類 ➔ 查詢詞強化 ➔ 共用 Qdrant 知識庫」的企業客服派工架構：\n1. **Text Classifier** 依據維修信件意圖分成 4 路：`warranty_inquiry`、`pricing_and_time`、`shipping_and_process`、`other_inquiry`。\n2. 前三路各自注入「專屬專員角色」與「強化檢索詞（Query Enrichment）」，再匯流至同一顆 **Qdrant (`repair-faq`)** 檢索節點。\n3. 由 **Basic LLM Chain** 依專員口吻與真實 FAQ 條文撰寫專業回覆草稿。\n\n📌 前置準備：共用 `repair-faq` 集合（已於範例 3 或Qdrant 範例 4 上傳 `快修通維修服務FAQ.md` 即可直接執行）。",
         "height": 290,
         "width": 720,
         "color": 7

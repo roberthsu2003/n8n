@@ -1,9 +1,9 @@
 {
-  "name": "Qdrant 範例 2 餐廳菜單智慧推薦",
+  "name": "Qdrant 範例 3 餐廳菜單智慧推薦",
   "nodes": [
     {
       "parameters": {
-        "content": "## 🍜 Qdrant 範例 2：餐廳菜單智慧推薦\n\n**流程 A：菜單上架**\n上傳 CSV ➔ 每道菜變成一筆文件，並附上 **Metadata**（分類、價格、辣度、素食、過敏原）➔ 存進 Qdrant（Collection: `menu`）\n\n**流程 B：點餐推薦**\nAI 有兩個工具：\n- `search_menu`：搜尋全部菜單\n- `search_vegetarian_menu`：搜尋素食菜單（用 Search Filter JSON `metadata.素食 = 是` 先過濾，需先在 Qdrant 建立 Payload Index）\n\n試試看：「我不吃辣，想吃素，預算 250 有什麼推薦？」「天氣好冷想吃熱的」「我對花生過敏」",
+        "content": "## 🍜 Qdrant 範例 3：餐廳菜單智慧推薦\n\n**流程 A：菜單上架**\n上傳 CSV ➔ 每道菜變成一筆文件，並附上 **Metadata**（分類、價格、辣度、素食、過敏原）➔ 存進 Qdrant（Collection: `menu`）\n\n**流程 B：點餐推薦**\nAI 有兩個工具：\n- `search_menu`：搜尋全部菜單\n- `search_vegetarian_menu`：搜尋素食菜單（用 Search Filter JSON `metadata.素食 = 是` 先過濾，需先在 Qdrant 建立 Payload Index）\n\n試試看：「我不吃辣，想吃素，預算 250 有什麼推薦？」「天氣好冷想吃熱的」「我對花生過敏」",
         "height": 440,
         "width": 600
       },

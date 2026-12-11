@@ -26,7 +26,7 @@
   <rect x="40" y="88" width="1120" height="86" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6" />
   <text x="64" y="116" class="step-badge">步驟一｜Name your collection（命名集合）</text>
   <rect x="64" y="128" width="320" height="34" rx="8" fill="#FFFFFF" stroke="#6366F1" stroke-width="2" />
-  <text x="80" y="150" class="btitle">handbook</text>
+  <text x="80" y="150" class="btitle">credit-card</text>
   <text x="410" y="150" class="bsub">僅可使用英文字母、數字、連字號（-）與底線（_），不可與同叢集既有集合重複</text>
 
   <line x1="600" y1="174" x2="600" y2="196" stroke="#4F46E5" stroke-width="2" marker-end="url(#arrow)" />

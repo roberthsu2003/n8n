@@ -1,6 +1,8 @@
-📍 **學習進度**：[階段一總覽](../README.md) ➔ [範例 4 意圖分類](../Text_Classifier/README.md) ➔ **範例 5 長文摘要**
+[基礎 AI 節點總覽](../README.md)
 
 # 基礎範例 5：Summarization Chain（長篇文檔智慧分塊摘要）
+
+**檔案**　[工作流程](./Summarization_Chain.json)
 
 ## 📚 工作流程說明
 
@@ -9,32 +11,20 @@
 **Summarization Chain（摘要鏈）** 節點是 n8n 專門為長文摘要設計的高階專用 AI 節點。它具備 **「自動分塊（Chunking）」** 與 **「分階段濃縮（Map-Reduce / Stuff / Refine）」** 機制，即使是數萬字的大篇幅內容，也能自動切片、分段閱讀並最終融合為一份結構嚴謹的專業摘要！
 
 > 🤖 **模型註冊與串接指南（推薦資安合規主軸）**：
-> - [**NVIDIA NIM 微服務模型串接**](../../../nvidia_nim/README.md)（推薦 `meta/llama-3.3-70b-instruct`）
-> - [**OpenRouter 多模型聚合平台**](../../../openrouter/README.md)（推薦 `meta-llama/llama-3.3-70b-instruct`）
+> - NVIDIA NIM 微服務模型串接（推薦 `meta/llama-3.3-70b-instruct`）
+> - OpenRouter 多模型聚合平台（推薦 `meta-llama/llama-3.3-70b-instruct`）
 
 ---
 
 ## 🧭 工作流程架構
 
-```mermaid
-flowchart LR
-    Trigger["👆 Manual Trigger"] --> Doc["📄 模擬長篇產業報告<br/>(數千字多段落內容)"]
-    Doc --> Chain["📑 Summarization Chain<br/>(自動切塊 1000 字 + 重疊 200 字)"]
-    Model["🧠 NVIDIA NIM / OpenRouter<br/>(OpenAI Chat Model)"] -.->|分段摘要與融合| Chain
-    Chain --> Output["🎯 整理與發布摘要成果<br/>(核心結論、三大趨勢、行動建議)"]
-```
+![基礎範例 5：Summarization Chain（長篇文檔智慧分塊摘要）流程圖](./images/workflow-diagram.svg)
 
 ---
 
 ## 預覽圖
 
 ![](./images/Summarization_Chain.png)
-
----
-
-## 📥 工作流程圖下載
-
-- [下載重構範例流程：Summarization_Chain.json](./Summarization_Chain.json)
 
 ---
 
@@ -148,10 +138,12 @@ flowchart LR
 ```
 </details>
 
----
+<details>
+<summary>相關設定與文件</summary>
 
-> 🔗 **進階延伸**：如何先從 **Qdrant 向量資料庫** 撈出特定主題的多個條文段落，再交給摘要鏈濃縮成一頁式懶人包？請前往 👉 [**範例 5（整合 Qdrant RAG 版）**](./RAG整合版.md)
+- [NVIDIA NIM 微服務模型串接](../../../nvidia_nim/README.md)
+- [OpenRouter 多模型聚合平台](../../../openrouter/README.md)
 
-| ⬅️ 上一頁 | 🏠 回總覽 | 下一章 ➔ |
-| :--- | :---: | ---: |
-| [📄 範例 4：Text Classifier](../Text_Classifier/README.md) | [🟢 階段一總覽](../README.md) | [範例 6 記憶體問答](../Question_and_Answer_Chain/README.md) |
+</details>
+
+← [範例 4：Text Classifier](../Text_Classifier/README.md) · [基礎 AI 節點總覽](../README.md) · [範例 6 記憶體問答](../Question_and_Answer_Chain/README.md) →

@@ -1,0 +1,250 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0.00 0.00 1375.00 707.00"
+     width="100%"
+     height="100%"
+     preserveAspectRatio="xMidYMid meet">
+  <rect width="100%" height="100%" fill="#FFFFFF" />
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(17.28 689.6)">
+<title>應用實戰 2：Question and Answer Chain 整合 Google Drive 動態規章同步與 LINE 高可用客服</title>
+<polygon fill="#ffffff" stroke="none" points="-17.28,17.28 -17.28,-689.6 1357.28,-689.6 1357.28,17.28 -17.28,17.28"/>
+<g id="clust1" class="cluster">
+<title>cluster_Google_Drive_Pipeline</title>
+<path fill="#f8fafc" stroke="#bfdbfe" d="M20,-11C20,-11 667,-11 667,-11 673,-11 679,-17 679,-23 679,-23 679,-652.32 679,-652.32 679,-658.32 673,-664.32 667,-664.32 667,-664.32 20,-664.32 20,-664.32 14,-664.32 8,-658.32 8,-652.32 8,-652.32 8,-23 8,-23 8,-17 14,-11 20,-11"/>
+<text xml:space="preserve" text-anchor="middle" x="343.5" y="-645.12" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="16.00" fill="#0f172a">路線一：Google Drive 規章動態搜尋與向量化（寫入端）</text>
+</g>
+<g id="clust2" class="cluster">
+<title>cluster_High_Availability_Pipeline</title>
+<path fill="#f8fafc" stroke="#bfdbfe" d="M699,-8C699,-8 1320,-8 1320,-8 1326,-8 1332,-14 1332,-20 1332,-20 1332,-652.32 1332,-652.32 1332,-658.32 1326,-664.32 1320,-664.32 1320,-664.32 699,-664.32 699,-664.32 693,-664.32 687,-658.32 687,-652.32 687,-652.32 687,-20 687,-20 687,-14 693,-8 699,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="1009.5" y="-645.12" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="16.00" fill="#0f172a">路線二：LINE 高可用雙軌客服對話（查詢端）</text>
+</g>
+<!-- Trigger -->
+<g id="node1" class="node">
+<title>Trigger</title>
+<path fill="#eff6ff" stroke="#93c5fd" d="M172.99,-617.07C172.99,-617.07 63.01,-617.07 63.01,-617.07 57.01,-617.07 51.01,-611.07 51.01,-605.07 51.01,-605.07 51.01,-572.85 51.01,-572.85 51.01,-566.85 57.01,-560.85 63.01,-560.85 63.01,-560.85 172.99,-560.85 172.99,-560.85 178.99,-560.85 184.99,-566.85 184.99,-572.85 184.99,-572.85 184.99,-605.07 184.99,-605.07 184.99,-611.07 178.99,-617.07 172.99,-617.07"/>
+<text xml:space="preserve" text-anchor="middle" x="118" y="-593.46" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">執行工作流</text>
+<text xml:space="preserve" text-anchor="middle" x="118" y="-571.71" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">(Manual Trigger)</text>
+</g>
+<!-- GSearch -->
+<g id="node2" class="node">
+<title>GSearch</title>
+<path fill="#eff6ff" stroke="#93c5fd" d="M195.49,-512.1C195.49,-512.1 40.51,-512.1 40.51,-512.1 34.51,-512.1 28.51,-506.1 28.51,-500.1 28.51,-500.1 28.51,-461.88 28.51,-461.88 28.51,-455.88 34.51,-449.88 40.51,-449.88 40.51,-449.88 195.49,-449.88 195.49,-449.88 201.49,-449.88 207.49,-455.88 207.49,-461.88 207.49,-461.88 207.49,-500.1 207.49,-500.1 207.49,-506.1 201.49,-512.1 195.49,-512.1"/>
+<text xml:space="preserve" text-anchor="middle" x="118" y="-488.49" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">Google Drive 搜尋檔案</text>
+<text xml:space="preserve" text-anchor="middle" x="118" y="-466.74" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">(搜尋: 信用卡權益說明)</text>
+</g>
+<!-- Trigger&#45;&gt;GSearch -->
+<g id="edge1" class="edge">
+<title>Trigger&#45;&gt;GSearch</title>
+<path fill="none" stroke="#64748b" d="M118,-560.39C118,-548.32 118,-533.94 118,-520.81"/>
+<polygon fill="#64748b" stroke="#64748b" points="120.52,-521.11 118,-513.91 115.48,-521.11 120.52,-521.11"/>
+</g>
+<!-- GDownload -->
+<g id="node3" class="node">
+<title>GDownload</title>
+<path fill="#eff6ff" stroke="#93c5fd" d="M197.74,-401.13C197.74,-401.13 38.26,-401.13 38.26,-401.13 32.26,-401.13 26.26,-395.13 26.26,-389.13 26.26,-389.13 26.26,-356.91 26.26,-356.91 26.26,-350.91 32.26,-344.91 38.26,-344.91 38.26,-344.91 197.74,-344.91 197.74,-344.91 203.74,-344.91 209.74,-350.91 209.74,-356.91 209.74,-356.91 209.74,-389.13 209.74,-389.13 209.74,-395.13 203.74,-401.13 197.74,-401.13"/>
+<text xml:space="preserve" text-anchor="middle" x="118" y="-377.52" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">Google Drive 下載檔案</text>
+<text xml:space="preserve" text-anchor="middle" x="118" y="-355.77" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">(Download: binary data)</text>
+</g>
+<!-- GSearch&#45;&gt;GDownload -->
+<g id="edge2" class="edge">
+<title>GSearch&#45;&gt;GDownload</title>
+<path fill="none" stroke="#64748b" d="M118,-449.62C118,-437.3 118,-422.97 118,-410.11"/>
+<polygon fill="#64748b" stroke="#64748b" points="120.52,-410.21 118,-403.01 115.48,-410.21 120.52,-410.21"/>
+</g>
+<!-- Extract -->
+<g id="node4" class="node">
+<title>Extract</title>
+<path fill="#eff6ff" stroke="#93c5fd" d="M183.49,-296.16C183.49,-296.16 52.51,-296.16 52.51,-296.16 46.51,-296.16 40.51,-290.16 40.51,-284.16 40.51,-284.16 40.51,-251.94 40.51,-251.94 40.51,-245.94 46.51,-239.94 52.51,-239.94 52.51,-239.94 183.49,-239.94 183.49,-239.94 189.49,-239.94 195.49,-245.94 195.49,-251.94 195.49,-251.94 195.49,-284.16 195.49,-284.16 195.49,-290.16 189.49,-296.16 183.49,-296.16"/>
+<text xml:space="preserve" text-anchor="middle" x="118" y="-272.55" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">Extract from File</text>
+<text xml:space="preserve" text-anchor="middle" x="118" y="-256.8" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">(從檔案解析純文字)</text>
+</g>
+<!-- GDownload&#45;&gt;Extract -->
+<g id="edge3" class="edge">
+<title>GDownload&#45;&gt;Extract</title>
+<path fill="none" stroke="#64748b" d="M118,-344.43C118,-332.33 118,-317.96 118,-305.04"/>
+<polygon fill="#64748b" stroke="#64748b" points="120.52,-305.08 118,-297.88 115.48,-305.08 120.52,-305.08"/>
+</g>
+<!-- SetField -->
+<g id="node5" class="node">
+<title>SetField</title>
+<path fill="#eff6ff" stroke="#93c5fd" d="M204.24,-188.19C204.24,-188.19 35.76,-188.19 35.76,-188.19 29.76,-188.19 23.76,-182.19 23.76,-176.19 23.76,-176.19 23.76,-143.97 23.76,-143.97 23.76,-137.97 29.76,-131.97 35.76,-131.97 35.76,-131.97 204.24,-131.97 204.24,-131.97 210.24,-131.97 216.24,-137.97 216.24,-143.97 216.24,-143.97 216.24,-176.19 216.24,-176.19 216.24,-182.19 210.24,-188.19 204.24,-188.19"/>
+<text xml:space="preserve" text-anchor="middle" x="120" y="-164.58" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">Set 整理欄位</text>
+<text xml:space="preserve" text-anchor="middle" x="120" y="-142.83" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">(policy_text = $json.data)</text>
+</g>
+<!-- Extract&#45;&gt;SetField -->
+<g id="edge4" class="edge">
+<title>Extract&#45;&gt;SetField</title>
+<path fill="none" stroke="#64748b" d="M118.52,-239.48C118.77,-226.48 119.06,-210.81 119.32,-196.9"/>
+<polygon fill="#64748b" stroke="#64748b" points="121.84,-197.27 119.45,-190.02 116.8,-197.17 121.84,-197.27"/>
+</g>
+<!-- InsertVS -->
+<g id="node6" class="node">
+<title>InsertVS</title>
+<path fill="#eff6ff" stroke="#93c5fd" d="M427.62,-77.22C427.62,-77.22 240.38,-77.22 240.38,-77.22 234.38,-77.22 228.38,-71.22 228.38,-65.22 228.38,-65.22 228.38,-39 228.38,-39 228.38,-33 234.38,-27 240.38,-27 240.38,-27 427.62,-27 427.62,-27 433.62,-27 439.62,-33 439.62,-39 439.62,-39 439.62,-65.22 439.62,-65.22 439.62,-71.22 433.62,-77.22 427.62,-77.22"/>
+<text xml:space="preserve" text-anchor="middle" x="334" y="-53.61" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">Simple Vector Store (Insert)</text>
+<text xml:space="preserve" text-anchor="middle" x="334" y="-37.86" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">(In&#45;Memory Vector Store)</text>
+</g>
+<!-- SetField&#45;&gt;InsertVS -->
+<g id="edge5" class="edge">
+<title>SetField&#45;&gt;InsertVS</title>
+<path fill="none" stroke="#64748b" d="M175.67,-131.51C206.72,-116.14 245.33,-97.02 276.65,-81.51"/>
+<polygon fill="#64748b" stroke="#64748b" points="277.76,-83.77 283.09,-78.32 275.52,-79.25 277.76,-83.77"/>
+</g>
+<!-- DocLoader -->
+<g id="node7" class="node">
+<title>DocLoader</title>
+<path fill="#eff6ff" stroke="#93c5fd" d="M419.74,-185.19C419.74,-185.19 248.26,-185.19 248.26,-185.19 242.26,-185.19 236.26,-179.19 236.26,-173.19 236.26,-173.19 236.26,-146.97 236.26,-146.97 236.26,-140.97 242.26,-134.97 248.26,-134.97 248.26,-134.97 419.74,-134.97 419.74,-134.97 425.74,-134.97 431.74,-140.97 431.74,-146.97 431.74,-146.97 431.74,-173.19 431.74,-173.19 431.74,-179.19 425.74,-185.19 419.74,-185.19"/>
+<text xml:space="preserve" text-anchor="middle" x="334" y="-161.58" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">Default Data Loader</text>
+<text xml:space="preserve" text-anchor="middle" x="334" y="-145.83" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">(Type: JSON, policy_text)</text>
+</g>
+<!-- DocLoader&#45;&gt;InsertVS -->
+<g id="edge6" class="edge">
+<title>DocLoader&#45;&gt;InsertVS</title>
+<path fill="none" stroke="#7c3aed" stroke-dasharray="5,2" d="M334,-134.5C334,-120.06 334,-101.61 334,-85.94"/>
+<polygon fill="#7c3aed" stroke="#7c3aed" points="336.52,-86.27 334,-79.07 331.48,-86.27 336.52,-86.27"/>
+<text xml:space="preserve" text-anchor="middle" x="361.38" y="-99.57" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="12.00" fill="#334155">Document</text>
+</g>
+<!-- Splitter -->
+<g id="node8" class="node">
+<title>Splitter</title>
+<path fill="#eff6ff" stroke="#93c5fd" d="M446.74,-293.16C446.74,-293.16 227.26,-293.16 227.26,-293.16 221.26,-293.16 215.26,-287.16 215.26,-281.16 215.26,-281.16 215.26,-254.94 215.26,-254.94 215.26,-248.94 221.26,-242.94 227.26,-242.94 227.26,-242.94 446.74,-242.94 446.74,-242.94 452.74,-242.94 458.74,-248.94 458.74,-254.94 458.74,-254.94 458.74,-281.16 458.74,-281.16 458.74,-287.16 452.74,-293.16 446.74,-293.16"/>
+<text xml:space="preserve" text-anchor="middle" x="337" y="-269.55" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">Recursive Character Text Splitter</text>
+<text xml:space="preserve" text-anchor="middle" x="337" y="-253.8" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">(Chunk: 600, Overlap: 200)</text>
+</g>
+<!-- Splitter&#45;&gt;DocLoader -->
+<g id="edge7" class="edge">
+<title>Splitter&#45;&gt;DocLoader</title>
+<path fill="none" stroke="#7c3aed" stroke-dasharray="5,2" d="M336.3,-242.47C335.9,-228.03 335.37,-209.58 334.93,-193.91"/>
+<polygon fill="#7c3aed" stroke="#7c3aed" points="337.46,-194.16 334.73,-187.04 332.42,-194.31 337.46,-194.16"/>
+<text xml:space="preserve" text-anchor="middle" x="366.8" y="-210.54" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="12.00" fill="#334155">Text Splitter</text>
+</g>
+<!-- Embed1 -->
+<g id="node9" class="node">
+<title>Embed1</title>
+<path fill="#eff6ff" stroke="#93c5fd" d="M650.62,-188.19C650.62,-188.19 463.38,-188.19 463.38,-188.19 457.38,-188.19 451.38,-182.19 451.38,-176.19 451.38,-176.19 451.38,-143.97 451.38,-143.97 451.38,-137.97 457.38,-131.97 463.38,-131.97 463.38,-131.97 650.62,-131.97 650.62,-131.97 656.62,-131.97 662.62,-137.97 662.62,-143.97 662.62,-143.97 662.62,-176.19 662.62,-176.19 662.62,-182.19 656.62,-188.19 650.62,-188.19"/>
+<text xml:space="preserve" text-anchor="middle" x="557" y="-164.58" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">Embeddings Google Gemini</text>
+<text xml:space="preserve" text-anchor="middle" x="557" y="-148.83" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">(向量模型)</text>
+</g>
+<!-- Embed1&#45;&gt;InsertVS -->
+<g id="edge8" class="edge">
+<title>Embed1&#45;&gt;InsertVS</title>
+<path fill="none" stroke="#7c3aed" stroke-dasharray="5,2" d="M498.99,-131.51C466.49,-116.07 426.05,-96.85 393.34,-81.31"/>
+<polygon fill="#7c3aed" stroke="#7c3aed" points="394.59,-79.11 387,-78.3 392.42,-83.66 394.59,-79.11"/>
+<text xml:space="preserve" text-anchor="middle" x="482.94" y="-99.57" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="12.00" fill="#334155">Embedding</text>
+</g>
+<!-- LineHook -->
+<g id="node10" class="node">
+<title>LineHook</title>
+<path fill="#eff6ff" stroke="#93c5fd" d="M885.37,-401.13C885.37,-401.13 714.63,-401.13 714.63,-401.13 708.63,-401.13 702.63,-395.13 702.63,-389.13 702.63,-389.13 702.63,-356.91 702.63,-356.91 702.63,-350.91 708.63,-344.91 714.63,-344.91 714.63,-344.91 885.37,-344.91 885.37,-344.91 891.37,-344.91 897.37,-350.91 897.37,-356.91 897.37,-356.91 897.37,-389.13 897.37,-389.13 897.37,-395.13 891.37,-401.13 885.37,-401.13"/>
+<text xml:space="preserve" text-anchor="middle" x="800" y="-377.52" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">Webhook 接收 LINE 訊息</text>
+<text xml:space="preserve" text-anchor="middle" x="800" y="-355.77" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">(POST /tvdi_line_bot)</text>
+</g>
+<!-- RespHook -->
+<g id="node11" class="node">
+<title>RespHook</title>
+<path fill="#eff6ff" stroke="#93c5fd" d="M922.74,-296.16C922.74,-296.16 715.26,-296.16 715.26,-296.16 709.26,-296.16 703.26,-290.16 703.26,-284.16 703.26,-284.16 703.26,-251.94 703.26,-251.94 703.26,-245.94 709.26,-239.94 715.26,-239.94 715.26,-239.94 922.74,-239.94 922.74,-239.94 928.74,-239.94 934.74,-245.94 934.74,-251.94 934.74,-251.94 934.74,-284.16 934.74,-284.16 934.74,-290.16 928.74,-296.16 922.74,-296.16"/>
+<text xml:space="preserve" text-anchor="middle" x="819" y="-272.55" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">Respond to Webhook</text>
+<text xml:space="preserve" text-anchor="middle" x="819" y="-256.8" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">(立即回覆 HTTP 200 防止重試)</text>
+</g>
+<!-- LineHook&#45;&gt;RespHook -->
+<g id="edge9" class="edge">
+<title>LineHook&#45;&gt;RespHook</title>
+<path fill="none" stroke="#64748b" d="M805.09,-344.43C807.35,-332.21 810.03,-317.69 812.43,-304.66"/>
+<polygon fill="#64748b" stroke="#64748b" points="814.86,-305.39 813.69,-297.85 809.9,-304.47 814.86,-305.39"/>
+</g>
+<!-- QAChain -->
+<g id="node12" class="node">
+<title>QAChain</title>
+<path fill="#eff6ff" stroke="#93c5fd" d="M1152.87,-296.16C1152.87,-296.16 967.13,-296.16 967.13,-296.16 961.13,-296.16 955.13,-290.16 955.13,-284.16 955.13,-284.16 955.13,-251.94 955.13,-251.94 955.13,-245.94 961.13,-239.94 967.13,-239.94 967.13,-239.94 1152.87,-239.94 1152.87,-239.94 1158.87,-239.94 1164.87,-245.94 1164.87,-251.94 1164.87,-251.94 1164.87,-284.16 1164.87,-284.16 1164.87,-290.16 1158.87,-296.16 1152.87,-296.16"/>
+<text xml:space="preserve" text-anchor="middle" x="1060" y="-272.55" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">Question and Answer Chain</text>
+<text xml:space="preserve" text-anchor="middle" x="1060" y="-256.8" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">(Gemini Flash + RAG 核心)</text>
+</g>
+<!-- LineHook&#45;&gt;QAChain -->
+<g id="edge10" class="edge">
+<title>LineHook&#45;&gt;QAChain</title>
+<path fill="none" stroke="#64748b" d="M869.68,-344.43C904.5,-330.64 946.74,-313.91 982.57,-299.72"/>
+<polygon fill="#64748b" stroke="#64748b" points="983.41,-302.09 989.18,-297.1 981.55,-297.41 983.41,-302.09"/>
+</g>
+<!-- LineClean -->
+<g id="node13" class="node">
+<title>LineClean</title>
+<path fill="#eff6ff" stroke="#93c5fd" d="M1159.99,-191.19C1159.99,-191.19 960.01,-191.19 960.01,-191.19 954.01,-191.19 948.01,-185.19 948.01,-179.19 948.01,-179.19 948.01,-140.97 948.01,-140.97 948.01,-134.97 954.01,-128.97 960.01,-128.97 960.01,-128.97 1159.99,-128.97 1159.99,-128.97 1165.99,-128.97 1171.99,-134.97 1171.99,-140.97 1171.99,-140.97 1171.99,-179.19 1171.99,-179.19 1171.99,-185.19 1165.99,-191.19 1159.99,-191.19"/>
+<text xml:space="preserve" text-anchor="middle" x="1060" y="-167.58" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">LINE美化回覆</text>
+<text xml:space="preserve" text-anchor="middle" x="1060" y="-145.83" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">(Code 節點：去除 Markdown)</text>
+</g>
+<!-- QAChain&#45;&gt;LineClean -->
+<g id="edge11" class="edge">
+<title>QAChain&#45;&gt;LineClean</title>
+<path fill="none" stroke="#64748b" d="M1060,-239.48C1060,-227.41 1060,-213.03 1060,-199.9"/>
+<polygon fill="#64748b" stroke="#64748b" points="1062.52,-200.2 1060,-193 1057.48,-200.2 1062.52,-200.2"/>
+</g>
+<!-- LineReply -->
+<g id="node14" class="node">
+<title>LineReply</title>
+<path fill="#eff6ff" stroke="#93c5fd" d="M1173.87,-80.22C1173.87,-80.22 946.13,-80.22 946.13,-80.22 940.13,-80.22 934.13,-74.22 934.13,-68.22 934.13,-68.22 934.13,-36 934.13,-36 934.13,-30 940.13,-24 946.13,-24 946.13,-24 1173.87,-24 1173.87,-24 1179.87,-24 1185.87,-30 1185.87,-36 1185.87,-36 1185.87,-68.22 1185.87,-68.22 1185.87,-74.22 1179.87,-80.22 1173.87,-80.22"/>
+<text xml:space="preserve" text-anchor="middle" x="1060" y="-56.61" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">HTTP Request</text>
+<text xml:space="preserve" text-anchor="middle" x="1060" y="-40.86" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">(POST 回覆 LINE Messaging API)</text>
+</g>
+<!-- LineClean&#45;&gt;LineReply -->
+<g id="edge12" class="edge">
+<title>LineClean&#45;&gt;LineReply</title>
+<path fill="none" stroke="#64748b" d="M1060,-128.71C1060,-116.39 1060,-102.06 1060,-89.2"/>
+<polygon fill="#64748b" stroke="#64748b" points="1062.52,-89.3 1060,-82.1 1057.48,-89.3 1062.52,-89.3"/>
+</g>
+<!-- ChatModel -->
+<g id="node15" class="node">
+<title>ChatModel</title>
+<path fill="#eff6ff" stroke="#93c5fd" d="M1110.62,-398.13C1110.62,-398.13 929.38,-398.13 929.38,-398.13 923.38,-398.13 917.38,-392.13 917.38,-386.13 917.38,-386.13 917.38,-359.91 917.38,-359.91 917.38,-353.91 923.38,-347.91 929.38,-347.91 929.38,-347.91 1110.62,-347.91 1110.62,-347.91 1116.62,-347.91 1122.62,-353.91 1122.62,-359.91 1122.62,-359.91 1122.62,-386.13 1122.62,-386.13 1122.62,-392.13 1116.62,-398.13 1110.62,-398.13"/>
+<text xml:space="preserve" text-anchor="middle" x="1020" y="-374.52" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">Google Gemini Chat Model</text>
+<text xml:space="preserve" text-anchor="middle" x="1020" y="-358.77" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">(models/gemini&#45;3.8&#45;flash)</text>
+</g>
+<!-- ChatModel&#45;&gt;QAChain -->
+<g id="edge13" class="edge">
+<title>ChatModel&#45;&gt;QAChain</title>
+<path fill="none" stroke="#7c3aed" stroke-dasharray="5,2" d="M1029.48,-347.62C1034.46,-334.79 1040.66,-318.83 1046.17,-304.65"/>
+<polygon fill="#7c3aed" stroke="#7c3aed" points="1048.51,-305.58 1048.77,-297.96 1043.82,-303.75 1048.51,-305.58"/>
+<text xml:space="preserve" text-anchor="middle" x="1058.89" y="-315.51" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="12.00" fill="#334155">Model</text>
+</g>
+<!-- Retriever -->
+<g id="node16" class="node">
+<title>Retriever</title>
+<path fill="#eff6ff" stroke="#93c5fd" d="M1303.87,-401.13C1303.87,-401.13 1154.13,-401.13 1154.13,-401.13 1148.13,-401.13 1142.13,-395.13 1142.13,-389.13 1142.13,-389.13 1142.13,-356.91 1142.13,-356.91 1142.13,-350.91 1148.13,-344.91 1154.13,-344.91 1154.13,-344.91 1303.87,-344.91 1303.87,-344.91 1309.87,-344.91 1315.87,-350.91 1315.87,-356.91 1315.87,-356.91 1315.87,-389.13 1315.87,-389.13 1315.87,-395.13 1309.87,-401.13 1303.87,-401.13"/>
+<text xml:space="preserve" text-anchor="middle" x="1229" y="-377.52" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">Vector Store Retriever</text>
+<text xml:space="preserve" text-anchor="middle" x="1229" y="-361.77" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">(檢索適配器)</text>
+</g>
+<!-- Retriever&#45;&gt;QAChain -->
+<g id="edge14" class="edge">
+<title>Retriever&#45;&gt;QAChain</title>
+<path fill="none" stroke="#7c3aed" stroke-dasharray="5,2" d="M1183.71,-344.43C1161.74,-331.04 1135.23,-314.89 1112.4,-300.97"/>
+<polygon fill="#7c3aed" stroke="#7c3aed" points="1113.87,-298.92 1106.41,-297.33 1111.25,-303.23 1113.87,-298.92"/>
+<text xml:space="preserve" text-anchor="middle" x="1178.99" y="-315.51" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="12.00" fill="#334155">Retriever</text>
+</g>
+<!-- RetrieveVS -->
+<g id="node17" class="node">
+<title>RetrieveVS</title>
+<path fill="#eff6ff" stroke="#93c5fd" d="M1304.37,-509.1C1304.37,-509.1 1079.63,-509.1 1079.63,-509.1 1073.63,-509.1 1067.63,-503.1 1067.63,-497.1 1067.63,-497.1 1067.63,-464.88 1067.63,-464.88 1067.63,-458.88 1073.63,-452.88 1079.63,-452.88 1079.63,-452.88 1304.37,-452.88 1304.37,-452.88 1310.37,-452.88 1316.37,-458.88 1316.37,-464.88 1316.37,-464.88 1316.37,-497.1 1316.37,-497.1 1316.37,-503.1 1310.37,-509.1 1304.37,-509.1"/>
+<text xml:space="preserve" text-anchor="middle" x="1192" y="-485.49" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">Simple Vector Store1</text>
+<text xml:space="preserve" text-anchor="middle" x="1192" y="-469.74" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">(Retrieve 模式: vector_store_key)</text>
+</g>
+<!-- RetrieveVS&#45;&gt;Retriever -->
+<g id="edge15" class="edge">
+<title>RetrieveVS&#45;&gt;Retriever</title>
+<path fill="none" stroke="#7c3aed" stroke-dasharray="5,2" d="M1201.62,-452.42C1206.21,-439.3 1211.74,-423.45 1216.63,-409.45"/>
+<polygon fill="#7c3aed" stroke="#7c3aed" points="1218.93,-410.5 1218.92,-402.88 1214.17,-408.84 1218.93,-410.5"/>
+<text xml:space="preserve" text-anchor="middle" x="1244.97" y="-420.48" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="12.00" fill="#334155">Vector Store</text>
+</g>
+<!-- Embed2 -->
+<g id="node18" class="node">
+<title>Embed2</title>
+<path fill="#eff6ff" stroke="#93c5fd" d="M1289.74,-617.07C1289.74,-617.07 1094.26,-617.07 1094.26,-617.07 1088.26,-617.07 1082.26,-611.07 1082.26,-605.07 1082.26,-605.07 1082.26,-572.85 1082.26,-572.85 1082.26,-566.85 1088.26,-560.85 1094.26,-560.85 1094.26,-560.85 1289.74,-560.85 1289.74,-560.85 1295.74,-560.85 1301.74,-566.85 1301.74,-572.85 1301.74,-572.85 1301.74,-605.07 1301.74,-605.07 1301.74,-611.07 1295.74,-617.07 1289.74,-617.07"/>
+<text xml:space="preserve" text-anchor="middle" x="1192" y="-593.46" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">Embeddings Google Gemini1</text>
+<text xml:space="preserve" text-anchor="middle" x="1192" y="-577.71" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">(向量模型)</text>
+</g>
+<!-- Embed2&#45;&gt;RetrieveVS -->
+<g id="edge16" class="edge">
+<title>Embed2&#45;&gt;RetrieveVS</title>
+<path fill="none" stroke="#7c3aed" stroke-dasharray="5,2" d="M1192,-560.39C1192,-547.39 1192,-531.72 1192,-517.81"/>
+<polygon fill="#7c3aed" stroke="#7c3aed" points="1194.52,-518.13 1192,-510.93 1189.48,-518.13 1194.52,-518.13"/>
+<text xml:space="preserve" text-anchor="middle" x="1222.75" y="-531.45" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="12.00" fill="#334155">Embedding</text>
+</g>
+</g>
+</svg>

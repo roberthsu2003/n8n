@@ -1,6 +1,8 @@
-📍 **學習進度**：[階段一總覽](../README.md) ➔ [範例 3 情緒分流](../Sentiment_Analysis/README.md) ➔ **範例 4 意圖分類**
+[基礎 AI 節點總覽](../README.md)
 
 # 基礎範例 4：Text Classifier（AI 意圖分類與動態多路路由）
+
+**檔案**　[工作流程](./Text_Classifier.json)
 
 ## 📚 工作流程說明
 
@@ -14,36 +16,20 @@
 AI 模型比對語意後，會直接將資料從對應的分類端口發射出去，下游節點直接拉線即可，完全不需要 Switch 節點！
 
 > 🤖 **模型註冊與串接指南（推薦資安合規主軸）**：
-> - [**NVIDIA NIM 微服務模型串接**](../../../nvidia_nim/README.md)（推薦 `meta/llama-3.3-70b-instruct`）
-> - [**OpenRouter 多模型聚合平台**](../../../openrouter/README.md)（推薦 `meta-llama/llama-3.3-70b-instruct`）
+> - NVIDIA NIM 微服務模型串接（推薦 `meta/llama-3.3-70b-instruct`）
+> - OpenRouter 多模型聚合平台（推薦 `meta-llama/llama-3.3-70b-instruct`）
 
 ---
 
 ## 🧭 工作流程架構
 
-```mermaid
-flowchart LR
-    Trigger["👆 Manual Trigger"] --> Msg["📨 模擬進線信件<br/>(採購 50 套企業版詢價)"]
-    Msg --> Classifier["🏷️ Text Classifier<br/>(AI 意圖動態多路路由器)"]
-    Model["🧠 NVIDIA NIM / OpenRouter<br/>(OpenAI Chat Model)"] -.->|語意判定| Classifier
-    
-    Classifier -->|💼 Output 0: sales_lead| Route1["💼 業務商機分支<br/>(建立 CRM 潛在客戶並通知業務)"]
-    Classifier -->|🔧 Output 1: technical_support| Route2["🔧 技術支援分支<br/>(自動建立 Jira 工單)"]
-    Classifier -->|💳 Output 2: billing_issue| Route3["💳 帳務發票分支<br/>(派送財務部收件匣)"]
-    Classifier -->|💬 Output 3: general_inquiry| Route4["💬 一般諮詢分支<br/>(自動寄送常見 FAQ)"]
-```
+![基礎範例 4：Text Classifier（AI 意圖分類與動態多路路由）流程圖](./images/workflow-diagram.svg)
 
 ---
 
 ## 預覽圖
 
 ![](./images/Text_Classifier.png)
-
----
-
-## 📥 工作流程圖下載
-
-- [下載重構範例流程：Text_Classifier.json](./Text_Classifier.json)
 
 ---
 
@@ -152,10 +138,12 @@ flowchart LR
 ```
 </details>
 
----
+<details>
+<summary>相關設定與文件</summary>
 
-> 🔗 **進階延伸**：分類後如何依不同專員角色查詢 **Qdrant 維修常見問答（FAQ）** 並自動起草回信？請前往 👉 [**範例 4（整合 Qdrant RAG 版）**](./RAG整合版.md)
+- [NVIDIA NIM 微服務模型串接](../../../nvidia_nim/README.md)
+- [OpenRouter 多模型聚合平台](../../../openrouter/README.md)
 
-| ⬅️ 上一頁 | 🏠 回總覽 | 下一章 ➔ |
-| :--- | :---: | ---: |
-| [📄 範例 3：Sentiment Analysis](../Sentiment_Analysis/README.md) | [🟢 階段一總覽](../README.md) | [範例 5 長文摘要](../Summarization_Chain/README.md) |
+</details>
+
+← [範例 3：Sentiment Analysis](../Sentiment_Analysis/README.md) · [基礎 AI 節點總覽](../README.md) · [範例 5 長文摘要](../Summarization_Chain/README.md) →

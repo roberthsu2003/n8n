@@ -20,16 +20,23 @@
     .arrow { fill: none; stroke: #475569; stroke-width: 2; marker-end: url(#arrow); }
   </style>
   <text x="600" y="45" text-anchor="middle" class="title">Qdrant 獨立實作</text>
-  <rect x="30" y="94" width="360" height="139" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" />
-  <text x="210" y="123" text-anchor="middle" class="label">範例 1　公司員工手冊問答</text>
-  <text x="210" y="149" text-anchor="middle" class="body">手冊文字 → handbook</text>
-  <text x="210" y="170" text-anchor="middle" class="body">分段寫入，再從聊天視窗查詢</text>
-  <rect x="420" y="94" width="360" height="139" rx="12" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5" />
-  <text x="600" y="123" text-anchor="middle" class="label">範例 2　餐廳菜單智慧推薦</text>
-  <text x="600" y="149" text-anchor="middle" class="body">菜單表格 → menu</text>
-  <text x="600" y="170" text-anchor="middle" class="body">按素食等條件過濾資料</text>
-  <rect x="810" y="94" width="360" height="139" rx="12" fill="#ECFDF5" stroke="#047857" stroke-width="1.5" />
-  <text x="990" y="123" text-anchor="middle" class="label">範例 3　維修客服信自動回覆</text>
-  <text x="990" y="149" text-anchor="middle" class="body">維修常見問答 → repair-faq</text>
-  <text x="990" y="170" text-anchor="middle" class="body">查條文、建立草稿與工單</text>
+  <rect x="24" y="87" width="270" height="130" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" />
+  <text x="159" y="117" text-anchor="middle" class="label">範例 1　信用卡知識庫問答</text>
+  <text x="159" y="145" text-anchor="middle" class="body">信用卡權益說明 → credit-card</text>
+  <text x="159" y="169" text-anchor="middle" class="body">寫入手冊，再從聊天視窗查詢</text>
+  <path d="M 294 151 L 318 151" class="arrow" />
+  <rect x="318" y="87" width="270" height="130" rx="12" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5" />
+  <text x="453" y="117" text-anchor="middle" class="label">範例 2　員工手冊問答</text>
+  <text x="453" y="145" text-anchor="middle" class="body">員工手冊 → handbook</text>
+  <text x="453" y="169" text-anchor="middle" class="body">讓代理檢索規章並回答</text>
+  <path d="M 588 151 L 612 151" class="arrow" />
+  <rect x="612" y="87" width="270" height="130" rx="12" fill="#ECFDF5" stroke="#047857" stroke-width="1.5" />
+  <text x="747" y="117" text-anchor="middle" class="label">範例 3　餐廳菜單智慧推薦</text>
+  <text x="747" y="145" text-anchor="middle" class="body">菜單表格 → menu</text>
+  <text x="747" y="169" text-anchor="middle" class="body">依素食等條件篩選菜單</text>
+  <path d="M 882 151 L 906 151" class="arrow" />
+  <rect x="906" y="87" width="270" height="130" rx="12" fill="#FFFBEB" stroke="#B45309" stroke-width="1.5" />
+  <text x="1041" y="117" text-anchor="middle" class="label">範例 4　維修客服信</text>
+  <text x="1041" y="145" text-anchor="middle" class="body">維修常見問答 → repair-faq</text>
+  <text x="1041" y="169" text-anchor="middle" class="body">查條文、建草稿與工單</text>
 </svg>

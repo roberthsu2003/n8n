@@ -1,14 +1,12 @@
-📍 **學習進度**：[🏠 階段一總覽](../README.md) ➔ [範例 5 長文摘要](../Summarization_Chain/README.md) ➔ **範例 6 記憶體問答**
-
----
+[基礎 AI 節點總覽](../README.md)
 
 # 基礎範例 6：Question &amp; Answer Chain（記憶體知識庫問答）
 
-本課用 [《信用卡權益說明.txt》](./信用卡權益說明.txt) 練習 **檢索增強生成（RAG）**。工作流程先找出相關條文，再交給模型回答。
+**檔案**　[工作流程](./Question_and_Answer_Chain.json) · [信用卡權益說明](./信用卡權益說明.txt)
 
-> **知識庫暫存在 n8n 記憶體。** 寫入和查詢都使用 **記憶體向量庫（Simple Vector Store）**。重新啟動 n8n 後，向量庫會清空。原始文字已預載於「載入信用卡權益說明」節點，再按一次 `Execute workflow` 就會重建向量庫並執行問答。這個範例只需 OpenRouter 和 Gemini 憑證，無須設定 Qdrant。 [n8n 節點說明](https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.vectorstoreinmemory#vector-store-data-isnt-persistent)
+本課用《信用卡權益說明.txt》練習 **檢索增強生成（RAG）**。工作流程先找出相關條文，再交給模型回答。
 
-[下載工作流程](./Question_and_Answer_Chain.json) · [設定與執行步驟](#run-workflow) · [測試題庫](#六測試題庫對應信用卡權益說明txt防幻覺驗證)
+> **知識庫暫存在 n8n 記憶體。** 寫入和查詢都使用 **記憶體向量庫（Simple Vector Store）**。重新啟動 n8n 後，向量庫會清空。原始文字已預載於「載入信用卡權益說明」節點，再按一次 `Execute workflow` 就會重建向量庫並執行問答。這個範例只需 OpenRouter 和 Gemini 憑證，無須設定 Qdrant。
 
 ---
 
@@ -28,13 +26,6 @@
 | :--- | :--- |
 | 寫入向量資料庫（`Insert`） | 讀取手冊全文，切成片段，再用 Gemini 生成嵌入向量（Embeddings），存入 n8n 記憶體。 |
 | 記憶體向量庫（`Retrieve`） | 使用同一個記憶體鍵（`Memory Key`）找到剛寫入的資料，透過檢索器（Vector Store Retriever）把最相關的片段交給問答鏈。 |
-
----
-
-## 📥 三、工作流程與知識文件下載
-
-- 📦 **完整工作流程檔**：[`Question_and_Answer_Chain.json`](./Question_and_Answer_Chain.json)（已預載完整《信用卡權益說明》全文，開箱即測）
-- 📄 **信用卡權益手冊文本**：[`信用卡權益說明.txt`](./信用卡權益說明.txt)（涵蓋申請資格、紅利點數、現金回饋、分期付款、保險理賠、機場優惠、爭議處理等七大章）
 
 ---
 
@@ -58,11 +49,9 @@
    - **Model ID**：`meta-llama/llama-3.3-70b-instruct:free`
    - **Base URL**：`https://openrouter.ai/api/v1`
    - **Temperature**：`0.1`（降低隨機性，確保金額與天數精準）
-   - 📘 尚未申請憑證請參考：[**OpenRouter 整合與設定指南**](../../../openrouter/README.md)
 2. **向量嵌入模型**：**`Embeddings Google Gemini`**
    - **Model Name**：`models/gemini-embedding-001`（原生輸出 **`3072` 維**向量）
    - **鐵則**：寫入端與查詢端必須連接**同一顆嵌入節點**，確保向量空間維度完全對齊。
-   - 📘 尚未申請憑證請參考：[**Google Gemini 憑證設定**](../../../雲端資料庫整合/Gemini與Gmail憑證/README.md)
 
 > 本範例的嵌入模型輸出 3072 維向量。記憶體向量庫直接存入這些向量，匯入工作流程後即可練習。
 
@@ -96,7 +85,7 @@
 
 ## ⚙️ 七、設定與執行步驟
 
-1. **匯入流程**：下載 [`Question_and_Answer_Chain.json`](./Question_and_Answer_Chain.json) 並匯入 n8n 畫布。
+1. **匯入流程**：下載 `Question_and_Answer_Chain.json` 並匯入 n8n 畫布。
 2. **綁定憑證**：
    - **OpenRouter 免費模型** ➔ 選取您的 `OpenRouter API` 憑證。
    - **Embeddings Google Gemini** ➔ 選取您的 `Google Gemini` 憑證。
@@ -121,11 +110,13 @@
 ```
 </details>
 
----
+<details>
+<summary>相關設定與文件</summary>
 
-| ⬅️ 上一頁 | 🏠 回總覽 | 下一章 ➔ |
-| :--- | :---: | ---: |
-| [範例 5 長文摘要](../Summarization_Chain/README.md) | [階段一總覽](../README.md) | [階段二 AI 代理](../../階段二_AI_Agent核心與工具調用/README.md) |
+- [n8n 節點說明](https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.vectorstoreinmemory#vector-store-data-isnt-persistent)
+- [OpenRouter 整合與設定指南](../../../openrouter/README.md)
+- [Google Gemini 憑證設定](../../../雲端資料庫整合/Gemini與Gmail憑證/README.md)
 
-- 想從 LINE 提問，可接著做 [LINE 智慧客服](../Question_and_Answer_Chain_應用1/README.md)。
-- 想讓知識庫在 n8n 重啟後仍可查詢，可前往 [Qdrant 信用卡知識庫練習](../../向量資料庫與RAG/Qdrant設定/03_n8n連線與憑證設定.md#信用卡知識庫實作)。
+</details>
+
+← [範例 5 長文摘要](../Summarization_Chain/README.md) · [基礎 AI 節點總覽](../README.md)

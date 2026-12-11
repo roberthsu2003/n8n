@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0.00 0.00 804.00 140.00"
+     width="100%"
+     height="100%"
+     preserveAspectRatio="xMidYMid meet">
+  <rect width="100%" height="100%" fill="#FFFFFF" />
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(17.28 122.49)">
+<title>Qdrant Docker 地端安裝與 n8n 連線指南</title>
+<polygon fill="#ffffff" stroke="none" points="-17.28,17.28 -17.28,-122.49 786.22,-122.49 786.22,17.28 -17.28,17.28"/>
+<!-- N8N -->
+<g id="node1" class="node">
+<title>N8N</title>
+<path fill="#eff6ff" stroke="#93c5fd" d="M87.11,-100.47C87.11,-100.47 12.37,-100.47 12.37,-100.47 6.37,-100.47 0.38,-94.47 0.38,-88.47 0.38,-88.47 0.38,-72 0.38,-72 0.38,-66 6.38,-60 12.38,-60 12.38,-60 87.11,-60 87.11,-60 93.11,-60 99.11,-66 99.11,-72 99.11,-72 99.11,-88.47 99.11,-88.47 99.11,-94.47 93.11,-100.47 87.11,-100.47"/>
+<text xml:space="preserve" text-anchor="middle" x="49.74" y="-76.86" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">n8n 工作流</text>
+</g>
+<!-- QD -->
+<g id="node2" class="node">
+<title>QD</title>
+<path fill="#eff6ff" stroke="#93c5fd" d="M594.21,-86.22C594.21,-86.22 421.98,-86.22 421.98,-86.22 415.98,-86.22 409.98,-80.22 409.98,-74.22 409.98,-74.22 409.98,-26.25 409.98,-26.25 409.98,-20.25 415.98,-14.25 421.98,-14.25 421.98,-14.25 594.21,-14.25 594.21,-14.25 600.21,-14.25 606.21,-20.25 606.21,-26.25 606.21,-26.25 606.21,-74.22 606.21,-74.22 606.21,-80.22 600.21,-86.22 594.21,-86.22"/>
+<text xml:space="preserve" text-anchor="middle" x="508.1" y="-62.61" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">Qdrant 容器</text>
+<text xml:space="preserve" text-anchor="middle" x="508.1" y="-40.86" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">(6333: REST / Dashboard</text>
+<text xml:space="preserve" text-anchor="middle" x="508.1" y="-25.11" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">6334: gRPC)</text>
+</g>
+<!-- N8N&#45;&gt;QD -->
+<g id="edge1" class="edge">
+<title>N8N&#45;&gt;QD</title>
+<path fill="none" stroke="#64748b" d="M99.58,-77.02C171.11,-72.32 306.18,-63.44 401.15,-57.2"/>
+<polygon fill="#64748b" stroke="#64748b" points="401.11,-59.73 408.13,-56.74 400.78,-54.7 401.11,-59.73"/>
+<text xml:space="preserve" text-anchor="middle" x="254.73" y="-93.81" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="12.00" fill="#334155">REST API (Port 6333)</text>
+<text xml:space="preserve" text-anchor="middle" x="254.73" y="-81.06" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="12.00" fill="#334155">http://host.docker.internal:6333 或 http://qdrant:6333</text>
+</g>
+<!-- VOL -->
+<g id="node3" class="node">
+<title>VOL</title>
+<path fill="#eff6ff" stroke="#93c5fd" d="M756.94,-78.34C756.94,-78.34 655.21,-78.34 655.21,-78.34 649.21,-78.34 643.21,-72.34 643.21,-66.34 643.21,-66.34 643.21,-34.12 643.21,-34.12 643.21,-28.12 649.21,-22.12 655.21,-22.12 655.21,-22.12 756.94,-22.12 756.94,-22.12 762.94,-22.12 768.94,-28.12 768.94,-34.12 768.94,-34.12 768.94,-66.34 768.94,-66.34 768.94,-72.34 762.94,-78.34 756.94,-78.34"/>
+<text xml:space="preserve" text-anchor="middle" x="706.08" y="-54.73" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">qdrant_storage</text>
+<text xml:space="preserve" text-anchor="middle" x="706.08" y="-38.98" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">持久化 Volume</text>
+</g>
+<!-- QD&#45;&gt;VOL -->
+<g id="edge2" class="edge">
+<title>QD&#45;&gt;VOL</title>
+<path fill="none" stroke="#64748b" d="M615.22,-50.23C621.72,-50.23 628.17,-50.23 634.47,-50.23"/>
+<polygon fill="#64748b" stroke="#64748b" points="615.22,-47.72 608.02,-50.24 615.22,-52.76 615.22,-47.72"/>
+<polygon fill="#64748b" stroke="#64748b" points="634.22,-52.76 641.42,-50.24 634.22,-47.72 634.22,-52.76"/>
+</g>
+<!-- BROWSER -->
+<g id="node4" class="node">
+<title>BROWSER</title>
+<path fill="#eff6ff" stroke="#93c5fd" d="M87.48,-40.47C87.48,-40.47 12,-40.47 12,-40.47 6,-40.47 0,-34.47 0,-28.47 0,-28.47 0,-12 0,-12 0,-6 6,0 12,0 12,0 87.48,0 87.48,0 93.48,0 99.48,-6 99.48,-12 99.48,-12 99.48,-28.47 99.48,-28.47 99.48,-34.47 93.48,-40.47 87.48,-40.47"/>
+<text xml:space="preserve" text-anchor="middle" x="49.74" y="-16.86" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">本機瀏覽器</text>
+</g>
+<!-- BROWSER&#45;&gt;QD -->
+<g id="edge3" class="edge">
+<title>BROWSER&#45;&gt;QD</title>
+<path fill="none" stroke="#64748b" d="M99.93,-22.76C166.27,-26.26 288.09,-33 391.98,-40.48 395.06,-40.71 398.19,-40.94 401.35,-41.17"/>
+<polygon fill="#64748b" stroke="#64748b" points="400.88,-43.67 408.25,-41.7 401.27,-38.64 400.88,-43.67"/>
+<text xml:space="preserve" text-anchor="middle" x="254.73" y="-41.84" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="12.00" fill="#334155">http://localhost:6333/dashboard</text>
+</g>
+</g>
+</svg>

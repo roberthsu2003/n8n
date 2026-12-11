@@ -1,16 +1,10 @@
-📍 **學習進度**：[Qdrant 實作總覽](../README.md) ➔ **範例 1 公司員工手冊問答機器人**
+[Qdrant 總覽](../README.md)
 
-# Qdrant 範例 1：公司員工手冊問答機器人
+# Qdrant 範例 2：公司員工手冊問答機器人
+
+**檔案**　[工作流程](./公司員工手冊問答機器人.json) · [員工手冊](./星橋數位員工手冊.md)
 
 新人到職第一週，總有問不完的問題：「特休有幾天？」「加班費怎麼算？」「出差住宿上限多少？」HR 每天回答一樣的問題，員工手冊又厚到沒人想翻。本範例把員工手冊放進 **Qdrant Cloud 向量資料庫**，做一個 HR 問答機器人，員工用自己的話提問，AI 就會從手冊裡找到相關段落並回答，還會註明依據哪一章。
-
-這是本章第一個 **向量資料庫（RAG）** 範例。
-
-> ⚠️ **先修課程提醒**：本範例會使用 **AI 代理（AI Agent）**、**對話模型（Chat Model）**、**對話記憶（Memory）** 與 **工具調用（Tool）**，開始前**請務必先學習 [🤖 AI 代理（AI Agent）與大型語言模型整合](../../README.md)**。
->
-> 🔗 **共用知識庫與模型切換提示**：
-> - 上傳 [`星橋數位員工手冊.md`](./星橋數位員工手冊.md) 至 `handbook` 集合後，即可直接用於 [階段一範例 1：Basic LLM Chain（整合 Qdrant RAG 版）](../../階段一_基礎專用AI節點/Basic_LLM_Chain/RAG整合版.md)！
-> - 若想節省 Gemini 呼叫額度，聊天模型也可直接改接 [OpenRouter 免費模型](../../../openrouter/README.md)（例如 `meta-llama/llama-3.3-70b-instruct:free`），僅保留 `Embeddings Google Gemini` 負責向量化即可。
 
 ### 🎯 本範例功能
 
@@ -24,11 +18,11 @@
 
 ## ⚙️ 使用前準備
 
-1. **建立 Qdrant Collection**：依照 [Qdrant Cloud 設定指南](../Qdrant設定/README.md) 建立 `handbook`（`size: 3072`、`distance: "Cosine"`）並建立憑證（若想自架本機版，也可改看 [🐳 Qdrant Docker 地端安裝指南](../Qdrant_Docker設定/README.md)）。
-2. **建立 Gemini 憑證**：參考 [Gemini 與 Gmail 憑證設定](../../../雲端資料庫整合/Gemini與Gmail憑證/README.md)。
-3. **匯入工作流**：匯入 [`公司員工手冊問答機器人.json`](./公司員工手冊問答機器人.json)，Qdrant 節點選 **Qdrant** 憑證，Gemini 相關節點選 **Google Gemini** 憑證。
+1. **建立 Qdrant Collection**：在 Qdrant 建立 `handbook`（`size: 3072`、`distance: "Cosine"`），並在 n8n 設定連線憑證。
+2. **建立 Google Gemini 憑證**，供聊天模型與嵌入模型使用。
+3. **匯入工作流**：匯入 `公司員工手冊問答機器人.json`，Qdrant 節點選 **Qdrant** 憑證，Gemini 相關節點選 **Google Gemini** 憑證。
 4. **建立知識庫**：
-   - 點兩下「上傳員工手冊」➔ **Test step**，在開啟的表單上傳 [`星橋數位員工手冊.md`](./星橋數位員工手冊.md)。
+   - 點兩下「上傳員工手冊」➔ **Test step**，在開啟的表單上傳 `星橋數位員工手冊.md`。
    - 執行完成後到 Qdrant Cloud Cluster 頁面右側 **Manage Collections** ➔ 左側 **Collections** ➔ `handbook`，應該看到約 10 筆向量（實際筆數依切塊結果而定），點開每筆 Point 就能看到切出來的段落文字與 `metadata`。
 5. **開始提問**：按 **Open chat**，試試：
 
@@ -47,7 +41,7 @@
 
 ## 📄 知識文件
 
-[`星橋數位員工手冊.md`](./星橋數位員工手冊.md)：虛構的「星橋數位科技」員工手冊，約 4,800 字、十個章節：
+`星橋數位員工手冊.md`：虛構的「星橋數位科技」員工手冊，約 4,800 字、十個章節：
 
 | 章節 | 內容 | 可以問的問題 |
 | :--- | :--- | :--- |
@@ -137,42 +131,13 @@ System Message 重點：
 
 ---
 
-## 📸 工作流程圖
-
-<!-- 截圖請放在 ./images/公司員工手冊問答機器人.png -->
-
----
-
-## 📥 相關檔案下載
-
-- [🚀 下載完整工作流 (JSON)](./公司員工手冊問答機器人.json)
-- [📄 員工手冊範例文件](./星橋數位員工手冊.md)
-
----
-
-**💡 進階應用**：
-- 把上傳表單換成 **Google Drive Trigger**，HR 更新雲端硬碟裡的手冊就自動重建知識庫
-- 再上傳一份「IT 常見問題」到另一個 Collection，給 AI 兩個工具，讓它自己判斷要查哪一份
-- 調整 Chunk Size（例如 300 或 2000）比較回答品質，體驗切塊大小的影響
-
 <details>
-<summary>🤖 <strong>AI 賦能延伸實作（附提詞）</strong></summary>
+<summary>相關設定與文件</summary>
 
-> 💡 **任務目標**：人資只要更新 Google Drive 裡的手冊，知識庫就自動重建，不用再手動上傳。
+- [Qdrant Cloud 設定指南](../Qdrant設定/README.md)
+- [Qdrant Docker 地端安裝指南](../Qdrant_Docker設定/README.md)
+- [Gemini 與 Gmail 憑證設定](../../../雲端資料庫整合/Gemini與Gmail憑證/README.md)
 
-**可直接複製給 AI 的提詞**：
-```text
-請幫我修改「Qdrant 範例 1 公司員工手冊問答機器人」的流程 A（建立知識庫）：
-1. 新增 Google Drive Trigger 節點，監控「HR 文件」資料夾，事件為 File Updated 與 File Created。
-2. 串接 Google Drive 節點（Download file），下載觸發的檔案；若是 Google 文件，轉換為純文字（text/plain）格式下載。
-3. 在寫入之前，先用 HTTP Request 節點（使用 Qdrant API 憑證）對 {你的 Qdrant URL}/collections/handbook/points/delete 送出 POST（Body: {"filter": {}}）清空舊資料，再透過 Merge 節點保留下載的檔案後接到原本的「寫入 Qdrant」節點（Collection: handbook），沿用原本的 Data Loader、Text Splitter 與 Gemini Embeddings（models/gemini-embedding-001）。
-4. 寫入完成後，用 Gmail 寄一封通知給 HR：「員工手冊知識庫已更新：檔名、更新時間、寫入段落數」。
-5. 保留原本的表單上傳流程作為備用。請幫我建立節點並完成連線！
-```
 </details>
 
----
-
-| ⬅️ 上一篇 | 🏠 回總覽 | 下一篇 ➔ |
-| :--- | :---: | ---: |
-| [Qdrant 前置設定](../README.md#qdrant-setup) | [Qdrant 實作總覽](../README.md) | [範例 2 餐廳菜單智慧推薦](../06_餐廳菜單智慧推薦/README.md) |
+← [範例 1 信用卡知識庫問答](../01_信用卡知識庫問答/README.md) · [Qdrant 實作總覽](../README.md) · [範例 3 餐廳菜單智慧推薦](../06_餐廳菜單智慧推薦/README.md) →

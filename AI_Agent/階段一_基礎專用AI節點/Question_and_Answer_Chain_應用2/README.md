@@ -1,4 +1,8 @@
+[基礎 AI 節點總覽](../README.md)
+
 # 應用實戰 2：Question and Answer Chain 整合 Google Drive 動態規章同步與 LINE 高可用客服
+
+**檔案**　[工作流程](./回應line_bot4.json) · [信用卡權益說明](./信用卡權益說明.txt)
 
 > 🎯 **本課核心目標**：實現企業級「**文件雲端化動態維護**」與「**高可用通訊架構**」！將規章知識庫從本機寫死升級為 **Google Drive 自動搜尋、下載、文字提取與向量化**；並在 LINE 客服端導入 **Respond to Webhook 秒級響應**，徹底杜絕 LINE 官方重送造成的重複回覆問題。
 
@@ -27,36 +31,7 @@
 
 本流程由 **「動態雲端同步路線」** 與 **「LINE 高可用雙軌路線」** 構成：
 
-```mermaid
-flowchart TD
-    subgraph Google_Drive_Pipeline ["☁️ 路線一：Google Drive 規章動態搜尋與向量化（寫入端）"]
-        Trigger["👆 執行工作流<br/>(Manual Trigger)"] --> GSearch["🔍 Google Drive 搜尋檔案<br/>(搜尋: 信用卡權益說明)"]
-        GSearch --> GDownload["📥 Google Drive 下載檔案<br/>(Download: binary data)"]
-        GDownload --> Extract["📄 Extract from File<br/>(從檔案解析純文字)"]
-        Extract --> SetField["⚙️ Set 整理欄位<br/>(policy_text = $json.data)"]
-        SetField --> InsertVS["🗄️ Simple Vector Store (Insert)<br/>(In-Memory Vector Store)"]
-        
-        DocLoader["📄 Default Data Loader<br/>(Type: JSON, policy_text)"] -.->|Document| InsertVS
-        Splitter["✂️ Recursive Character Text Splitter<br/>(Chunk: 600, Overlap: 200)"] -.->|Text Splitter| DocLoader
-        Embed1["🔤 Embeddings Google Gemini<br/>(向量模型)"] -.->|Embedding| InsertVS
-    end
-
-    subgraph High_Availability_Pipeline ["⚡ 路線二：LINE 高可用雙軌客服對話（查詢端）"]
-        LineHook["📲 Webhook 接收 LINE 訊息<br/>(POST /tvdi_line_bot)"] --> RespHook["⚡ Respond to Webhook<br/>(立即回覆 HTTP 200 防止重試)"]
-        LineHook --> QAChain["❓ Question and Answer Chain<br/>(Gemini Flash + RAG 核心)"]
-        
-        QAChain --> LineClean["✨ LINE美化回覆<br/>(Code 節點：去除 Markdown)"]
-        LineClean --> LineReply["📤 HTTP Request<br/>(POST 回覆 LINE Messaging API)"]
-        
-        ChatModel["🧠 Google Gemini Chat Model<br/>(models/gemini-3.8-flash)"] -.->|Model| QAChain
-        Retriever["🔍 Vector Store Retriever<br/>(檢索適配器)"] -.->|Retriever| QAChain
-        RetrieveVS["🗄️ Simple Vector Store1<br/>(Retrieve 模式: vector_store_key)"] -.->|Vector Store| Retriever
-        Embed2["🔤 Embeddings Google Gemini1<br/>(向量模型)"] -.->|Embedding| RetrieveVS
-    end
-
-    style Google_Drive_Pipeline fill:#f8fafc,stroke:#0284c7,stroke-width:2px
-    style High_Availability_Pipeline fill:#eff6ff,stroke:#2563eb,stroke-width:2px
-```
+![應用實戰 2：Question and Answer Chain 整合 Google Drive 動態規章同步與 LINE 高可用客服流程圖](./images/workflow-diagram.svg)
 
 ---
 
@@ -105,13 +80,6 @@ Webhook (收到訊息) ┤
 
 ---
 
-## 📥 四、檔案下載與參考文件
-
-- 📦 **完整工作流程檔**：[回應line_bot4.json](./回應line_bot4.json)（可直接匯入 n8n 畫布）
-- 📄 **測試用規章手冊**：[信用卡權益說明.txt](./信用卡權益說明.txt)（請將此檔案上傳至您的 Google Drive 測試資料夾）
-
----
-
 ## 🧩 五、各節點詳細參數設定一覽
 
 ### 🅰️ 雲端同步與向量寫入端
@@ -152,7 +120,7 @@ Webhook (收到訊息) ┤
 1. 前往 Google Cloud Console 啟用 **Google Drive API**。
 2. 建立 OAuth 2.0 Client ID 憑證（或使用 n8n 內建之 Google OAuth 連結）。
 3. 在 Google Drive 中建立一個專用資料夾（例如：`企業規章知識庫`）。
-4. 將 [`信用卡權益說明.txt`](./信用卡權益說明.txt) 上傳至該資料夾中。
+4. 將 `信用卡權益說明.txt` 上傳至該資料夾中。
 5. 複製該 Google Drive 資料夾網址中的 Folder ID（網址最後一段英數字符號）。
 
 ### 步驟 2：配置 n8n Google Drive 節點
@@ -208,6 +176,4 @@ Webhook (收到訊息) ┤
 | 🔴 **LINE 依然重複送出兩三次訊息** | `Webhook` 節點未開啟 `responseMode = responseNode`，導致 `Respond to Webhook` 節點失效。 | 雙擊打開 Webhook 節點，確認 **Response Mode** 設定為 **Using 'Respond to Webhook' Node**。 |
 | 🔴 **重新啟動 n8n 後問答無資料** | In-Memory 向量庫重開機後會自動釋放記憶體。 | 點擊一次寫入端的 `When clicking ‘Execute workflow’`，幾秒鐘即可重新自雲端下載並建立索引。 |
 
----
-
-[⬅️ 返回應用實戰 1：LINE 智慧客服](../Question_and_Answer_Chain_應用1/README.md) ｜ [🏠 返回階段一主目錄](../README.md)
+[⬅️ 返回應用實戰 1：LINE 智慧客服](../Question_and_Answer_Chain_應用1/README.md) ｜ [🏠 回基礎 AI 節點總覽](../README.md)

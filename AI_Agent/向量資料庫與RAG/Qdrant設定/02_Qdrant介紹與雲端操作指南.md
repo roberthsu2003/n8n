@@ -1,8 +1,8 @@
-📍 **學習進度**：[🏠 總覽](./README.md) ➔ [1️⃣ 向量資料庫核心觀念](./01_向量資料庫核心觀念.md) ➔ **2️⃣ Qdrant 註冊與操作** ➔ [3️⃣ n8n 連線設定](./03_n8n連線與憑證設定.md) ➔ [4️⃣ 繁體中文嵌入模型（Embedding）推薦](./04_繁體中文Embedding模型推薦指南.md)
-
----
+[Qdrant Cloud 設定總覽](./README.md)
 
 # 🔷 第二章：Qdrant 介紹與雲端操作指南
+
+**檔案**　[信用卡權益說明](../../階段一_基礎專用AI節點/Question_and_Answer_Chain/信用卡權益說明.txt)
 
 > 🎯 **本章學習目標**
 > - 認識 **Qdrant** 向量資料庫的特色與四層管理架構
@@ -19,19 +19,19 @@
 ### 為什麼選擇 Qdrant？
 - ⚡ **高效能與支援混合檢索**：原生支援 **密集向量（Dense）**、**稀疏向量（Sparse）** 與 **混合檢索（Hybrid / Mixed）**，並針對 **附加資料過濾（Payload Filter）** 做了深度優化。
 - 🖥️ **內建網頁管理介面（Web Dashboard）**：不用寫程式，在瀏覽器就能直接建立集合、查看切塊後的原文、編輯或刪除單筆資料。
-- ☁️ **免費雲端＋地端無痛切換**：Qdrant Cloud 提供 **1 GB RAM / 0.5 vCPU / 4 GB 磁碟**的免費方案（免綁信用卡）；日後若想改成 [Docker 地端自架](../Qdrant_Docker設定/README.md)，n8n 工作流也完全不用改，只需切換憑證即可互通。
+- ☁️ **免費雲端＋地端無痛切換**：Qdrant Cloud 提供 **1 GB RAM / 0.5 vCPU / 4 GB 磁碟**的免費方案（免綁信用卡）；日後若想改成 Docker 地端自架，n8n 工作流也完全不用改，只需切換憑證即可互通。
 
 ### Qdrant 的四層管理架構
 
 ![Qdrant 四層管理架構圖](./images/qdrant_hierarchy.svg)
 
-> 以不同的 **集合（Collection）** 區隔知識庫。本章先建立範例 1 使用的 `handbook`。
+> 以不同的 **集合（Collection）** 區隔知識庫。本章先建立範例 1 使用的 `credit-card`。
 
 ---
 
 ## 二、註冊 Qdrant Cloud 與建立叢集（Cluster）
 
-1. **註冊帳號**：前往 [Qdrant Cloud 官方網站](https://cloud.qdrant.io/)，點選 **Sign up**（可用 Google 或 GitHub 帳號直接登入）。
+1. **註冊帳號**：前往 Qdrant Cloud 官方網站，點選 **Sign up**（可用 Google 或 GitHub 帳號直接登入）。
 2. **建立免費叢集（Cluster）**：登入後點選左側 **Clusters** ➔ 建立 Free Cluster：
    - **Plan**：選 **Free**（0 元方案，免填信用卡）
    - **Name**：例如 `n8n-course`
@@ -58,18 +58,13 @@
 
 ## 四、集合（Collection）管理：建立實作集合與下載測試資料
 
-依照下方步驟建立 `handbook`。完成第三章的連線設定後，就能在範例 1 上傳員工手冊並查詢。
-
-### 📥 下載本章實作檔案
-
-- 📄 [星橋數位員工手冊](../05_公司員工手冊問答機器人/星橋數位員工手冊.md)
-- 🚀 [範例 1 公司員工手冊問答機器人](../05_公司員工手冊問答機器人/README.md)
+依照下方步驟建立 `credit-card`。完成第三章的連線設定後，就能在範例 1 上傳信用卡權益說明並查詢。
 
 ### 📌 本章實作集合規格
 
 | 實作集合（Collection）名稱 | 對應練習內容 | 向量維度 (`size`) | 距離公式 (`distance`) |
 | :---: | :--- | :---: | :---: |
-| **`handbook`** | 公司員工手冊問答 | `3072` | `Cosine` |
+| **`credit-card`** | 信用卡知識庫問答 | `3072` | `Cosine` |
 
 > ⚠️ **為什麼 `size` 一定要設成 `3072`？**  
 > 本章統一使用 `models/gemini-embedding-001`（原生輸出 3072 維）。**集合（Collection）建立後維度不能修改**；若設錯維度，寫入或查詢會報 `400 Bad Request`，只能刪除集合重建。
@@ -82,7 +77,7 @@
 
 1. 在網頁管理介面左側點選 **`Collections`** ➔ 點選右上角的 **`+ Create Collection`**。
 2. **步驟一：`Name your collection`（命名集合）**
-   - **填入值**：`handbook`
+   - **填入值**：`credit-card`
    - **規則說明**：集合名稱在同一個叢集（Cluster）中必須唯一，且只能包含英文字母、數字、連字號（`-`）與底線（`_`），不可包含中文或空白。
 
 3. **步驟二：`What's your use case?`（使用情境選擇）**
@@ -113,7 +108,7 @@
    | **`Euclid`**（歐氏距離） | 計算空間中兩點的「直線距離」，距離越小越相似 | 影像特徵比對、空間座標或數值大小本身具物理意義的任務 | ❌ 不選 |
    | **`Manhattan`**（曼哈頓距離） | 沿座標軸垂直計算兩點絕對值差總和（如城市街區走路距離） | 特定高維度特徵工程或稀疏數值向量比對 | ❌ 不選 |
 
-6. 確認無誤後點擊右下角 **`Continue`** 並完成建立（若出現總覽確認畫面直接按送出即可），您現在已經準備好進入 [第三章](./03_n8n連線與憑證設定.md) 連線 n8n 了！
+6. 確認無誤後點擊右下角 **`Continue`** 並完成建立（若出現總覽確認畫面直接按送出即可），您現在已經準備好進入 第三章 連線 n8n 了！
 
 ### 2. 刪除整個集合（集合建錯時使用）
 
@@ -125,7 +120,7 @@
 <details>
 <summary>其他集合與附加資料索引（Payload Index）</summary>
 
-使用 **主控台（Console）** 時，依題目選擇對應的建立指令。範例 1 使用 `handbook`，範例 2 使用 `menu`，範例 3 使用 `repair-faq`。信用卡摘要延伸練習另用 `credit-card`。
+使用 **主控台（Console）** 時，依範例選擇對應的建立指令。範例 1 使用 `credit-card`，範例 2 使用 `handbook`，範例 3 使用 `menu`，範例 4 使用 `repair-faq`。
 
 > ⚠️ **特別提醒**：未來實作「餐廳菜單智慧推薦（`menu`）」時，因 Qdrant Cloud 預設開啟 **嚴格模式（Strict Mode）**，必須額外建立 `metadata.素食` 的 `keyword` 附加資料索引（Payload Index），否則過濾查詢時會報錯 `Index required but not found`。
 
@@ -178,7 +173,7 @@ PUT collections/repair-faq
 把文件或菜單寫入 Qdrant 後，您可以隨時在圖形介面檢查與維護內容。
 
 ### 1. 檢視資料（查看切塊與附加資料）
-1. 點選左側 **`Collections`** ➔ 點進實作集合 `handbook`。
+1. 點選左側 **`Collections`** ➔ 點進實作集合 `credit-card`。
 2. 切換到 **`Points`** 分頁，就能看到每一筆資料的 **識別編號（`id`）**、切塊後的**原文內容**與 **`metadata` 標籤**，非常適合用來檢查 **檢索增強生成（RAG）** 的切塊效果是否理想。
 
 ### 2. 更新資料（更新／寫入更新，Update / Upsert）
@@ -214,8 +209,13 @@ POST collections/credit-card/points/delete
 
 </details>
 
----
+<details>
+<summary>相關設定與文件</summary>
 
-| ⬅️ 上一章 | 🏠 回總覽 | 下一章 ➔ |
-| :--- | :---: | ---: |
-| [📖 第一章：向量資料庫核心觀念](./01_向量資料庫核心觀念.md) | [🏠 Qdrant 設定總覽](./README.md) | [🔐 第三章：n8n 連線與憑證設定](./03_n8n連線與憑證設定.md) |
+- [Docker 地端自架](../Qdrant_Docker設定/README.md)
+- [Qdrant Cloud 官方網站](https://cloud.qdrant.io/)
+- [範例 1 信用卡知識庫問答](../01_信用卡知識庫問答/README.md)
+
+</details>
+
+← [第一章：向量資料庫核心觀念](./01_向量資料庫核心觀念.md) · [Qdrant 設定總覽](./README.md) · [🔐 第三章：n8n 連線與憑證設定](./03_n8n連線與憑證設定.md) →

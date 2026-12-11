@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0.00 0.00 924.00 261.00"
+     width="100%"
+     height="100%"
+     preserveAspectRatio="xMidYMid meet">
+  <rect width="100%" height="100%" fill="#FFFFFF" />
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(17.28 243.5)">
+<title>基礎範例 3：Sentiment Analysis（AI 語意情緒分流與客訴預警）</title>
+<polygon fill="#ffffff" stroke="none" points="-17.28,17.28 -17.28,-243.5 906.7,-243.5 906.7,17.28 -17.28,17.28"/>
+<!-- Trigger -->
+<g id="node1" class="node">
+<title>Trigger</title>
+<path fill="#eff6ff" stroke="#93c5fd" d="M111.48,-191.11C111.48,-191.11 12,-191.11 12,-191.11 6,-191.11 0,-185.11 0,-179.11 0,-179.11 0,-167.11 0,-167.11 0,-161.11 6,-155.11 12,-155.11 12,-155.11 111.48,-155.11 111.48,-155.11 117.48,-155.11 123.48,-161.11 123.48,-167.11 123.48,-167.11 123.48,-179.11 123.48,-179.11 123.48,-185.11 117.48,-191.11 111.48,-191.11"/>
+<text xml:space="preserve" text-anchor="middle" x="61.74" y="-166.74" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">Manual Trigger</text>
+</g>
+<!-- Review -->
+<g id="node2" class="node">
+<title>Review</title>
+<path fill="#eff6ff" stroke="#93c5fd" d="M348.46,-204.22C348.46,-204.22 173.23,-204.22 173.23,-204.22 167.23,-204.22 161.23,-198.22 161.23,-192.22 161.23,-192.22 161.23,-154 161.23,-154 161.23,-148 167.23,-142 173.23,-142 173.23,-142 348.46,-142 348.46,-142 354.46,-142 360.46,-148 360.46,-154 360.46,-154 360.46,-192.22 360.46,-192.22 360.46,-198.22 354.46,-204.22 348.46,-204.22"/>
+<text xml:space="preserve" text-anchor="middle" x="260.85" y="-180.61" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">模擬顧客評論/客訴</text>
+<text xml:space="preserve" text-anchor="middle" x="260.85" y="-158.86" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">(王小明 &#45; 逾期未到貨留言)</text>
+</g>
+<!-- Trigger&#45;&gt;Review -->
+<g id="edge1" class="edge">
+<title>Trigger&#45;&gt;Review</title>
+<path fill="none" stroke="#64748b" d="M123.76,-173.11C132.94,-173.11 142.63,-173.11 152.44,-173.11"/>
+<polygon fill="#64748b" stroke="#64748b" points="152.37,-175.63 159.57,-173.11 152.37,-170.59 152.37,-175.63"/>
+</g>
+<!-- Sentiment -->
+<g id="node3" class="node">
+<title>Sentiment</title>
+<path fill="#eff6ff" stroke="#93c5fd" d="M591.94,-141.22C591.94,-141.22 457.21,-141.22 457.21,-141.22 451.21,-141.22 445.21,-135.22 445.21,-129.22 445.21,-129.22 445.21,-97 445.21,-97 445.21,-91 451.21,-85 457.21,-85 457.21,-85 591.94,-85 591.94,-85 597.94,-85 603.94,-91 603.94,-97 603.94,-97 603.94,-129.22 603.94,-129.22 603.94,-135.22 597.94,-141.22 591.94,-141.22"/>
+<text xml:space="preserve" text-anchor="middle" x="524.58" y="-117.61" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">Sentiment Analysis</text>
+<text xml:space="preserve" text-anchor="middle" x="524.58" y="-101.86" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">(AI 語意情緒路由器)</text>
+</g>
+<!-- Review&#45;&gt;Sentiment -->
+<g id="edge2" class="edge">
+<title>Review&#45;&gt;Sentiment</title>
+<path fill="none" stroke="#64748b" d="M360.79,-150.43C385.66,-144.73 412.16,-138.65 436.4,-133.1"/>
+<polygon fill="#64748b" stroke="#64748b" points="436.94,-135.56 443.39,-131.49 435.81,-130.64 436.94,-135.56"/>
+</g>
+<!-- Bonus -->
+<g id="node5" class="node">
+<title>Bonus</title>
+<path fill="#eff6ff" stroke="#93c5fd" d="M877.42,-226.22C877.42,-226.22 726.94,-226.22 726.94,-226.22 720.94,-226.22 714.94,-220.22 714.94,-214.22 714.94,-214.22 714.94,-176 714.94,-176 714.94,-170 720.94,-164 726.94,-164 726.94,-164 877.42,-164 877.42,-164 883.42,-164 889.42,-170 889.42,-176 889.42,-176 889.42,-214.22 889.42,-214.22 889.42,-220.22 883.42,-226.22 877.42,-226.22"/>
+<text xml:space="preserve" text-anchor="middle" x="802.18" y="-202.61" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">好評感謝與發放回購券</text>
+<text xml:space="preserve" text-anchor="middle" x="802.18" y="-180.86" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">(自動送 9 折優惠碼)</text>
+</g>
+<!-- Sentiment&#45;&gt;Bonus -->
+<g id="edge4" class="edge">
+<title>Sentiment&#45;&gt;Bonus</title>
+<path fill="none" stroke="#64748b" d="M604.18,-136.5C636.15,-146.01 673.36,-157.08 706.77,-167.02"/>
+<polygon fill="#64748b" stroke="#64748b" points="705.66,-169.32 713.28,-168.96 707.1,-164.49 705.66,-169.32"/>
+<text xml:space="preserve" text-anchor="middle" x="659.44" y="-169.72" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="12.00" fill="#334155">Positive 正面</text>
+</g>
+<!-- Log -->
+<g id="node6" class="node">
+<title>Log</title>
+<path fill="#eff6ff" stroke="#93c5fd" d="M875.17,-144.22C875.17,-144.22 729.19,-144.22 729.19,-144.22 723.19,-144.22 717.19,-138.22 717.19,-132.22 717.19,-132.22 717.19,-94 717.19,-94 717.19,-88 723.19,-82 729.19,-82 729.19,-82 875.17,-82 875.17,-82 881.17,-82 887.17,-88 887.17,-94 887.17,-94 887.17,-132.22 887.17,-132.22 887.17,-138.22 881.17,-144.22 875.17,-144.22"/>
+<text xml:space="preserve" text-anchor="middle" x="802.18" y="-120.61" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">記錄至一般常規日誌</text>
+<text xml:space="preserve" text-anchor="middle" x="802.18" y="-98.86" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">(存入客服備查資料庫)</text>
+</g>
+<!-- Sentiment&#45;&gt;Log -->
+<g id="edge5" class="edge">
+<title>Sentiment&#45;&gt;Log</title>
+<path fill="none" stroke="#64748b" d="M604.18,-113.11C636.75,-113.11 674.75,-113.11 708.65,-113.11"/>
+<polygon fill="#64748b" stroke="#64748b" points="708.46,-115.63 715.66,-113.11 708.46,-110.59 708.46,-115.63"/>
+<text xml:space="preserve" text-anchor="middle" x="659.44" y="-118.96" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="12.00" fill="#334155">Neutral 中立</text>
+</g>
+<!-- Alert -->
+<g id="node7" class="node">
+<title>Alert</title>
+<path fill="#eff6ff" stroke="#93c5fd" d="M877.42,-62.22C877.42,-62.22 726.94,-62.22 726.94,-62.22 720.94,-62.22 714.94,-56.22 714.94,-50.22 714.94,-50.22 714.94,-12 714.94,-12 714.94,-6 720.94,0 726.94,0 726.94,0 877.42,0 877.42,0 883.42,0 889.42,-6 889.42,-12 889.42,-12 889.42,-50.22 889.42,-50.22 889.42,-56.22 883.42,-62.22 877.42,-62.22"/>
+<text xml:space="preserve" text-anchor="middle" x="802.18" y="-38.61" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">發送緊急主管客訴警報</text>
+<text xml:space="preserve" text-anchor="middle" x="802.18" y="-16.86" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">(Slack/LINE 即時通報)</text>
+</g>
+<!-- Sentiment&#45;&gt;Alert -->
+<g id="edge6" class="edge">
+<title>Sentiment&#45;&gt;Alert</title>
+<path fill="none" stroke="#64748b" d="M604.18,-89.72C636.15,-80.21 673.36,-69.14 706.77,-59.2"/>
+<polygon fill="#64748b" stroke="#64748b" points="707.1,-61.73 713.28,-57.26 705.66,-56.9 707.1,-61.73"/>
+<text xml:space="preserve" text-anchor="middle" x="659.44" y="-90.1" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="12.00" fill="#334155">Negative 負面</text>
+</g>
+<!-- Model -->
+<g id="node4" class="node">
+<title>Model</title>
+<path fill="#eff6ff" stroke="#93c5fd" d="M349.21,-122.22C349.21,-122.22 172.48,-122.22 172.48,-122.22 166.48,-122.22 160.48,-116.22 160.48,-110.22 160.48,-110.22 160.48,-84 160.48,-84 160.48,-78 166.48,-72 172.48,-72 172.48,-72 349.21,-72 349.21,-72 355.21,-72 361.21,-78 361.21,-84 361.21,-84 361.21,-110.22 361.21,-110.22 361.21,-116.22 355.21,-122.22 349.21,-122.22"/>
+<text xml:space="preserve" text-anchor="middle" x="260.85" y="-98.61" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">NVIDIA NIM / OpenRouter</text>
+<text xml:space="preserve" text-anchor="middle" x="260.85" y="-82.86" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="15.00" fill="#0f172a">(OpenAI Chat Model)</text>
+</g>
+<!-- Model&#45;&gt;Sentiment -->
+<g id="edge3" class="edge">
+<title>Model&#45;&gt;Sentiment</title>
+<path fill="none" stroke="#7c3aed" stroke-dasharray="5,2" d="M361.54,-103.2C386.22,-104.71 412.48,-106.32 436.5,-107.79"/>
+<polygon fill="#7c3aed" stroke="#7c3aed" points="436.05,-110.28 443.39,-108.21 436.36,-105.25 436.05,-110.28"/>
+<text xml:space="preserve" text-anchor="middle" x="403.21" y="-112.86" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="12.00" fill="#334155">語意判定</text>
+</g>
+</g>
+</svg>

@@ -1,6 +1,8 @@
-📍 **學習進度**：[階段一總覽](../README.md) ➔ [範例 2 資料抽取](../Information_Extractor/README.md) ➔ **範例 3 情緒分流**
+[基礎 AI 節點總覽](../README.md)
 
 # 基礎範例 3：Sentiment Analysis（AI 語意情緒分流與客訴預警）
+
+**檔案**　[工作流程](./Sentiment_Analysis.json)
 
 ## 📚 工作流程說明
 
@@ -17,35 +19,20 @@
 AI 會根據語意分析結果，**自動將資料導向對應的輸出通道**，完全不需手動撰寫條件判斷式！
 
 > 🤖 **模型註冊與串接指南（推薦資安合規主軸）**：
-> - [**NVIDIA NIM 微服務模型串接**](../../../nvidia_nim/README.md)（推薦 `meta/llama-3.3-70b-instruct`）
-> - [**OpenRouter 多模型聚合平台**](../../../openrouter/README.md)（推薦 `meta-llama/llama-3.3-70b-instruct`）
+> - NVIDIA NIM 微服務模型串接（推薦 `meta/llama-3.3-70b-instruct`）
+> - OpenRouter 多模型聚合平台（推薦 `meta-llama/llama-3.3-70b-instruct`）
 
 ---
 
 ## 🧭 工作流程架構
 
-```mermaid
-flowchart LR
-    Trigger["👆 Manual Trigger"] --> Review["💬 模擬顧客評論/客訴<br/>(王小明 - 逾期未到貨留言)"]
-    Review --> Sentiment["😊 Sentiment Analysis<br/>(AI 語意情緒路由器)"]
-    Model["🧠 NVIDIA NIM / OpenRouter<br/>(OpenAI Chat Model)"] -.->|語意判定| Sentiment
-    
-    Sentiment -->|🟢 Positive 正面| Bonus["💖 好評感謝與發放回購券<br/>(自動送 9 折優惠碼)"]
-    Sentiment -->|⚪ Neutral 中立| Log["📝 記錄至一般常規日誌<br/>(存入客服備查資料庫)"]
-    Sentiment -->|🔴 Negative 負面| Alert["🚨 發送緊急主管客訴警報<br/>(Slack/LINE 即時通報)"]
-```
+![基礎範例 3：Sentiment Analysis（AI 語意情緒分流與客訴預警）流程圖](./images/workflow-diagram.svg)
 
 ---
 
 ## 預覽圖
 
 ![](./images/Sentiment_Analysis.png)
-
----
-
-## 📥 工作流程圖下載
-
-- [下載重構範例流程：Sentiment_Analysis.json](./Sentiment_Analysis.json)
 
 ---
 
@@ -160,10 +147,12 @@ flowchart LR
 ```
 </details>
 
----
+<details>
+<summary>相關設定與文件</summary>
 
-> 🔗 **進階延伸**：當顧客發出負面客訴時，如何先檢索 **Qdrant 維修保固條款** 再產出安撫草稿？請前往 👉 [**範例 3（整合 Qdrant RAG 版）**](./RAG整合版.md)
+- [NVIDIA NIM 微服務模型串接](../../../nvidia_nim/README.md)
+- [OpenRouter 多模型聚合平台](../../../openrouter/README.md)
 
-| ⬅️ 上一頁 | 🏠 回總覽 | 下一章 ➔ |
-| :--- | :---: | ---: |
-| [📄 範例 2：Information Extractor](../Information_Extractor/README.md) | [🟢 階段一總覽](../README.md) | [範例 4 意圖分類](../Text_Classifier/README.md) |
+</details>
+
+← [範例 2：Information Extractor](../Information_Extractor/README.md) · [基礎 AI 節點總覽](../README.md) · [範例 4 意圖分類](../Text_Classifier/README.md) →

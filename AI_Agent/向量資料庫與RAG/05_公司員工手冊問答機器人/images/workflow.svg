@@ -5,7 +5,7 @@
      preserveAspectRatio="xMidYMid meet"
      role="img"
      aria-labelledby="title">
-  <title id="title">範例 1 公司員工手冊問答機器人</title>
+  <title id="title">範例 2 公司員工手冊問答機器人</title>
   <rect width="100%" height="100%" fill="#FFFFFF" />
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -19,7 +19,7 @@
     .body { font-size: 14px; fill: #334155; }
     .arrow { fill: none; stroke: #475569; stroke-width: 2; marker-end: url(#arrow); }
   </style>
-  <text x="600" y="45" text-anchor="middle" class="title">範例 1 公司員工手冊問答機器人</text>
+  <text x="600" y="45" text-anchor="middle" class="title">範例 2 公司員工手冊問答機器人</text>
   <rect x="24" y="82" width="1152" height="128" rx="13" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4" />
   <text x="44" y="108" text-anchor="start" class="label">流程 A　建立手冊知識庫</text>
   <rect x="50" y="123" width="254" height="71" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" />

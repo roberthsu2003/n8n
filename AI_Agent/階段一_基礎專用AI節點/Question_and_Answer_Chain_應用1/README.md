@@ -1,4 +1,8 @@
+[基礎 AI 節點總覽](../README.md)
+
 # 應用實戰 1：Question and Answer Chain 整合 LINE 智慧客服（信用卡權益諮詢機器人）
+
+**檔案**　[工作流程](./line_bot回應_2.json) · [信用卡權益說明](./信用卡權益說明.txt)
 
 > 🎯 **本課核心目標**：將基礎 RAG 規章問答鏈落地於真實通訊軟體！學會透過 **LINE Messaging API** 與 **n8n Webhook** 連動，讓客戶在手機 LINE 聊天室中提問時，AI 能即時檢索信用卡規章手冊並給出排版美觀、精確無幻覺的繁體中文解答。
 
@@ -20,31 +24,7 @@
 
 本工作流程由 **「路線一：知識庫初始化（寫入端）」** 與 **「路線二：LINE 即時客服對話（查詢端）」** 組成：
 
-```mermaid
-flowchart TD
-    subgraph Write_Pipeline ["📥 路線一：知識庫初始化（手動執行一次）"]
-        Trigger["👆 執行工作流<br/>(Manual Trigger)"] --> LoadCard["📄 載入信用卡資料<br/>(Set: 設定 policy_text)"]
-        LoadCard --> InsertVS["🗄️ Simple Vector Store (Insert)<br/>(In-Memory Vector Store)"]
-        
-        DocLoader["📄 Default Data Loader<br/>(Type: JSON, policy_text)"] -.->|Document| InsertVS
-        Splitter["✂️ Recursive Character Text Splitter<br/>(Chunk: 600, Overlap: 200)"] -.->|Text Splitter| DocLoader
-        Embed1["🔤 Embeddings Google Gemini<br/>(向量模型)"] -.->|Embedding| InsertVS
-    end
-
-    subgraph Read_Pipeline ["💬 路線二：LINE 即時客服對話（Webhook 觸發）"]
-        LineHook["📲 Webhook 接收 LINE 訊息<br/>(POST /tvdi_line_bot)"] --> QAChain["❓ Question and Answer Chain<br/>(Gemini Flash + RAG 核心)"]
-        QAChain --> LineClean["✨ LINE美化回覆<br/>(Code 節點：去除 Markdown)"]
-        LineClean --> LineReply["📤 HTTP Request<br/>(POST 回覆 LINE Messaging API)"]
-        
-        ChatModel["🧠 Google Gemini Chat Model<br/>(models/gemini-3.8-flash)"] -.->|Model| QAChain
-        Retriever["🔍 Vector Store Retriever<br/>(檢索適配器)"] -.->|Retriever| QAChain
-        RetrieveVS["🗄️ Simple Vector Store1<br/>(Retrieve 模式: vector_store_key)"] -.->|Vector Store| Retriever
-        Embed2["🔤 Embeddings Google Gemini1<br/>(向量模型)"] -.->|Embedding| RetrieveVS
-    end
-
-    style Write_Pipeline fill:#f0fdf4,stroke:#16a34a,stroke-width:2px
-    style Read_Pipeline fill:#eff6ff,stroke:#2563eb,stroke-width:2px
-```
+![應用實戰 1：Question and Answer Chain 整合 LINE 智慧客服（信用卡權益諮詢機器人）流程圖](./images/workflow-diagram.svg)
 
 > 📌 **架構重點提醒**：
 > 1. **In-Memory 記憶體特性**：每次 n8n 重新啟動或第一次佈署時，必須先點擊一次「**When clicking ‘Execute workflow’**」手動執行路線一，將信用卡權益文字載入並建立向量索引。
@@ -128,13 +108,6 @@ return [{ json: { ...$json, line_reply: text } }];
 
 ---
 
-## 📥 四、檔案下載與參考文件
-
-- 📦 **完整工作流程檔**：[line_bot回應_2.json](./line_bot回應_2.json)（可直接匯入 n8n 畫布）
-- 📄 **信用卡權益說明手冊**：[信用卡權益說明.txt](./信用卡權益說明.txt)（包含國內外回饋比例、機場服務、分期手續費、保險理賠等完整規章）
-
----
-
 ## 🧩 五、各節點詳細功能與參數指南
 
 ### 🅰️ 寫入端節點（路線一）
@@ -168,7 +141,7 @@ return [{ json: { ...$json, line_reply: text } }];
 ## 📱 六、LINE Developers 後台串接四步驟
 
 ### 步驟 1：建立 Provider 與 Messaging API Channel
-1. 登入 [LINE Developers Console](https://developers.line.biz/)。
+1. 登入 LINE Developers Console。
 2. 建立一個 Provider（例如：`MyCompany`）。
 3. 建立一個 **Create a Messaging API channel**，填寫機器人名稱與大頭照。
 
@@ -254,6 +227,11 @@ return [{ json: { ...$json, line_reply: text } }];
 | 🔴 **回覆帶有大量星號 `**`** | QA Chain 輸出了 Markdown 且 Code 節點被繞過。 | 確認工作流程中連線有確實經過 `LINE美化回覆` 節點。 |
 | 🔴 **回答變成胡言亂語** | 尚未手動執行路線一，記憶體中沒有資料。 | 點擊一次 `When clicking ‘Execute workflow’` 重新將條款寫入記憶體向量庫。 |
 
----
+<details>
+<summary>相關設定與文件</summary>
 
-[⬅️ 返回階段一主目錄](../README.md) ｜ [➡️ 前往應用實戰 2：Google Drive 動態規章同步與 LINE 高可用客服](../Question_and_Answer_Chain_應用2/README.md)
+- [LINE Developers Console](https://developers.line.biz/)
+
+</details>
+
+[⬅️ 回基礎 AI 節點總覽](../README.md) ｜ [➡️ 前往應用實戰 2：Google Drive 動態規章同步與 LINE 高可用客服](../Question_and_Answer_Chain_應用2/README.md)

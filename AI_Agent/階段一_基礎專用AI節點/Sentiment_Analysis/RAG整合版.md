@@ -1,10 +1,10 @@
-📍 **學習進度**：[Qdrant 選做延伸](../../向量資料庫與RAG/README.md#qdrant-extensions) ➔ **情緒分流與保固條文檢索**
-
----
+[Qdrant 總覽](../../向量資料庫與RAG/README.md)
 
 # Qdrant 延伸練習：情緒分流與保固條文檢索
 
-在 [基礎版 Sentiment Analysis](./README.md) 中，負面客訴分支只是用固定字串發送警報，無法針對顧客抱怨的具體條款（例如保固期、進水收費）給出有憑有據的回應草稿。
+**檔案**　[維修常見問答](../../向量資料庫與RAG/07_維修中心客服信自動回覆/快修通維修服務FAQ.md) · [工作流程](./Sentiment_Analysis_RAG.json)
+
+在 基礎版 Sentiment Analysis 中，負面客訴分支只是用固定字串發送警報，無法針對顧客抱怨的具體條款（例如保固期、進水收費）給出有憑有據的回應草稿。
 
 本範例將 **Sentiment Analysis（情緒分析）** 的原生三路輸出直接接上 **向量資料庫（Qdrant）** 的 **`repair-faq` 集合**：正面留言快速致謝、中立詢問自動查常見問答（FAQ）解答、負面客訴則自動撈出真實保固條款，同時產出「主管緊急告警」與「同理心安撫草稿」。
 
@@ -14,17 +14,11 @@
 
 ## 📦 一、前置資料與共用知識庫準備
 
-本工作流直接共用 **`repair-faq`** 集合（與進階實戰的「維修中心客服信自動回覆」同一份 FAQ 資料，**上傳一次，範例 3、範例 4 與 Qdrant 範例 3 全部共用**）：
+本工作流直接共用 **`repair-faq`** 集合（與進階實戰的「維修中心客服信自動回覆」同一份 FAQ 資料，**上傳一次，範例 3、範例 4 與 Qdrant 範例 4 全部共用**）：
 
 1. 在 Qdrant 建立 `repair-faq` 集合（`size: 3072`、`distance: "Cosine"`）。
-2. 前往 [**Qdrant 範例 3：維修中心客服信自動回覆**](../../向量資料庫與RAG/07_維修中心客服信自動回覆/README.md)，執行流程 A 的上傳表單，將 [`快修通維修服務FAQ.md`](../../向量資料庫與RAG/07_維修中心客服信自動回覆/快修通維修服務FAQ.md) 寫入 `repair-faq` 集合。
+2. 前往 Qdrant 範例 4：維修中心客服信自動回覆，執行流程 A 的上傳表單，將 `快修通維修服務FAQ.md` 寫入 `repair-faq` 集合。
 3. 設定 **OpenRouter API**（`meta-llama/llama-3.3-70b-instruct:free`）與 **Google Gemini**（`models/gemini-embedding-001`）憑證。
-
----
-
-## 📥 二、下載工作流程
-
-- 🚀 [**下載整合版工作流：Sentiment_Analysis_RAG.json**](./Sentiment_Analysis_RAG.json)
 
 ---
 
@@ -64,8 +58,11 @@
 ```
 </details>
 
----
+<details>
+<summary>相關設定與文件</summary>
 
-| ⬅️ 相關教學 | 🏠 回總覽 | 開始 Qdrant 實作 ➔ |
-| :--- | :---: | ---: |
-| [回基礎節點教學](./README.md) | [Qdrant 選做延伸](../../向量資料庫與RAG/README.md#qdrant-extensions) | [Qdrant 範例 1 員工手冊問答](../../向量資料庫與RAG/05_公司員工手冊問答機器人/README.md) |
+- [Qdrant 範例 4：維修中心客服信自動回覆](../../向量資料庫與RAG/07_維修中心客服信自動回覆/README.md)
+
+</details>
+
+← [回基礎節點教學](./README.md) · [Qdrant 實作總覽](../../向量資料庫與RAG/README.md) · [Qdrant 範例 1 信用卡知識庫問答](../../向量資料庫與RAG/01_信用卡知識庫問答/README.md) →

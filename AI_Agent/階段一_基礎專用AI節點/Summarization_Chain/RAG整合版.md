@@ -1,10 +1,10 @@
-📍 **學習進度**：[Qdrant 選做延伸](../../向量資料庫與RAG/README.md#qdrant-extensions) ➔ **信用卡主題摘要**
-
----
+[Qdrant 總覽](../../向量資料庫與RAG/README.md)
 
 # Qdrant 延伸練習：信用卡主題摘要
 
-在 [基礎版 Summarization Chain](./README.md) 中，我們針對單一篇文章進行分塊摘要。但現實工作裡，一個主題（例如「旅遊保險與理賠規定」或「公司出差報帳規範」）往往散落在長達幾十頁手冊的多個章節裡。
+**檔案**　[工作流程](./Summarization_Chain_RAG.json)
+
+在 基礎版 Summarization Chain 中，我們針對單一篇文章進行分塊摘要。但現實工作裡，一個主題（例如「旅遊保險與理賠規定」或「公司出差報帳規範」）往往散落在長達幾十頁手冊的多個章節裡。
 
 本範例示範「**主題語意檢索 ＋ 摘要鏈濃縮**」兩段式架構：先請 **向量資料庫（Qdrant）** 一次撈出與目標主題最相關的 **8 個段落**，彙整成一份主題長文，再交給 **Summarization Chain** 分塊濃縮為一頁式繁體中文懶人包！
 
@@ -16,14 +16,8 @@
 
 本工作流預設查詢 **`credit-card`** 集合（亦可一鍵切換為 `handbook`）：
 
-1. 依 [信用卡知識庫實作](../../向量資料庫與RAG/Qdrant設定/03_n8n連線與憑證設定.md#信用卡知識庫實作) 建立 `credit-card` 集合，並把信用卡權益手冊寫入 Qdrant。
+1. 依 信用卡知識庫實作 建立 `credit-card` 集合，並把信用卡權益手冊寫入 Qdrant。
 2. 設定 **OpenRouter API**（`meta-llama/llama-3.3-70b-instruct:free`）與 **Google Gemini**（`models/gemini-embedding-001`）憑證。
-
----
-
-## 📥 二、下載工作流程
-
-- 🚀 [**下載整合版工作流：Summarization_Chain_RAG.json**](./Summarization_Chain_RAG.json)
 
 ---
 
@@ -66,8 +60,11 @@
 ```
 </details>
 
----
+<details>
+<summary>相關設定與文件</summary>
 
-| ⬅️ 相關教學 | 🏠 回總覽 | 開始 Qdrant 實作 ➔ |
-| :--- | :---: | ---: |
-| [信用卡知識庫實作](../../向量資料庫與RAG/Qdrant設定/03_n8n連線與憑證設定.md#信用卡知識庫實作) | [Qdrant 選做延伸](../../向量資料庫與RAG/README.md#qdrant-extensions) | [Qdrant 範例 1 員工手冊問答](../../向量資料庫與RAG/05_公司員工手冊問答機器人/README.md) |
+- [基礎版 Summarization Chain](./README.md)
+
+</details>
+
+← [信用卡知識庫實作](../../向量資料庫與RAG/01_信用卡知識庫問答/README.md) · [Qdrant 實作總覽](../../向量資料庫與RAG/README.md) · [Qdrant 範例 1 信用卡知識庫問答](../../向量資料庫與RAG/01_信用卡知識庫問答/README.md) →

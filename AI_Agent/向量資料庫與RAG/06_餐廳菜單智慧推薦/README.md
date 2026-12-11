@@ -1,10 +1,12 @@
-📍 **學習進度**：[Qdrant 實作總覽](../README.md) ➔ **範例 2 餐廳菜單智慧推薦**
+[Qdrant 總覽](../README.md)
 
-# Qdrant 範例 2：餐廳菜單智慧推薦
+# Qdrant 範例 3：餐廳菜單智慧推薦
+
+**檔案**　[工作流程](./餐廳菜單智慧推薦.json) · [菜單資料](./巷弄食堂菜單.csv)
 
 客人走進餐廳最常說的是：「有什麼推薦？」「我不吃辣」「我吃素」「我對花生過敏」「兩個人預算 500」。本範例把「巷弄食堂」的 40 道菜放進 **Qdrant Cloud**，每道菜都帶有分類、價格、辣度、素食、過敏原等**標籤（Metadata / Payload）**，做出一個懂得看菜單的點餐小幫手。
 
-上一個範例是把「一整份文件」切塊；這個範例學的是**把表格資料（CSV）的每一列變成一筆向量**，並用 **Qdrant Payload Filter（Search Filter JSON）** 先篩選再搜尋。
+本範例將表格資料（CSV）的每一列存成一筆向量，並用 Qdrant 的附加資料過濾（Payload Filter）按飲食條件搜尋。
 
 ### 🎯 本範例功能
 
@@ -19,11 +21,7 @@
 
 ## ⚙️ 使用前準備
 
-> 🔗 **共用知識庫與模型切換提示**：
-> - 完成本範例的 `menu` 集合建立與 `metadata.素食` 索引後，即可直接用於 [階段一範例 2：Information Extractor（整合 Qdrant RAG 版）](../../階段一_基礎專用AI節點/Information_Extractor/RAG整合版.md)！
-> - 聊天模型預設為 Gemini，亦可替換為 [OpenRouter 免費模型](../../../openrouter/README.md)（`meta-llama/llama-3.3-70b-instruct:free`）。
-
-1. **Qdrant 與 Gemini**：參考 [Qdrant Cloud 設定指南](../Qdrant設定/README.md) 與 [Gemini 與 Gmail 憑證設定](../../../雲端資料庫整合/Gemini與Gmail憑證/README.md)（若使用本機 Docker，請看 [🐳 Qdrant Docker 安裝指南](../Qdrant_Docker設定/README.md)）。
+1. **設定憑證**。在 n8n 建立 Qdrant 與 Google Gemini 憑證。
 2. **建立 `menu` Collection 與 Payload Index（必做！）**：
    在 Qdrant Cloud Cluster 頁面右側點選 **Manage Collections** ➔ 左側 **Console**（或本機 Dashboard 的 **Console**）執行以下指令（`size: 3072` 對應 `models/gemini-embedding-001`）：
    ```http
@@ -42,8 +40,8 @@
    }
    ```
    > ⚠️ **Qdrant Cloud 預設啟用 Strict Mode**：一定要建立 `metadata.素食` 的 `keyword` Payload Index，否則使用 `search_vegetarian_menu` 過濾查詢時會報錯 `Index required but not found`。
-3. **匯入工作流**：匯入 [`餐廳菜單智慧推薦.json`](./餐廳菜單智慧推薦.json)，Qdrant 節點選 **Qdrant** 憑證，Gemini 相關節點選 **Google Gemini** 憑證。
-4. **菜單上架**：點兩下「上傳菜單 CSV」➔ **Test step**，上傳 [`巷弄食堂菜單.csv`](./巷弄食堂菜單.csv)。到 Cluster Dashboard 左側 **Collections** ➔ `menu`，應該可以看到 **40 筆**（Points）。
+3. **匯入工作流**：匯入 `餐廳菜單智慧推薦.json`，Qdrant 節點選 **Qdrant** 憑證，Gemini 相關節點選 **Google Gemini** 憑證。
+4. **菜單上架**：點兩下「上傳菜單 CSV」➔ **Test step**，上傳 `巷弄食堂菜單.csv`。到 Cluster Dashboard 左側 **Collections** ➔ `menu`，應該可以看到 **40 筆**（Points）。
 5. **開始點餐**：按 **Open chat**，試試：
 
 | 客人說 | 預期 |
@@ -61,7 +59,7 @@
 
 ## 📄 菜單資料
 
-[`巷弄食堂菜單.csv`](./巷弄食堂菜單.csv)：40 道菜，欄位如下：
+`巷弄食堂菜單.csv`：40 道菜，欄位如下：
 
 | 欄位 | 範例 | 說明 |
 | :--- | :--- | :--- |
@@ -104,7 +102,7 @@
 
 ## 🚀 工作流程架構
 
-![範例 2 餐廳菜單智慧推薦的建庫與查詢流程](./images/workflow.svg)
+![範例 3 餐廳菜單智慧推薦的建庫與查詢流程](./images/workflow.svg)
 
 ### 節點說明
 
@@ -171,47 +169,13 @@ System Message 重點：
 
 ---
 
-## 📸 工作流程圖
-
-<!-- 截圖請放在 ./images/餐廳菜單智慧推薦.png -->
-
----
-
-## 📥 相關檔案下載
-
-- [🚀 下載完整工作流 (JSON)](./餐廳菜單智慧推薦.json)
-- [📄 菜單資料 (CSV)](./巷弄食堂菜單.csv)
-
----
-
-**💡 進階應用**：
-- 新增「不吃辣專用工具」：先替 `metadata.辣度` 建立 `keyword` Payload Index，再於 `Search Filter JSON` 設定 `metadata.辣度 = "0"`
-- 把菜單放到 Google Sheets，店家改價格後自動重新上架
-- 推薦完成後，用 Supabase 記錄客人點了什麼，累積「熱門推薦」資料
-
 <details>
-<summary>🤖 <strong>AI 賦能延伸實作（附提詞）</strong></summary>
+<summary>相關設定與文件</summary>
 
-> 💡 **任務目標**：新增「不吃辣」專用工具，並把客人最後決定的點餐內容記錄到 Supabase。
+- [Qdrant Cloud 設定指南](../Qdrant設定/README.md)
+- [Gemini 與 Gmail 憑證設定](../../../雲端資料庫整合/Gemini與Gmail憑證/README.md)
+- [Qdrant Docker 安裝指南](../Qdrant_Docker設定/README.md)
 
-**可直接複製給 AI 的提詞**：
-```text
-請幫我擴充「Qdrant 範例 2 餐廳菜單智慧推薦」工作流程：
-1. 我會先在 Qdrant Console 對 menu 集合建立 metadata.辣度 的 keyword Payload Index。
-2. 複製「search_vegetarian_menu」節點，命名為 search_mild_menu：
-   - Options ➔ Search Filter JSON 改為過濾 metadata.辣度 等於 "0"（{"must": [{"key": "metadata.辣度", "match": {"value": "0"}}]}）。
-   - 工具描述：「只搜尋完全不辣的菜色，客人說不吃辣、怕辣、帶小孩時使用」。
-   - 連接同一個 Gemini Embeddings 與 AI Agent。
-3. 新增一個 Postgres Tool 節點，命名為 save_order，讓 AI 在客人說「就點這些」時呼叫：
-   - 執行 INSERT INTO 點餐紀錄 (點了哪些菜, 總金額, 備註) VALUES ($1, $2, $3)，參數由 $fromAI 提供。
-   - 我會先在 Supabase 建立「點餐紀錄」資料表（編號, 點了哪些菜 text, 總金額 int, 備註 text, 建立時間），名稱都是中文。
-4. 更新 AI Agent 的 System Message，說明兩個新工具的使用時機。
-請幫我建立節點、設定參數並完成連線！
-```
 </details>
 
----
-
-| ⬅️ 上一篇 | 🏠 回總覽 | 下一篇 ➔ |
-| :--- | :---: | ---: |
-| [範例 1 公司員工手冊問答機器人](../05_公司員工手冊問答機器人/README.md) | [Qdrant 實作總覽](../README.md) | [範例 3 維修中心客服信自動回覆](../07_維修中心客服信自動回覆/README.md) |
+← [範例 2 公司員工手冊問答機器人](../05_公司員工手冊問答機器人/README.md) · [Qdrant 實作總覽](../README.md) · [範例 4 維修中心客服信自動回覆](../07_維修中心客服信自動回覆/README.md) →

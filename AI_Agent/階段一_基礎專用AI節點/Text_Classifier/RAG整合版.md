@@ -1,12 +1,12 @@
-📍 **學習進度**：[Qdrant 選做延伸](../../向量資料庫與RAG/README.md#qdrant-extensions) ➔ **意圖分類與客服草稿**
-
----
+[Qdrant 總覽](../../向量資料庫與RAG/README.md)
 
 # Qdrant 延伸練習：意圖分類與客服草稿
 
-在 [基礎版 Text Classifier](./README.md) 中，我們學會利用 AI 動態路由把進線郵件分給不同部門，但每個部門只做了一句靜態文字回應。在真實客服系統裡，分類完意圖後，應由各部門依專屬知識庫直接起草專業回覆。
+**檔案**　[維修常見問答](../../向量資料庫與RAG/07_維修中心客服信自動回覆/快修通維修服務FAQ.md) · [工作流程](./Text_Classifier_RAG.json)
 
-本範例示範「**意圖分類 ➔ 查詢詞強化（Query Enrichment）＋ 專員角色設定 ➔ 共用 Qdrant 知識庫檢索**」的優雅設計，且直接共用範例 3 與 Qdrant 範例 3 的 **`repair-faq` 集合**，**不需重複上傳任何文件**！
+在 基礎版 Text Classifier 中，我們學會利用 AI 動態路由把進線郵件分給不同部門，但每個部門只做了一句靜態文字回應。在真實客服系統裡，分類完意圖後，應由各部門依專屬知識庫直接起草專業回覆。
+
+本範例示範「**意圖分類 ➔ 查詢詞強化（Query Enrichment）＋ 專員角色設定 ➔ 共用 Qdrant 知識庫檢索**」的優雅設計，且直接共用範例 3 與 Qdrant 範例 4 的 **`repair-faq` 集合**，**不需重複上傳任何文件**！
 
 ![範例 4（RAG 整合版）：Text Classifier ＋ 專員角色 Qdrant FAQ 檢索](./images/Text_Classifier_RAG.svg)
 
@@ -16,14 +16,8 @@
 
 本工作流直接共用 **`repair-faq`** 集合：
 
-1. 若您已在 [範例 3（RAG 版）](../Sentiment_Analysis/RAG整合版.md) 或 [Qdrant 範例 3：維修中心客服信自動回覆](../../向量資料庫與RAG/07_維修中心客服信自動回覆/README.md) 上傳過 [`快修通維修服務FAQ.md`](../../向量資料庫與RAG/07_維修中心客服信自動回覆/快修通維修服務FAQ.md) 至 `repair-faq` 集合，即可**直接匯入測試，免再建庫**！
+1. 若您已在 範例 3（RAG 版） 或 Qdrant 範例 4：維修中心客服信自動回覆 上傳過 `快修通維修服務FAQ.md` 至 `repair-faq` 集合，即可**直接匯入測試，免再建庫**！
 2. 準備 **OpenRouter API**（`meta-llama/llama-3.3-70b-instruct:free`）與 **Google Gemini**（`models/gemini-embedding-001`）憑證。
-
----
-
-## 📥 二、下載工作流程
-
-- 🚀 [**下載整合版工作流：Text_Classifier_RAG.json**](./Text_Classifier_RAG.json)
 
 ---
 
@@ -66,8 +60,12 @@
 ```
 </details>
 
----
+<details>
+<summary>相關設定與文件</summary>
 
-| ⬅️ 相關教學 | 🏠 回總覽 | 開始 Qdrant 實作 ➔ |
-| :--- | :---: | ---: |
-| [回基礎節點教學](./README.md) | [Qdrant 選做延伸](../../向量資料庫與RAG/README.md#qdrant-extensions) | [Qdrant 範例 1 員工手冊問答](../../向量資料庫與RAG/05_公司員工手冊問答機器人/README.md) |
+- [範例 3（RAG 版）](../Sentiment_Analysis/RAG整合版.md)
+- [Qdrant 範例 4：維修中心客服信自動回覆](../../向量資料庫與RAG/07_維修中心客服信自動回覆/README.md)
+
+</details>
+
+← [回基礎節點教學](./README.md) · [Qdrant 實作總覽](../../向量資料庫與RAG/README.md) · [Qdrant 範例 1 信用卡知識庫問答](../../向量資料庫與RAG/01_信用卡知識庫問答/README.md) →

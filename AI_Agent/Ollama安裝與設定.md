@@ -26,7 +26,7 @@ brew install ollama
 ```
 
 或從官網下載安裝程式：
-1. 前往 [Ollama 官網](https://ollama.ai)
+1. 前往 Ollama 官網
 2. 下載 macOS 安裝程式
 3. 執行安裝程式並依照指示完成安裝
 
@@ -39,7 +39,7 @@ curl -fsSL https://ollama.ai/install.sh | sh
 
 ### Windows 安裝
 
-1. 前往 [Ollama 官網](https://ollama.ai)
+1. 前往 Ollama 官網
 2. 下載 Windows 安裝程式
 3. 執行安裝程式並依照指示完成安裝
 
@@ -128,3 +128,10 @@ ollama run llama2:7b "你好，請自我介紹"
 - 如果您的電腦配置較低，可以跳過 Ollama 安裝，直接從「智能客服聊天機器人」範例開始，使用雲端 API
 - Ollama 適合學習和開發，生產環境建議使用雲端 API 以獲得更穩定的效能
 - 您可以隨時在 Ollama 和雲端 API 之間切換，只需更換 Chat Model 節點即可
+
+<details>
+<summary>相關設定與文件</summary>
+
+- [Ollama 官網](https://ollama.ai)
+
+</details>
