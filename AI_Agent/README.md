@@ -12,7 +12,7 @@
 | 學習順序 | 階段主題 | 課程重點 | 進入章節 |
 | :---: | :--- | :--- | :---: |
 | **第一步** | **階段一（上）：基礎專用 AI 前 5 個節點** | 提示詞互動、結構化抽取、情緒分流、意圖分類、長文摘要（純基礎版） | 👉 [**進入階段一**](./階段一_基礎專用AI節點/README.md) |
-| **第二步** | **Qdrant 向量資料庫 ➔ 第 6 個節點（Q&amp;A Chain）** | 先完成 Qdrant 設定，再學問答鏈（《信用卡權益說明.txt》）與 LINE 客服 | 👉 [**先學 Qdrant**](./向量資料庫與RAG/Qdrant設定/README.md) ｜ [**再教第 6 節點**](./階段一_基礎專用AI節點/Question_and_Answer_Chain/README.md) |
+| **第二步** | **Qdrant 向量資料庫 ➔ 第 6 個節點（Q&amp;A Chain）** | 先完成 Qdrant 設定，再學問答鏈（《信用卡權益說明.txt》）與 LINE 客服 | 👉 [**先學 Qdrant**](./向量資料庫與RAG/Qdrant設定/README.md) ｜ [**再學習第 6 節點**](./階段一_基礎專用AI節點/Question_and_Answer_Chain/README.md) |
 | **第三步** | **階段二：Qdrant 與 AI 代理整合應用** | 前 5 節點整合 RAG 實戰、AI Agent 工具調用，以及員工手冊／菜單／維修客服三大專案 | 👉 [**進入階段二**](./階段二_AI_Agent核心與工具調用/README.md) |
 
 ---

@@ -29,7 +29,7 @@
   <!-- 第二步 -->
   <rect x="420" y="76" width="320" height="205" rx="16" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2" />
   <text x="580" y="112" text-anchor="middle" class="step" fill="#6D28D9">第二步｜階段一（下）</text>
-  <text x="580" y="144" text-anchor="middle" class="btitle">先學 Qdrant ➔ 再教第 6 節點</text>
+  <text x="580" y="144" text-anchor="middle" class="btitle">先學 Qdrant ➔ 再學習第 6 節點</text>
   <text x="580" y="176" text-anchor="middle" class="bsub">Qdrant Cloud / Docker（3072 維）</text>
   <text x="580" y="198" text-anchor="middle" class="bsub">Question &amp; Answer Chain 問答鏈</text>
   <text x="580" y="226" text-anchor="middle" class="bsub">使用《信用卡權益說明.txt》＋ LINE 客服</text>

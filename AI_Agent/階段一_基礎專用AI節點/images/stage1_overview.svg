@@ -22,7 +22,7 @@
 
   <!-- 區塊一：前 5 個基礎節點 -->
   <rect x="30" y="88" width="380" height="315" rx="14" fill="#F0F9FF" stroke="#BAE6FD" stroke-width="2" />
-  <text x="220" y="116" text-anchor="middle" class="zone" fill="#0369A1">一、先教：前 5 個基礎專用節點（純基礎版）</text>
+  <text x="220" y="116" text-anchor="middle" class="zone" fill="#0369A1">一、先學習：前 5 個基礎專用節點（純基礎版）</text>
 
   <rect x="52" y="134" width="336" height="44" rx="8" fill="#FFFFFF" stroke="#38BDF8" stroke-width="1.4" />
   <text x="68" y="161" class="btitle">1. Basic LLM Chain（基礎提示詞與翻譯）</text>
@@ -52,7 +52,7 @@
 
   <!-- 區塊三：第 6 節點與 LINE 應用 -->
   <rect x="770" y="88" width="400" height="315" rx="14" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="2" />
-  <text x="970" y="116" text-anchor="middle" class="zone" fill="#047857">三、再教：第 6 個節點與 LINE 應用</text>
+  <text x="970" y="116" text-anchor="middle" class="zone" fill="#047857">三、再學習：第 6 個節點與 LINE 應用</text>
 
   <rect x="792" y="138" width="356" height="82" rx="10" fill="#FFFFFF" stroke="#10B981" stroke-width="1.8" />
   <text x="810" y="166" class="btitle">6. Question &amp; Answer Chain（問答鏈）</text>
