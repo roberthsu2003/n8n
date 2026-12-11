@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1280 760"
+     width="100%"
+     height="100%"
+     preserveAspectRatio="xMidYMid meet"
+     style="font-family: system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;">
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563EB" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669" />
+    </marker>
+    <marker id="arrow-link" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1D4ED8" />
+    </marker>
+    <filter id="card-shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.06" />
+    </filter>
+  </defs>
+
+  <!-- 純白背景 -->
+  <rect width="100%" height="100%" fill="#FFFFFF" />
+
+  <!-- 標題區 -->
+  <text x="640" y="48" text-anchor="middle" font-size="26" font-weight="700" fill="#0F172A">RAG 檢索增強生成：兩階段完整運作流程</text>
+  <text x="640" y="78" text-anchor="middle" font-size="15" font-weight="400" fill="#475569">階段 A 預先將文件向量化建庫；階段 B 於使用者提問時即時檢索原文並交由 Gemini 生成回答</text>
+
+  <!-- ==================== 階段 A：建立知識庫 ==================== -->
+  <rect x="40" y="110" width="1200" height="235" rx="18" fill="#F0F7FF" stroke="#93C5FD" stroke-width="2" />
+  <rect x="65" y="124" width="285" height="30" rx="15" fill="#2563EB" />
+  <text x="207.5" y="144" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">階段 A：建立知識庫（預先執行一次）</text>
+
+  <!-- 階段 A 卡片連接箭頭 -->
+  <line x1="320" y1="242.5" x2="356" y2="242.5" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arrow-blue)" />
+  <line x1="610" y1="242.5" x2="646" y2="242.5" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arrow-blue)" />
+  <line x1="900" y1="242.5" x2="936" y2="242.5" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arrow-blue)" />
+
+  <!-- A1: 原始文件 -->
+  <g filter="url(#card-shadow)">
+    <rect x="70" y="170" width="250" height="145" rx="12" fill="#FFFFFF" stroke="#60A5FA" stroke-width="1.8" />
+  </g>
+  <text x="195" y="210" text-anchor="middle" font-size="18" font-weight="700" fill="#0F172A">📄 1. 原始文件</text>
+  <text x="195" y="246" text-anchor="middle" font-size="14" fill="#475569">員工手冊、餐廳菜單、</text>
+  <text x="195" y="270" text-anchor="middle" font-size="14" fill="#475569">產品 FAQ 等知識來源</text>
+
+  <!-- A2: 切成小段落 -->
+  <g filter="url(#card-shadow)">
+    <rect x="360" y="170" width="250" height="145" rx="12" fill="#FFFFFF" stroke="#60A5FA" stroke-width="1.8" />
+  </g>
+  <text x="485" y="210" text-anchor="middle" font-size="18" font-weight="700" fill="#0F172A">✂️ 2. 切成小段落</text>
+  <text x="485" y="246" text-anchor="middle" font-size="14" font-weight="600" fill="#1E40AF">Chunking 文字切塊</text>
+  <text x="485" y="270" text-anchor="middle" font-size="14" fill="#475569">方便精準定位單一主題</text>
+
+  <!-- A3: Gemini Embedding -->
+  <g filter="url(#card-shadow)">
+    <rect x="650" y="170" width="250" height="145" rx="12" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.8" />
+  </g>
+  <text x="775" y="210" text-anchor="middle" font-size="18" font-weight="700" fill="#4C1D95">🔢 3. Gemini Embedding</text>
+  <text x="775" y="246" text-anchor="middle" font-size="14" font-weight="600" fill="#5B21B6">gemini-embedding-001</text>
+  <text x="775" y="270" text-anchor="middle" font-size="14" fill="#4C1D95">每段轉成 3072 維向量</text>
+
+  <!-- A4: 存入 Qdrant -->
+  <g filter="url(#card-shadow)">
+    <rect x="940" y="170" width="270" height="145" rx="12" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2" />
+  </g>
+  <text x="1075" y="210" text-anchor="middle" font-size="18" font-weight="700" fill="#1E3A8A">🔷 4. 存入 Qdrant</text>
+  <text x="1075" y="246" text-anchor="middle" font-size="14" font-weight="600" fill="#1D4ED8">Vector（3072 維數字）</text>
+  <text x="1075" y="270" text-anchor="middle" font-size="14" fill="#1E3A8A">＋ Payload（原文與標籤）</text>
+
+  <!-- ==================== 跨階段連接線 (A4 -> B3) ==================== -->
+  <path d="M 1075 315 L 1075 388 L 640 388 L 640 486" fill="none" stroke="#1D4ED8" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#arrow-link)" />
+  <rect x="720" y="372" width="275" height="32" rx="16" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.8" />
+  <text x="857.5" y="393" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1D4ED8">提供檢索資料（Vector + Payload）</text>
+
+  <!-- ==================== 階段 B：使用者提問 ==================== -->
+  <rect x="40" y="430" width="1200" height="250" rx="18" fill="#F0FDF4" stroke="#86EFAC" stroke-width="2" />
+  <rect x="65" y="444" width="305" height="30" rx="15" fill="#059669" />
+  <text x="217.5" y="464" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">階段 B：使用者提問（每次問答即時執行）</text>
+
+  <!-- 階段 B 卡片連接箭頭 -->
+  <line x1="274" y1="570" x2="300" y2="570" stroke="#059669" stroke-width="2.5" marker-end="url(#arrow-green)" />
+  <line x1="508" y1="570" x2="534" y2="570" stroke="#059669" stroke-width="2.5" marker-end="url(#arrow-green)" />
+  <line x1="742" y1="570" x2="768" y2="570" stroke="#059669" stroke-width="2.5" marker-end="url(#arrow-green)" />
+  <line x1="976" y1="570" x2="1002" y2="570" stroke="#059669" stroke-width="2.5" marker-end="url(#arrow-green)" />
+
+  <!-- B1: 使用者提問 -->
+  <g filter="url(#card-shadow)">
+    <rect x="70" y="490" width="204" height="160" rx="12" fill="#FFFFFF" stroke="#34D399" stroke-width="1.8" />
+  </g>
+  <rect x="136" y="505" width="72" height="20" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1" />
+  <text x="172" y="519" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857">STEP 1</text>
+  <text x="172" y="553" text-anchor="middle" font-size="17.5" font-weight="700" fill="#0F172A">❓ 使用者提問</text>
+  <text x="172" y="586" text-anchor="middle" font-size="13.5" fill="#475569">輸入自然語言問題</text>
+  <text x="172" y="610" text-anchor="middle" font-size="13.5" fill="#047857">例：「年假有幾天？」</text>
+
+  <!-- B2: 問題向量化 -->
+  <g filter="url(#card-shadow)">
+    <rect x="304" y="490" width="204" height="160" rx="12" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.8" />
+  </g>
+  <rect x="370" y="505" width="72" height="20" rx="10" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1" />
+  <text x="406" y="519" text-anchor="middle" font-size="11.5" font-weight="700" fill="#6D28D9">STEP 2</text>
+  <text x="406" y="553" text-anchor="middle" font-size="17.5" font-weight="700" fill="#4C1D95">🔢 問題向量化</text>
+  <text x="406" y="586" text-anchor="middle" font-size="13.5" font-weight="600" fill="#5B21B6">同一個 Embedding</text>
+  <text x="406" y="610" text-anchor="middle" font-size="13.5" fill="#4C1D95">轉成 3072 維向量</text>
+
+  <!-- B3: Qdrant 檢索 -->
+  <g filter="url(#card-shadow)">
+    <rect x="538" y="490" width="204" height="160" rx="12" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2" />
+  </g>
+  <rect x="604" y="505" width="72" height="20" rx="10" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1" />
+  <text x="640" y="519" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1D4ED8">STEP 3</text>
+  <text x="640" y="553" text-anchor="middle" font-size="17.5" font-weight="700" fill="#1E3A8A">🔍 Qdrant 檢索</text>
+  <text x="640" y="586" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1D4ED8">Cosine 相似度比對</text>
+  <text x="640" y="610" text-anchor="middle" font-size="13.5" fill="#1E3A8A">可搭配 Payload 過濾</text>
+
+  <!-- B4: 取出 Top-K 原文 -->
+  <g filter="url(#card-shadow)">
+    <rect x="772" y="490" width="204" height="160" rx="12" fill="#FFFFFF" stroke="#34D399" stroke-width="1.8" />
+  </g>
+  <rect x="838" y="505" width="72" height="20" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1" />
+  <text x="874" y="519" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857">STEP 4</text>
+  <text x="874" y="553" text-anchor="middle" font-size="17.5" font-weight="700" fill="#0F172A">📚 取出 Top-K 原文</text>
+  <text x="874" y="586" text-anchor="middle" font-size="13.5" fill="#475569">回傳最相關段落的</text>
+  <text x="874" y="610" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0F766E">payload.content</text>
+
+  <!-- B5: Gemini 生成回答 -->
+  <g filter="url(#card-shadow)">
+    <rect x="1006" y="490" width="204" height="160" rx="12" fill="#D1FAE5" stroke="#059669" stroke-width="2" />
+  </g>
+  <rect x="1072" y="505" width="72" height="20" rx="10" fill="#059669" />
+  <text x="1108" y="519" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">STEP 5</text>
+  <text x="1108" y="553" text-anchor="middle" font-size="17.5" font-weight="700" fill="#064E3B">🤖 Gemini 生成回答</text>
+  <text x="1108" y="586" text-anchor="middle" font-size="13.5" fill="#065F46">閱讀檢索原文後</text>
+  <text x="1108" y="610" text-anchor="middle" font-size="13.5" font-weight="600" fill="#047857">產出有憑有據答案</text>
+
+  <!-- 底部黃金鐵則提示列 -->
+  <rect x="40" y="702" width="1200" height="40" rx="10" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.5" />
+  <text x="640" y="727" text-anchor="middle" font-size="14" font-weight="600" fill="#92400E">⚠️ 黃金鐵則：階段 A（建庫）與階段 B（提問）必須使用完全相同的 Embedding Model（3072 維），否則空間座標不同會導致檢索失效。</text>
+</svg>

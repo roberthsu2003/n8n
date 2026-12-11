@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1200 540"
+     width="100%"
+     height="100%"
+     preserveAspectRatio="xMidYMid meet"
+     style="font-family: system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;">
+  <defs>
+    <marker id="arrow-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#4F46E5" />
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0D9488" />
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#10B981" />
+    </marker>
+    <filter id="card-shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.06" />
+    </filter>
+  </defs>
+
+  <!-- 純白背景 -->
+  <rect width="100%" height="100%" fill="#FFFFFF" />
+
+  <!-- 標題區 -->
+  <text x="600" y="50" text-anchor="middle" font-size="26" font-weight="700" fill="#0F172A">Hybrid / Mixed 混合檢索運作流程</text>
+  <text x="600" y="80" text-anchor="middle" font-size="15" font-weight="400" fill="#475569">結合「Dense 語意理解」與「Sparse 關鍵字精準比對」，透過 RRF 融合排序取得最佳結果</text>
+
+  <!-- 分支連接線 (Step 1 -> Dense / Sparse) -->
+  <path d="M 255 272 C 298 272, 295 188, 336 188" fill="none" stroke="#4F46E5" stroke-width="2.5" marker-end="url(#arrow-indigo)" />
+  <path d="M 255 272 C 298 272, 295 368, 336 368" fill="none" stroke="#0D9488" stroke-width="2.5" marker-end="url(#arrow-teal)" />
+
+  <!-- 匯流連接線 (Dense / Sparse -> RRF) -->
+  <path d="M 630 188 C 675 188, 670 262, 711 262" fill="none" stroke="#4F46E5" stroke-width="2.5" marker-end="url(#arrow-indigo)" />
+  <path d="M 630 368 C 675 368, 670 282, 711 282" fill="none" stroke="#0D9488" stroke-width="2.5" marker-end="url(#arrow-teal)" />
+
+  <!-- 輸出連接線 (RRF -> Result) -->
+  <line x1="920" y1="272" x2="961" y2="272" stroke="#10B981" stroke-width="2.5" marker-end="url(#arrow-emerald)" />
+
+  <!-- 第 1 欄：使用者提問 -->
+  <g filter="url(#card-shadow)">
+    <rect x="45" y="195" width="210" height="155" rx="14" fill="#F8FAFC" stroke="#3B82F6" stroke-width="2" />
+  </g>
+  <rect x="112" y="211" width="76" height="22" rx="11" fill="#3B82F6" />
+  <text x="150" y="226" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">STEP 1</text>
+  <text x="150" y="264" text-anchor="middle" font-size="20" font-weight="700" fill="#0F172A">❓ 使用者提問</text>
+  <text x="150" y="298" text-anchor="middle" font-size="13.5" fill="#475569">例：「年假天數」或</text>
+  <text x="150" y="320" text-anchor="middle" font-size="13.5" fill="#475569">「RTX-4090 規格」</text>
+
+  <!-- 第 2 欄上：Dense 密集向量 -->
+  <g filter="url(#card-shadow)">
+    <rect x="340" y="115" width="290" height="145" rx="14" fill="#EEF2FF" stroke="#6366F1" stroke-width="2" />
+  </g>
+  <rect x="440" y="129" width="90" height="22" rx="11" fill="#6366F1" />
+  <text x="485" y="144" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">語意路徑</text>
+  <text x="485" y="180" text-anchor="middle" font-size="19" font-weight="700" fill="#1E1B4B">🧠 Dense 密集向量</text>
+  <text x="485" y="211" text-anchor="middle" font-size="13.5" fill="#3730A3">Embedding Model 轉為 3072 維向量</text>
+  <text x="485" y="233" text-anchor="middle" font-size="13.5" fill="#4338CA">比對語意相似度・懂同義詞</text>
+
+  <!-- 第 2 欄下：Sparse 稀疏向量 -->
+  <g filter="url(#card-shadow)">
+    <rect x="340" y="295" width="290" height="145" rx="14" fill="#F0FDFA" stroke="#14B8A6" stroke-width="2" />
+  </g>
+  <rect x="440" y="309" width="90" height="22" rx="11" fill="#0D9488" />
+  <text x="485" y="324" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">精準路徑</text>
+  <text x="485" y="360" text-anchor="middle" font-size="19" font-weight="700" fill="#134E4A">🔎 Sparse 稀疏向量</text>
+  <text x="485" y="391" text-anchor="middle" font-size="13.5" fill="#115E59">關鍵詞權重（BM25 / SPLADE）</text>
+  <text x="485" y="413" text-anchor="middle" font-size="13.5" fill="#0F766E">精確比對型號、代碼、專有名詞</text>
+
+  <!-- 第 3 欄：RRF 融合排序 -->
+  <g filter="url(#card-shadow)">
+    <rect x="715" y="190" width="205" height="165" rx="14" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2" />
+  </g>
+  <rect x="772.5" y="205" width="90" height="22" rx="11" fill="#D97706" />
+  <text x="817.5" y="220" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">融合演算</text>
+  <text x="817.5" y="254" text-anchor="middle" font-size="19" font-weight="700" fill="#78350F">⚖️ RRF 融合排序</text>
+  <text x="817.5" y="278" text-anchor="middle" font-size="13.5" font-weight="700" fill="#B45309">Hybrid / Mixed</text>
+  <text x="817.5" y="309" text-anchor="middle" font-size="13" fill="#92400E">綜合兩路排名分數</text>
+  <text x="817.5" y="329" text-anchor="middle" font-size="13" fill="#92400E">重新計算最佳順序</text>
+
+  <!-- 第 4 欄：最佳檢索結果 -->
+  <g filter="url(#card-shadow)">
+    <rect x="965" y="185" width="195" height="175" rx="14" fill="#ECFDF5" stroke="#10B981" stroke-width="2" />
+  </g>
+  <rect x="1017.5" y="200" width="90" height="22" rx="11" fill="#059669" />
+  <text x="1062.5" y="215" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">最終輸出</text>
+  <text x="1062.5" y="249" text-anchor="middle" font-size="19" font-weight="700" fill="#064E3B">🎯 最佳檢索結果</text>
+  <text x="1062.5" y="283" text-anchor="middle" font-size="13.5" font-weight="600" fill="#047857">✓ 理解語意同義詞</text>
+  <text x="1062.5" y="309" text-anchor="middle" font-size="13.5" font-weight="600" fill="#047857">✓ 精準命中型號字</text>
+  <text x="1062.5" y="335" text-anchor="middle" font-size="13.5" font-weight="600" fill="#047857">✓ 檢索準確率最高</text>
+
+  <!-- 底部提示列 -->
+  <rect x="45" y="472" width="1115" height="42" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+  <text x="602.5" y="498" text-anchor="middle" font-size="14" font-weight="500" fill="#334155">💡 本章範例 05～07 預設採用 Dense 密集向量；企業級知識庫含大量專有名詞與型號時，建議採用 Hybrid 混合檢索。</text>
+</svg>
