@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1200 680"
+     width="100%"
+     height="100%"
+     preserveAspectRatio="xMidYMid meet"
+     style="font-family: system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;">
+  <defs>
+    <filter id="card-shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.06" />
+    </filter>
+  </defs>
+
+  <!-- 純白背景 -->
+  <rect width="100%" height="100%" fill="#FFFFFF" />
+
+  <!-- 標題區 -->
+  <text x="600" y="48" text-anchor="middle" font-size="26" font-weight="700" fill="#0F172A">繁體中文 Embedding Model 選型決策圖</text>
+  <text x="600" y="78" text-anchor="middle" font-size="15" font-weight="400" fill="#475569">依「費用預算」、「部署環境」與「資料隱私」挑選最適合 n8n + Qdrant 的向量模型</text>
+
+  <!-- ==================== 卡片 1：雲端免費・課堂首選 ==================== -->
+  <g filter="url(#card-shadow)">
+    <rect x="45" y="108" width="350" height="368" rx="16" fill="#EEF2FF" stroke="#6366F1" stroke-width="2" />
+  </g>
+  <rect x="65" y="126" width="146" height="26" rx="13" fill="#4F46E5" />
+  <text x="138" y="143" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">⭐ 課堂首選・免費雲端</text>
+  <text x="220" y="182" text-anchor="middle" font-size="21" font-weight="700" fill="#1E1B4B">☁️ 雲端免費・零安裝</text>
+  <text x="220" y="206" text-anchor="middle" font-size="13.5" fill="#4338CA">免綁信用卡・免裝本機模型</text>
+  <line x1="69" y1="224" x2="371" y2="224" stroke="#C7D2FE" stroke-width="1.5" />
+
+  <rect x="65" y="240" width="310" height="58" rx="10" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.2" />
+  <text x="80" y="263" font-size="14" font-weight="700" fill="#312E81">models/gemini-embedding-001</text>
+  <text x="80" y="285" font-size="12.5" fill="#475569">3072 維（原生） ｜ 上限 2,048 tokens</text>
+
+  <text x="69" y="325" font-size="13.5" font-weight="700" fill="#1E1B4B">🔑 前置條件</text>
+  <text x="69" y="346" font-size="13" fill="#334155">註冊 Google AI Studio 免費 Gemini API Key</text>
+
+  <text x="69" y="376" font-size="13.5" font-weight="700" fill="#1E1B4B">⚡ n8n 對應節點</text>
+  <text x="69" y="397" font-size="13" fill="#334155">Embeddings Google Gemini</text>
+
+  <text x="69" y="427" font-size="13.5" font-weight="700" fill="#1E1B4B">🎯 適用情境</text>
+  <text x="69" y="448" font-size="13" fill="#334155">課程範例 05～07、n8n Cloud、快速原型驗證</text>
+
+  <!-- ==================== 卡片 2：本機離線・免費自架 ==================== -->
+  <g filter="url(#card-shadow)">
+    <rect x="425" y="108" width="350" height="368" rx="16" fill="#ECFDF5" stroke="#10B981" stroke-width="2" />
+  </g>
+  <rect x="445" y="126" width="154" height="26" rx="13" fill="#059669" />
+  <text x="522" y="143" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">🐳 離線免費・隱私最高</text>
+  <text x="600" y="182" text-anchor="middle" font-size="21" font-weight="700" fill="#064E3B">🖥️ 本機自架・不外流</text>
+  <text x="600" y="206" text-anchor="middle" font-size="13.5" fill="#047857">無 API 速率限制・斷網也能跑</text>
+  <line x1="449" y1="224" x2="751" y2="224" stroke="#A7F3D0" stroke-width="1.5" />
+
+  <rect x="445" y="240" width="310" height="58" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.2" />
+  <text x="460" y="261" font-size="13" font-weight="700" fill="#065F46">穩定推薦：bge-m3（1024 維｜8,192 tokens）</text>
+  <text x="460" y="284" font-size="12.5" font-weight="600" fill="#047857">長文旗艦：qwen3-embedding（0.6B/4B/8B｜32K）</text>
+
+  <text x="449" y="325" font-size="13.5" font-weight="700" fill="#064E3B">🔑 前置條件</text>
+  <text x="449" y="346" font-size="13" fill="#334155">本機安裝 Ollama 並下載對應模型（免費開源）</text>
+
+  <text x="449" y="376" font-size="13.5" font-weight="700" fill="#064E3B">⚡ n8n 對應節點</text>
+  <text x="449" y="397" font-size="13" fill="#334155">Embeddings Ollama</text>
+
+  <text x="449" y="427" font-size="13.5" font-weight="700" fill="#064E3B">🎯 適用情境</text>
+  <text x="449" y="448" font-size="13" fill="#334155">企業內網、機密文件、搭配 Qdrant Docker</text>
+
+  <!-- ==================== 卡片 3：雲端商用・量產穩定 ==================== -->
+  <g filter="url(#card-shadow)">
+    <rect x="805" y="108" width="350" height="368" rx="16" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2" />
+  </g>
+  <rect x="825" y="126" width="154" height="26" rx="13" fill="#D97706" />
+  <text x="902" y="143" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">🏢 商用穩定・高併發</text>
+  <text x="980" y="182" text-anchor="middle" font-size="21" font-weight="700" fill="#78350F">🚀 雲端商用・量產首選</text>
+  <text x="980" y="206" text-anchor="middle" font-size="13.5" fill="#B45309">高配額吞吐・企業級 SLA 保障</text>
+  <line x1="829" y1="224" x2="1131" y2="224" stroke="#FDE68A" stroke-width="1.5" />
+
+  <rect x="825" y="240" width="310" height="58" rx="10" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1.2" />
+  <text x="840" y="261" font-size="12.5" font-weight="700" fill="#92400E">OpenAI：text-embedding-3-small (1536) / large (3072)</text>
+  <text x="840" y="284" font-size="12.5" font-weight="600" fill="#B45309">Cohere：multilingual-v3.0 (1024) / v4.0 (1536)</text>
+
+  <text x="829" y="325" font-size="13.5" font-weight="700" fill="#78350F">🔑 前置條件</text>
+  <text x="829" y="346" font-size="13" fill="#334155">付費 API（Cohere 另提供免綁卡限速 Trial Key）</text>
+
+  <text x="829" y="376" font-size="13.5" font-weight="700" fill="#78350F">⚡ n8n 對應節點</text>
+  <text x="829" y="397" font-size="13" fill="#334155">Embeddings OpenAI ／ Embeddings Cohere</text>
+
+  <text x="829" y="427" font-size="13.5" font-weight="700" fill="#78350F">🎯 適用情境</text>
+  <text x="829" y="448" font-size="13" fill="#334155">正式商業服務、高併發查詢、大量檔案建庫</text>
+
+  <!-- ==================== 底部提示區 ==================== -->
+  <!-- 左側：避坑區 -->
+  <g filter="url(#card-shadow)">
+    <rect x="45" y="502" width="540" height="145" rx="14" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.8" />
+  </g>
+  <text x="70" y="534" font-size="16" font-weight="700" fill="#991B1B">⚠️ 繁體中文避坑區（不建議使用）</text>
+  <text x="70" y="564" font-size="13.5" fill="#7F1D1D">• 英文為主模型：nomic-embed-text、mxbai-embed-large、all-minilm</text>
+  <text x="84" y="586" font-size="12.5" fill="#991B1B">（主要針對英文語料訓練，繁體中文同義詞與語意比對準確率低）</text>
+  <text x="70" y="616" font-size="13.5" fill="#7F1D1D">• 舊版停用模型：text-embedding-004（已被 gemini-embedding-001 取代）</text>
+
+  <!-- 右側：換模型鐵則 -->
+  <g filter="url(#card-shadow)">
+    <rect x="615" y="502" width="540" height="145" rx="14" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.8" />
+  </g>
+  <text x="640" y="534" font-size="16" font-weight="700" fill="#1E3A8A">🔧 更換模型必做鐵則（SOP）</text>
+  <text x="640" y="564" font-size="13.5" fill="#1E40AF">1. 寫入（Insert）與查詢（Retrieve）兩側必須使用完全相同的模型</text>
+  <text x="640" y="592" font-size="13.5" fill="#1E40AF">2. 若更換不同維度模型，Qdrant Collection 必須刪除重建並對齊 size</text>
+  <text x="640" y="620" font-size="13.5" fill="#1E40AF">3. 重建 Collection 後，務必重新匯入所有文件以重新計算向量</text>
+</svg>
