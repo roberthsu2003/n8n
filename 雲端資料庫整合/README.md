@@ -10,11 +10,11 @@
 
 ## 🔑 前置準備
 
-> ⚠️ **學習順序提醒**：學習本章後半段的**向量資料庫範例（05～07）**前，**必須先學習 [🤖 AI Agent 與 LLM 模型整合（AI_Agent）](../AI_Agent/README.md)**，先掌握 Chat Model、System Prompt、Memory、Tool 工具調用與 Structured Output Parser 等觀念。
+> ⚠️ **學習順序提醒**：學習本章後半段的 **向量資料庫範例（05～07）** 前，**必須先學習 [🤖 AI Agent 與 LLM 模型整合（AI_Agent）](../AI_Agent/README.md)**，先掌握 Chat Model、System Prompt、Memory、Tool 工具調用與 Structured Output Parser 等觀念。
 
 本章使用的服務都有免費方案，**不需要綁信用卡**：
 
-1. [🐘 Supabase 註冊與 n8n 連線設定](./Supabase設定/README.md)（範例 01～04、07）
+1. [🐘 Supabase 設定與 n8n 連線指南（雲端免費版／Docker 地端自架）](./Supabase設定/README.md)（範例 01～04、07）
 2. [🔷 Qdrant Cloud 註冊與 n8n 連線設定](./Qdrant設定/README.md)（範例 05～07）
 3. [🤖 Gemini 與 Gmail 憑證設定](./Gemini與Gmail憑證/README.md)（AI 與寄信）
 4. [🐳 Qdrant Docker 地端安裝與 n8n 連線指南（選讀）](./Qdrant_Docker設定/README.md)（想改用本機自架 Qdrant 時參考）

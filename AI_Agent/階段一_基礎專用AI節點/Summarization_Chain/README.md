@@ -4,7 +4,7 @@
 
 在自動化處理會議逐字稿、產業長篇研報、法律合約或 PDF 文件時，我們經常面臨一個巨大的挑戰：**文章長度遠遠超過大語言模型（LLM）的單次輸入 Token 上限（Context Window Limit）**。
 
-**Summarization Chain（摘要鏈）** 節點是 n8n 專門為長文摘要設計的高階專用 AI 節點。它具備**「自動分塊（Chunking）」**與**「分階段濃縮（Map-Reduce / Stuff / Refine）」**機制，即使是數萬字的大篇幅內容，也能自動切片、分段閱讀並最終融合為一份結構嚴謹的專業摘要！
+**Summarization Chain（摘要鏈）** 節點是 n8n 專門為長文摘要設計的高階專用 AI 節點。它具備 **「自動分塊（Chunking）」** 與 **「分階段濃縮（Map-Reduce / Stuff / Refine）」** 機制，即使是數萬字的大篇幅內容，也能自動切片、分段閱讀並最終融合為一份結構嚴謹的專業摘要！
 
 > 🤖 **模型註冊與串接指南（推薦資安合規主軸）**：
 > - [**NVIDIA NIM 微服務模型串接**](../../nvidia_nim/README.md)（推薦 `meta/llama-3.3-70b-instruct`）

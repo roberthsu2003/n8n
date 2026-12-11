@@ -1,6 +1,6 @@
 # 💾 n8n 備份與還原完整指南
 
-在 Docker 環境中備份 n8n 非常安全且容易，核心關鍵在於**備份 n8n 的儲存空間（Volume/資料庫）**與**保存加密金鑰（Encryption Key）**。
+在 Docker 環境中備份 n8n 非常安全且容易，核心關鍵在於 **備份 n8n 的儲存空間（Volume/資料庫）** 與 **保存加密金鑰（Encryption Key）**。
 
 > 🌟 **【學生 / 初學者強烈推薦】**：  
 > 請直接使用 **情境一：Docker Desktop 圖形化介面一鍵備份**！完全不需要輸入複雜的終端機指令，點擊幾下滑鼠即可完成備份與還原。
@@ -117,7 +117,7 @@ docker run --rm -v n8n_data:/data -v "${PWD}:/backup" alpine sh -c "rm -rf /data
 
 ## 📄 情境四：使用 n8n CLI 匯出（純 JSON 工作流程與憑證）
 
-如果只想單純備份或轉移**工作流程（Workflows）**與**憑證（Credentials）**，不需要備份整個底層資料庫：
+如果只想單純備份或轉移 **工作流程（Workflows）** 與 **憑證（Credentials）**，不需要備份整個底層資料庫：
 
 ### 匯出指令：
 ```bash

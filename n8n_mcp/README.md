@@ -272,7 +272,7 @@ opencode mcp logout n8n
 <a id="antigravity-mcp"></a>
 ### 4. Google Antigravity 專案等級 MCP 設定
 
-Google Antigravity 支援**專案等級（Workspace-level）**與**全域等級（Global-level）**設定：
+Google Antigravity 支援 **專案等級（Workspace-level）** 與 **全域等級（Global-level）** 設定：
 
 * 🌐 **全域設定（Global）**：位於 `~/.gemini/config/`，適用於本機所有專案。
 * 📁 **專案等級設定（Workspace）**：位於專案根目錄下的 `.agents/` 資料夾，只對當前專案生效，可隨 Git 版本庫一同提交分享。

@@ -9,7 +9,7 @@
 
 ## 📘 關於 n8n 與核心架構
 
-**n8n** 起初名稱為 **nodemation**（節點自動化，Node-based Automation），後簡稱 **n8n**。n8n 的核心哲學是**「透過視覺化工作流連結所有具備 API 的雲端服務與內部系統」**，具備高度開源、資料完全自託管（Self-hosted）、無 vendor lock-in 且可靈活擴充 JavaScript / Python 程式碼的強大優勢。
+**n8n** 起初名稱為 **nodemation**（節點自動化，Node-based Automation），後簡稱 **n8n**。n8n 的核心哲學是 **「透過視覺化工作流連結所有具備 API 的雲端服務與內部系統」**，具備高度開源、資料完全自託管（Self-hosted）、無 vendor lock-in 且可靈活擴充 JavaScript / Python 程式碼的強大優勢。
 
 ### 🧩 n8n 自動化工作流的五大核心要素
 

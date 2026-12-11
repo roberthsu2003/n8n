@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1280 680"
+     width="100%"
+     height="100%"
+     preserveAspectRatio="xMidYMid meet"
+     style="font-family: system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;">
+  <defs>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669" />
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563EB" />
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569" />
+    </marker>
+    <filter id="card-shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.06" />
+    </filter>
+  </defs>
+
+  <!-- 純白背景 -->
+  <rect width="100%" height="100%" fill="#FFFFFF" />
+
+  <!-- 標題區 -->
+  <text x="640" y="44" text-anchor="middle" font-size="25" font-weight="700" fill="#0F172A">Supabase Docker 地端自架架構與 n8n 連線埠對照</text>
+  <text x="640" y="72" text-anchor="middle" font-size="14.5" font-weight="400" fill="#475569">透過 Docker Compose 啟動完整堆疊：Port 8000 提供 Studio 與 Data API，Port 5432 提供 PostgreSQL 連線</text>
+
+  <!-- ==================== 主容器外框 ==================== -->
+  <rect x="415" y="105" width="825" height="490" rx="18" fill="#F0FDF4" stroke="#86EFAC" stroke-width="2" />
+  <rect x="440" y="90" width="320" height="30" rx="15" fill="#059669" />
+  <text x="600" y="110" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">🐳 Docker Compose：Supabase 自架堆疊</text>
+
+  <!-- ==================== 外部客戶端連線箭頭 ==================== -->
+  <!-- L1 -> API Gateway -->
+  <path d="M 330 182.5 C 375 182.5, 390 215, 441 215" fill="none" stroke="#059669" stroke-width="2.5" marker-end="url(#arrow-emerald)" />
+  <!-- L2 -> API Gateway -->
+  <path d="M 330 338 C 375 338, 390 275, 441 275" fill="none" stroke="#059669" stroke-width="2.5" marker-end="url(#arrow-emerald)" />
+  <!-- L3 -> Supavisor -->
+  <line x1="330" y1="504" x2="441" y2="504" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arrow-blue)" />
+
+  <!-- ==================== 內部服務連線箭頭 ==================== -->
+  <!-- Gateway -> Studio -->
+  <path d="M 665 215 C 688 215, 688 192, 711 192" fill="none" stroke="#059669" stroke-width="2.2" marker-end="url(#arrow-emerald)" />
+  <!-- Gateway -> PostgREST -->
+  <path d="M 665 275 C 688 275, 688 298, 711 298" fill="none" stroke="#059669" stroke-width="2.2" marker-end="url(#arrow-emerald)" />
+  <!-- PostgREST -> PostgreSQL -->
+  <line x1="827.5" y1="342" x2="827.5" y2="418" stroke="#475569" stroke-width="2.2" marker-end="url(#arrow-slate)" />
+  <!-- Supavisor -> PostgreSQL -->
+  <line x1="665" y1="496" x2="711" y2="496" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arrow-blue)" />
+  <!-- PostgREST -> Volumes -->
+  <path d="M 940 298 C 962 298, 962 325, 986 325" fill="none" stroke="#475569" stroke-width="2.2" stroke-dasharray="5 4" marker-end="url(#arrow-slate)" />
+  <!-- PostgreSQL -> Volumes -->
+  <path d="M 940 496 C 965 496, 965 415, 986 415" fill="none" stroke="#475569" stroke-width="2.2" stroke-dasharray="5 4" marker-end="url(#arrow-slate)" />
+
+  <!-- ==================== 左側客戶端卡片 ==================== -->
+  <!-- L1: 本機瀏覽器 -->
+  <g filter="url(#card-shadow)">
+    <rect x="40" y="120" width="290" height="125" rx="12" fill="#F8FAFC" stroke="#64748B" stroke-width="1.8" />
+  </g>
+  <text x="185" y="158" text-anchor="middle" font-size="17.5" font-weight="700" fill="#0F172A">💻 本機瀏覽器</text>
+  <text x="185" y="188" text-anchor="middle" font-size="13.5" fill="#475569">開啟 Supabase Studio</text>
+  <text x="185" y="214" text-anchor="middle" font-size="13.5" font-weight="700" fill="#059669">http://localhost:8000</text>
+
+  <!-- L2: n8n (Supabase 節點) -->
+  <g filter="url(#card-shadow)">
+    <rect x="40" y="268" width="290" height="140" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="2" />
+  </g>
+  <text x="185" y="304" text-anchor="middle" font-size="17.5" font-weight="700" fill="#064E3B">⚡ n8n（Supabase 節點）</text>
+  <text x="185" y="332" text-anchor="middle" font-size="13.5" fill="#065F46">範例 01（HTTP Data API）</text>
+  <text x="185" y="360" text-anchor="middle" font-size="13.5" font-weight="700" fill="#047857">http://host.docker.internal:8000</text>
+  <text x="185" y="384" text-anchor="middle" font-size="12.5" fill="#0F766E">（本機 npm 填 localhost:8000）</text>
+
+  <!-- L3: n8n (Postgres) / DBeaver -->
+  <g filter="url(#card-shadow)">
+    <rect x="40" y="432" width="290" height="155" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2" />
+  </g>
+  <text x="185" y="468" text-anchor="middle" font-size="17.5" font-weight="700" fill="#1E3A8A">🐘 n8n（Postgres）／DBeaver</text>
+  <text x="185" y="496" text-anchor="middle" font-size="13.5" fill="#1E40AF">範例 02～04、07（SQL）</text>
+  <text x="185" y="528" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1D4ED8">Host: host.docker.internal</text>
+  <text x="185" y="554" text-anchor="middle" font-size="13" font-weight="600" fill="#1E40AF">Port: 5432 ｜ SSL: Disable</text>
+
+  <!-- ==================== 容器內部服務卡片 ==================== -->
+  <!-- API Gateway -->
+  <g filter="url(#card-shadow)">
+    <rect x="445" y="160" width="220" height="170" rx="12" fill="#FFFFFF" stroke="#10B981" stroke-width="2" />
+  </g>
+  <text x="555" y="212" text-anchor="middle" font-size="18" font-weight="700" fill="#064E3B">🚪 API Gateway</text>
+  <text x="555" y="246" text-anchor="middle" font-size="14" font-weight="600" fill="#047857">Kong / Envoy（Port 8000）</text>
+  <text x="555" y="276" text-anchor="middle" font-size="13" fill="#475569">統一入口與金鑰驗證</text>
+
+  <!-- Supabase Studio -->
+  <g filter="url(#card-shadow)">
+    <rect x="715" y="148" width="225" height="88" rx="12" fill="#FFFFFF" stroke="#34D399" stroke-width="1.8" />
+  </g>
+  <text x="827.5" y="179" text-anchor="middle" font-size="16.5" font-weight="700" fill="#0F172A">🖥️ Supabase Studio</text>
+  <text x="827.5" y="203" text-anchor="middle" font-size="13" fill="#475569">Table Editor / SQL Editor</text>
+  <text x="827.5" y="223" text-anchor="middle" font-size="12.5" font-weight="600" fill="#059669">Basic Auth 帳號密碼登入</text>
+
+  <!-- PostgREST & 服務群 -->
+  <g filter="url(#card-shadow)">
+    <rect x="715" y="254" width="225" height="88" rx="12" fill="#FFFFFF" stroke="#34D399" stroke-width="1.8" />
+  </g>
+  <text x="827.5" y="285" text-anchor="middle" font-size="16.5" font-weight="700" fill="#0F172A">🔌 PostgREST &amp; 服務群</text>
+  <text x="827.5" y="309" text-anchor="middle" font-size="13" font-weight="600" fill="#047857">/rest/v1/ Data API</text>
+  <text x="827.5" y="329" text-anchor="middle" font-size="12.5" fill="#475569">Auth・Storage・Realtime</text>
+
+  <!-- Supavisor -->
+  <g filter="url(#card-shadow)">
+    <rect x="445" y="422" width="220" height="148" rx="12" fill="#DBEAFE" stroke="#2563EB" stroke-width="2" />
+  </g>
+  <text x="555" y="460" text-anchor="middle" font-size="17" font-weight="700" fill="#1E3A8A">🔀 Supavisor 連線池</text>
+  <text x="555" y="490" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1D4ED8">Port 5432（Session）</text>
+  <text x="555" y="514" text-anchor="middle" font-size="13" fill="#1E40AF">Port 6543（Transaction）</text>
+  <text x="555" y="542" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1E3A8A">User: postgres.&lt;Tenant ID&gt;</text>
+
+  <!-- PostgreSQL -->
+  <g filter="url(#card-shadow)">
+    <rect x="715" y="422" width="225" height="148" rx="12" fill="#FFFFFF" stroke="#3B82F6" stroke-width="2" />
+  </g>
+  <text x="827.5" y="464" text-anchor="middle" font-size="17" font-weight="700" fill="#1E3A8A">🗄️ PostgreSQL 資料庫</text>
+  <text x="827.5" y="498" text-anchor="middle" font-size="13.5" fill="#334155">核心關聯式資料庫</text>
+  <text x="827.5" y="526" text-anchor="middle" font-size="13" fill="#475569">支援繁體中文表名與 SQL</text>
+
+  <!-- Volumes -->
+  <g filter="url(#card-shadow)">
+    <rect x="990" y="250" width="220" height="225" rx="12" fill="#FFFBEB" stroke="#D97706" stroke-width="2" />
+  </g>
+  <text x="1100" y="290" text-anchor="middle" font-size="17" font-weight="700" fill="#78350F">💾 持久化儲存目錄</text>
+  <text x="1100" y="332" text-anchor="middle" font-size="13.5" font-weight="700" fill="#B45309">volumes/db/data</text>
+  <text x="1100" y="354" text-anchor="middle" font-size="12.5" fill="#92400E">（資料庫資料）</text>
+  <text x="1100" y="394" text-anchor="middle" font-size="13.5" font-weight="700" fill="#B45309">volumes/storage</text>
+  <text x="1100" y="416" text-anchor="middle" font-size="12.5" fill="#92400E">（檔案儲存）</text>
+  <text x="1100" y="452" text-anchor="middle" font-size="12.5" font-weight="600" fill="#78350F">重啟容器資料不遺失</text>
+
+  <!-- 底部警告提示列 -->
+  <rect x="40" y="616" width="1200" height="42" rx="10" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5" />
+  <text x="640" y="642" text-anchor="middle" font-size="13.5" font-weight="600" fill="#92400E">⚠️ 重要差異：地端 Docker 版 Postgres 連線請將 SSL 設為 Disable，且 User 須加上 .POOLER_TENANT_ID（預設 postgres.your-tenant-id）。</text>
+</svg>

@@ -3,7 +3,7 @@
 
 ### 📚 工作流程說明
 
-這個 n8n 工作流程示範如何利用 Telegram 節點發送**高解析度照片（Send Photo）**與**文件檔案（Send Document，如 CSV、PDF、Excel 等）**。在自動化流程中，除了純文字推播外，將數據圖表化並即時附上報表檔案，能夠極大化資訊傳達效率。Telegram 提供完善的多媒體支援，並允許在發送圖片或檔案時一併附加 **Markdown 排版的說明文字（Caption）**。
+這個 n8n 工作流程示範如何利用 Telegram 節點發送 **高解析度照片（Send Photo）** 與 **文件檔案（Send Document，如 CSV、PDF、Excel 等）**。在自動化流程中，除了純文字推播外，將數據圖表化並即時附上報表檔案，能夠極大化資訊傳達效率。Telegram 提供完善的多媒體支援，並允許在發送圖片或檔案時一併附加 **Markdown 排版的說明文字（Caption）**。
 
 ---
 
