@@ -1,4 +1,4 @@
-[Qdrant 總覽](../README.md)
+[AI 教學總覽](../../README.md) › [Qdrant 總覽](../README.md) › **範例 4／4 · 維修中心客服信**
 
 # Qdrant 範例 4：維修中心客服信自動回覆
 
@@ -167,4 +167,4 @@ Form 上傳 ➔ Default Data Loader（Text）➔ Text Splitter（Chunk Size `600
 
 </details>
 
-← [範例 3 餐廳菜單智慧推薦](../06_餐廳菜單智慧推薦/README.md) · [Qdrant 實作總覽](../README.md)
+← [範例 3 餐廳菜單智慧推薦](../06_餐廳菜單智慧推薦/README.md) · [Qdrant 實作總覽](../README.md) · [回 AI 教學總覽](../../README.md)

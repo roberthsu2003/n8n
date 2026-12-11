@@ -1,4 +1,4 @@
-[基礎 AI 節點總覽](../README.md)
+[AI 教學總覽](../../README.md) › [基礎 AI 節點總覽](../README.md) › **範例 2／6 · 資料抽取**
 
 # 基礎範例 2：Information Extractor（非結構化文字轉結構化 JSON）
 

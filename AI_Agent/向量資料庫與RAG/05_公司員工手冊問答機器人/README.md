@@ -1,4 +1,4 @@
-[Qdrant 總覽](../README.md)
+[AI 教學總覽](../../README.md) › [Qdrant 總覽](../README.md) › **範例 2／4 · 公司員工手冊問答**
 
 # Qdrant 範例 2：公司員工手冊問答機器人
 

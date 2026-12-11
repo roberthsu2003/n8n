@@ -1,4 +1,4 @@
-[基礎 AI 節點總覽](../README.md)
+[AI 教學總覽](../../README.md) › [基礎 AI 節點總覽](../README.md) › **範例 1／6 · 基礎提示詞**
 
 # 基礎範例 1：Basic LLM Chain（基礎提示詞與文字生成）
 

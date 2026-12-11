@@ -1,4 +1,4 @@
-[基礎 AI 節點總覽](../README.md)
+[AI 教學總覽](../../README.md) › [基礎 AI 節點總覽](../README.md) › **選做 1／2 · LINE 智慧客服**
 
 # 應用實戰 1：Question and Answer Chain 整合 LINE 智慧客服（信用卡權益諮詢機器人）
 
@@ -234,4 +234,4 @@ return [{ json: { ...$json, line_reply: text } }];
 
 </details>
 
-[⬅️ 回基礎 AI 節點總覽](../README.md) ｜ [➡️ 前往應用實戰 2：Google Drive 動態規章同步與 LINE 高可用客服](../Question_and_Answer_Chain_應用2/README.md)
+← [範例 6 記憶體知識庫問答](../Question_and_Answer_Chain/README.md) · [基礎 AI 節點總覽](../README.md) · [選做 2 Google Drive 規章同步](../Question_and_Answer_Chain_應用2/README.md) →

@@ -1,4 +1,4 @@
-[Qdrant 總覽](../README.md)
+[AI 教學總覽](../../README.md) › [Qdrant 總覽](../README.md) › **範例 3／4 · 餐廳菜單智慧推薦**
 
 # Qdrant 範例 3：餐廳菜單智慧推薦
 

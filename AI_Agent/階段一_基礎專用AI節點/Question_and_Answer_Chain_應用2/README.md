@@ -1,4 +1,4 @@
-[基礎 AI 節點總覽](../README.md)
+[AI 教學總覽](../../README.md) › [基礎 AI 節點總覽](../README.md) › **選做 2／2 · Google Drive 規章同步**
 
 # 應用實戰 2：Question and Answer Chain 整合 Google Drive 動態規章同步與 LINE 高可用客服
 
@@ -176,4 +176,4 @@ Webhook (收到訊息) ┤
 | 🔴 **LINE 依然重複送出兩三次訊息** | `Webhook` 節點未開啟 `responseMode = responseNode`，導致 `Respond to Webhook` 節點失效。 | 雙擊打開 Webhook 節點，確認 **Response Mode** 設定為 **Using 'Respond to Webhook' Node**。 |
 | 🔴 **重新啟動 n8n 後問答無資料** | In-Memory 向量庫重開機後會自動釋放記憶體。 | 點擊一次寫入端的 `When clicking ‘Execute workflow’`，幾秒鐘即可重新自雲端下載並建立索引。 |
 
-[⬅️ 返回應用實戰 1：LINE 智慧客服](../Question_and_Answer_Chain_應用1/README.md) ｜ [🏠 回基礎 AI 節點總覽](../README.md)
+← [選做 1 LINE 智慧客服](../Question_and_Answer_Chain_應用1/README.md) · [基礎 AI 節點總覽](../README.md) · [前往 Qdrant 實作](../../向量資料庫與RAG/README.md) →

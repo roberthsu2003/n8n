@@ -1,4 +1,4 @@
-[基礎 AI 節點總覽](../README.md)
+[AI 教學總覽](../../README.md) › [基礎 AI 節點總覽](../README.md) › **範例 6／6 · 記憶體知識庫問答**
 
 # 基礎範例 6：Question &amp; Answer Chain（記憶體知識庫問答）
 
@@ -119,4 +119,4 @@
 
 </details>
 
-← [範例 5 長文摘要](../Summarization_Chain/README.md) · [基礎 AI 節點總覽](../README.md)
+← [範例 5 長文摘要](../Summarization_Chain/README.md) · [基礎 AI 節點總覽](../README.md) · [選做 LINE 智慧客服](../Question_and_Answer_Chain_應用1/README.md) · [進入 Qdrant 版信用卡問答](../../向量資料庫與RAG/01_信用卡知識庫問答/README.md) →

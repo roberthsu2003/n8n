@@ -1,4 +1,4 @@
-[基礎 AI 節點總覽](../README.md)
+[AI 教學總覽](../../README.md) › [基礎 AI 節點總覽](../README.md) › **範例 4／6 · 意圖分類**
 
 # 基礎範例 4：Text Classifier（AI 意圖分類與動態多路路由）
 

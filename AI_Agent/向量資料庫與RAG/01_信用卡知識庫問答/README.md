@@ -1,4 +1,4 @@
-[Qdrant 總覽](../README.md)
+[AI 教學總覽](../../README.md) › [Qdrant 總覽](../README.md) › **範例 1／4 · 信用卡知識庫問答**
 
 # Qdrant 範例 1：信用卡知識庫問答
 

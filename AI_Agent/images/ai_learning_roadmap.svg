@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 338" width="100%" height="100%"
+     preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="title description">
+  <title id="title">n8n AI 教學學習地圖</title>
+  <desc id="description">基礎節點從文字處理走到記憶體問答。Qdrant 路線從持久保存同一份手冊開始，再應用到員工問答、菜單推薦和維修客服。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF" />
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M1 1 9 5 1 9" fill="none" stroke="#546681" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+  </defs>
+  <style>
+    text { font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; fill: #15243A; }
+    .route { font-size: 24px; font-weight: 700; }
+    .label { font-size: 22px; font-weight: 700; }
+    .detail { font-size: 17px; fill: #334B62; }
+    .step { fill: none; stroke: #546681; stroke-width: 2.5; marker-end: url(#arrow); }
+  </style>
+
+  <rect x="20" y="20" width="920" height="138" rx="16" fill="#EFF6FF" stroke="#B7D5F5" />
+  <rect x="20" y="180" width="920" height="138" rx="16" fill="#EDF9F5" stroke="#A7DACC" />
+  <text class="route" x="44" y="64">01 基礎 AI 節點</text>
+  <text class="detail" x="44" y="97">先做文字處理</text>
+  <text class="detail" x="44" y="123">再練習開書作答</text>
+  <text class="route" x="44" y="224">02 向量資料庫</text>
+  <text class="detail" x="44" y="257">把文件寫入 Qdrant</text>
+  <text class="detail" x="44" y="283">再應用到不同情境</text>
+
+  <rect x="275" y="38" width="302" height="102" rx="12" fill="#FFFFFF" stroke="#B7D5F5" />
+  <rect x="617" y="38" width="299" height="102" rx="12" fill="#FFFFFF" stroke="#B7D5F5" />
+  <text class="label" x="295" y="80">處理文字與長文</text>
+  <text class="detail" x="295" y="111">生成、抽取、分流、摘要</text>
+  <text class="label" x="637" y="80">記憶體知識庫問答</text>
+  <text class="detail" x="637" y="111">用信用卡手冊核對答案</text>
+  <path class="step" d="M583 89h27" />
+
+  <rect x="275" y="198" width="302" height="102" rx="12" fill="#FFFFFF" stroke="#A7DACC" />
+  <rect x="617" y="198" width="299" height="102" rx="12" fill="#FFFFFF" stroke="#A7DACC" />
+  <text class="label" x="295" y="240">信用卡問答寫入 Qdrant</text>
+  <text class="detail" x="295" y="271">同一份手冊，改存到資料庫</text>
+  <text class="label" x="637" y="240">AI 代理（AI Agent）</text>
+  <text class="detail" x="637" y="271">員工問答、菜單、維修客服</text>
+  <path class="step" d="M583 249h27" />
+</svg>

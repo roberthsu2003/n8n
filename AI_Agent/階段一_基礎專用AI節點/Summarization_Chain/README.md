@@ -1,4 +1,4 @@
-[基礎 AI 節點總覽](../README.md)
+[AI 教學總覽](../../README.md) › [基礎 AI 節點總覽](../README.md) › **範例 5／6 · 長文摘要**
 
 # 基礎範例 5：Summarization Chain（長篇文檔智慧分塊摘要）
 
