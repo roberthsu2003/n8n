@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1200 660"
+     width="100%"
+     height="100%"
+     preserveAspectRatio="xMidYMid meet">
+  <rect width="100%" height="100%" fill="#FFFFFF" />
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4F46E5" />
+    </marker>
+  </defs>
+  <style>
+    .title { font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 21px; font-weight: 700; fill: #0F172A; }
+    .sub { font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 13px; fill: #475569; }
+    .step-badge { font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 13px; font-weight: 700; fill: #4338CA; }
+    .btitle { font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 15px; font-weight: 700; fill: #0F172A; }
+    .bsub { font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 12.5px; fill: #475569; }
+    .pick { font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 12px; font-weight: 700; fill: #059669; }
+    .skip { font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 12px; font-weight: 700; fill: #64748B; }
+  </style>
+
+  <text x="600" y="38" text-anchor="middle" class="title">Qdrant Cloud 新版建立集合（Create Collection）精靈選型圖解</text>
+  <text x="600" y="64" text-anchor="middle" class="sub">紫色／綠色標示為本課程實作應選項目；灰色標示為其他進階場景選項</text>
+
+  <!-- Step 1 -->
+  <rect x="40" y="88" width="1120" height="86" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6" />
+  <text x="64" y="116" class="step-badge">步驟一｜Name your collection（命名集合）</text>
+  <rect x="64" y="128" width="320" height="34" rx="8" fill="#FFFFFF" stroke="#6366F1" stroke-width="2" />
+  <text x="80" y="150" class="btitle">credit-card</text>
+  <text x="410" y="150" class="bsub">僅可使用英文字母、數字、連字號（-）與底線（_），不可與同叢集既有集合重複</text>
+
+  <line x1="600" y1="174" x2="600" y2="196" stroke="#4F46E5" stroke-width="2" marker-end="url(#arrow)" />
+
+  <!-- Step 2 -->
+  <rect x="40" y="198" width="1120" height="122" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6" />
+  <text x="64" y="226" class="step-badge">步驟二｜What's your use case?（選擇使用情境）</text>
+
+  <rect x="64" y="240" width="520" height="66" rx="10" fill="#EEF2FF" stroke="#6366F1" stroke-width="2.2" />
+  <text x="84" y="266" class="btitle">Global search（全域搜尋）</text>
+  <text x="495" y="266" class="pick">✅ 本課選這項</text>
+  <text x="84" y="290" class="bsub">對整份知識庫（如規章手冊、常見問答）進行全文搜尋，可搭配附加資料過濾</text>
+
+  <rect x="616" y="240" width="520" height="66" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4" />
+  <text x="636" y="266" class="btitle">Multitenancy（多租戶隔離）</text>
+  <text x="1035" y="266" class="skip">進階 SaaS</text>
+  <text x="636" y="290" class="bsub">多客戶／多組織共用同一集合並強制依租戶欄位隔離（建立專用租戶索引）</text>
+
+  <line x1="600" y1="320" x2="600" y2="342" stroke="#4F46E5" stroke-width="2" marker-end="url(#arrow)" />
+
+  <!-- Step 3 -->
+  <rect x="40" y="344" width="1120" height="132" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6" />
+  <text x="64" y="372" class="step-badge">步驟三｜What to use for search?（選擇搜尋向量架構）</text>
+
+  <rect x="64" y="386" width="350" height="76" rx="10" fill="#EEF2FF" stroke="#6366F1" stroke-width="2.2" />
+  <text x="82" y="412" class="btitle">Simple Single embedding</text>
+  <text x="315" y="412" class="pick">✅ 本課選這項</text>
+  <text x="82" y="434" class="bsub">單一未命名密集向量（Dense Vector）</text>
+  <text x="82" y="452" class="bsub">100% 相容 n8n 內建 Qdrant 節點預設格式</text>
+
+  <rect x="434" y="386" width="350" height="76" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4" />
+  <text x="452" y="412" class="btitle">Simple Hybrid Search</text>
+  <text x="690" y="412" class="skip">進階混合檢索</text>
+  <text x="452" y="434" class="bsub">同時建置密集向量＋稀疏向量（BM25）</text>
+  <text x="452" y="452" class="bsub">需自寫 HTTP API 查詢，n8n 原生節點不支援</text>
+
+  <rect x="804" y="386" width="332" height="76" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4" />
+  <text x="822" y="412" class="btitle">Custom（完全自訂）</text>
+  <text x="1050" y="412" class="skip">進階調校</text>
+  <text x="822" y="434" class="bsub">手動設定多組命名向量、分片數量</text>
+  <text x="822" y="452" class="bsub">（Sharding）或量化壓縮參數</text>
+
+  <line x1="600" y1="476" x2="600" y2="498" stroke="#4F46E5" stroke-width="2" marker-end="url(#arrow)" />
+
+  <!-- Step 4 -->
+  <rect x="40" y="500" width="1120" height="136" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="2" />
+  <text x="64" y="528" class="step-badge" fill="#047857">步驟四｜Vector configuration（向量設定）➔ 點選 Continue 完成建立</text>
+
+  <rect x="64" y="544" width="440" height="74" rx="10" fill="#FFFFFF" stroke="#10B981" stroke-width="1.6" />
+  <text x="84" y="570" class="btitle">Choose dimensions（向量維度）：3072</text>
+  <text x="84" y="594" class="bsub">必須完全對齊 Google models/gemini-embedding-001 輸出維度</text>
+
+  <rect x="528" y="544" width="460" height="74" rx="10" fill="#FFFFFF" stroke="#10B981" stroke-width="1.6" />
+  <text x="548" y="570" class="btitle">Choose metric（距離計算公式）：Cosine</text>
+  <text x="548" y="594" class="bsub">餘弦相似度：只看語意方向夾角，文字長短不同也能穩定比對</text>
+
+  <rect x="1010" y="556" width="126" height="48" rx="10" fill="#4F46E5" />
+  <text x="1073" y="586" text-anchor="middle" style="font-family: system-ui, sans-serif; font-size: 15px; font-weight: 700; fill: #FFFFFF;">Continue</text>
+</svg>
