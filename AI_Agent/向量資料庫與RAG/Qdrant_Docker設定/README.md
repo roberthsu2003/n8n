@@ -1,6 +1,9 @@
-[Qdrant 總覽](../README.md)
+📍 **目前位置**：[🏠 AI 教學總覽](../../README.md) › [02 向量資料庫實作](../README.md) › **Qdrant Docker 地端設定**<br>
+⬅️ **上一步**：[02 向量資料庫實作](../README.md)
 
-# 🐳 Qdrant Docker 地端安裝與 n8n 連線指南
+---
+
+# 🐳 Qdrant Docker 地端架設與 n8n 連線
 
 如果您不想受限於 Qdrant Cloud 免費叢集 **7 天未活動自動休眠**的規則，或者因為資安考量希望把公司文件與向量資料完全留在自己的電腦／內網伺服器，可以透過 **Docker** 在本機一鍵架設 Qdrant，完全免費、沒有容量休眠限制，還內建圖形化 Web Dashboard 可以即時查看切塊內容！
 
@@ -273,8 +276,9 @@ docker volume create qdrant_storage
 | **401 / 403 Unauthorized** | 容器有設定 `QDRANT__SERVICE__API_KEY`，但 n8n 憑證或 Dashboard 未填或填錯 | 確認 n8n 憑證中的 API Key 與環境變數完全一致 |
 | **400 Bad Request（維度錯誤）** | Collection 維度不是 `3072` | 確認使用 `models/gemini-embedding-001` 時，Collection 的 `vectors.size` 為 `3072` |
 
-<details>
-<summary>相關設定與文件</summary>
+---
+
+## 🔗 相關設定與文件
 
 - [Docker 安裝指南](../../../docker安裝/README.md)
 - [n8n 獨立容器安裝與啟動](../../../n8n簡介與安裝/README.md)
@@ -282,6 +286,8 @@ docker volume create qdrant_storage
 - [Qdrant Cloud 設定指南](../Qdrant設定/README.md)
 - [Ollama 安裝指南](../../../ollama安裝/README.md)
 
-</details>
+---
 
-[回 Qdrant 總覽](../README.md) · [範例 1 信用卡知識庫問答](../01_信用卡知識庫問答/README.md)
+| ⬅️ 上一步 | 🏠 回總覽 | 下一步 ➔ |
+| :--- | :---: | ---: |
+| ⬅️ [02 向量資料庫實作](../README.md) | [🏠 向量資料庫實作總覽](../README.md) | [範例 1 信用卡知識庫問答](../01_信用卡知識庫問答/README.md) ➔ |

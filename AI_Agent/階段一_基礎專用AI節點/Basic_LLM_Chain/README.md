@@ -1,99 +1,91 @@
-[AI 教學總覽](../../README.md) › [基礎 AI 節點總覽](../README.md) › **範例 1／6 · 基礎提示詞**
-
-# 基礎範例 1：Basic LLM Chain（基礎提示詞與文字生成）
-
-**檔案**　[工作流程](./Basic_LLM_Chain.json)
-
-### 📚 工作流程說明
-
-**Basic LLM Chain** 是進入 n8n AI 世界最純粹、最穩定的起點！
-
-不同於具備自主決策與工具調用循環的 AI Agent，**Basic LLM Chain 採用確定性的「單向處理鏈」**：接收輸入資料 ➔ 組合 Prompt 提示詞 ➔ 呼叫語言模型（LLM）➔ 輸出結果。適用於文字翻譯、格式潤飾、摘要生成、以及固定規則的內容產出。
-
-> 🤖 **模型註冊與串接指南（推薦資安合規主軸）**：
-> - NVIDIA NIM 微服務模型串接（免費取得 API Key，使用 `meta/llama-3.3-70b-instruct`）
-> - OpenRouter 多模型聚合平台（單一 Key 調用多種主流合規模型）
+📍 **目前位置**：[🏠 AI 教學總覽](../../README.md) › [01 基礎 AI 節點](../README.md) › **範例 1／6 · 基礎提示詞**<br>
+⬅️ **上一步**：[01 基礎 AI 節點](../README.md)
 
 ---
 
-### 🧭 工作流程架構
+# 基礎範例 1：翻譯顧客留言並擬定回覆（Basic LLM Chain）
 
-![基礎範例 1：Basic LLM Chain（基礎提示詞與文字生成）流程圖](./images/workflow-diagram.svg)
+**Basic LLM Chain** 是進入 n8n AI 世界最單純、最穩定的起點。本範例模擬一則海外顧客的英文留言，讓語言模型一次完成「翻譯、歸納需求、擬回覆草稿」三件事。
 
----
+和會自己決定要不要呼叫工具的 **AI 代理（AI Agent）** 不同，Basic LLM Chain 是固定的 **單向處理鏈**：接收輸入資料 ➔ 組合提示詞（Prompt） ➔ 呼叫 **大型語言模型（LLM）** ➔ 輸出結果。適合翻譯、潤飾、摘要這類規則固定的文字工作。
 
-### 預覽圖
+### 🎯 本範例功能
 
-![](./images/Basic_LLM_Chain.png)
-
----
-
-### 📋 節點詳細說明
-
-1. **📝 Sticky Note（便利貼）**
-   - **功能**：流程中的教學指引與重點標記。
-   - **內容**：說明 Basic LLM Chain 的基本概念與支援模型。
-
-2. **👆 執行工作流 (Manual Trigger)**
-   - **功能**：手動點擊「Execute Workflow」按鈕啟動工作流程。
-   - **用途**：適合開發測試與單次除錯。
-
-3. **🔄 模擬客戶留言 (Edit Fields / Set)**
-   - **功能**：模擬接收來自海外顧客的英文留言。
-   - **欄位設計**：
-     - `customer_name`: 顧客姓名（如 `"Sarah Jenkins"`）。
-     - `customer_feedback`: 顧客回饋文字（如詢問客製化訂製與海外運送限制）。
-
-4. **🔗 Basic LLM Chain（核心提示詞鏈）**
-   - **功能**：接收上游資料，透過表達式（Expression）動態注入 Prompt，並將文字傳送給語言模型。
-   - **提示詞設計**：
-     ```text
-     請閱讀以下來自顧客 {{ $json.customer_name }} 的留言：
-     "{{ $json.customer_feedback }}"
-
-     請輸出：
-     1. 繁體中文翻譯
-     2. 核心需求歸納（20 字以內）
-     3. 建議客服回覆草稿（繁體中文，親切專業語氣）
-     ```
-
-5. **🧠 NVIDIA NIM / OpenRouter (OpenAI Chat Model)**
-   - **功能**：提供大語言模型（LLM）的文字理解與生成大腦。
-   - **模型選擇**：`meta/llama-3.3-70b-instruct`。
+- ✅ **模擬顧客留言**：用 Edit Fields 節點準備一則英文留言，免串接外部服務
+- ✅ **動態提示詞**：在提示詞中用表達式（Expression）帶入 `$json.欄位名稱`
+- ✅ **一次產出三種結果**：繁體中文翻譯、20 字內需求歸納、客服回覆草稿
+- ✅ **相容 OpenAI 介面的模型**：可切換 NVIDIA NIM 或 OpenRouter 憑證
 
 ---
 
-### 🎯 學習重點
+## ⚙️ 使用前準備
 
-- **基礎 Chain 觀念**：理解單向 LLM 呼叫與自主 AI Agent 循環推理的本質差異。
-- **動態提示詞（Expression）**：掌握在 Prompt 中動態注入 `$json.欄位名稱` 的技巧。
-- **標準 OpenAI 相容介面**：學會透過 Base URL 連接 NVIDIA NIM 與 OpenRouter 企業推論服務。
+1. **建立模型憑證**：依照 [OpenRouter 設定指南](../../../openrouter/README.md) 或 [NVIDIA NIM 設定指南](../../../nvidia_nim/README.md) 建立憑證。
+2. **匯入工作流**：n8n 右上角 **⋯** ➔ **Import from File**，選擇 [`Basic_LLM_Chain.json`](./Basic_LLM_Chain.json)。
+3. **選擇憑證**：打開 `OpenAI Chat Model` 節點，選取自己的 NVIDIA NIM 或 OpenRouter 憑證。
+4. **測試**：按下 **Execute Workflow**，再點開 `Basic LLM Chain` 節點查看輸出的翻譯與回覆草稿。
 
----
-
-### 💡 實際應用場景
-
-- **跨境電商多語言客服留言即時翻譯**：將外語留言自動翻譯並擬定回覆草稿。
-- **社群貼文多平台轉寫**：將一篇產品介紹自動改寫為適合 FB、IG、Threads 的不同文案。
-- **行銷信件語氣潤飾**：將生硬的技術說明轉換為親切活潑的行銷文案。
+> 🔄 想換一則留言？直接修改「模擬客戶留言」節點的 `customer_feedback`，再執行一次。
 
 ---
 
-### ⚙️ 設定步驟
+## 🚀 工作流程架構
 
-1. **匯入流程**：將 `Basic_LLM_Chain.json` 複製並貼上至 n8n 畫布中。
-2. **配置憑證**：在 OpenAI Chat Model 節點中選取您的 NVIDIA NIM 或 OpenRouter 憑證。
-3. **執行測試**：點擊「Execute Workflow」或在 Manual Trigger 點擊測試。
-4. **檢視結果**：點擊 Basic LLM Chain 節點查看輸出的繁體中文翻譯與回覆草稿。
+![基礎範例 1：Basic LLM Chain 流程圖](./images/workflow-diagram.svg)
+
+### 節點說明
+
+#### 1. **執行工作流**（Manual Trigger）
+
+手動按下 **Execute Workflow** 啟動，適合開發測試與單次除錯。
+
+#### 2. **模擬客戶留言**（Edit Fields / Set）
+
+模擬收到海外顧客的英文留言：
+
+| 欄位 | 範例值 | 說明 |
+| :--- | :--- | :--- |
+| `customer_name` | `Sarah Jenkins` | 顧客姓名 |
+| `customer_feedback` | （英文留言） | 詢問客製化訂製與海外運送限制 |
+
+#### 3. **Basic LLM Chain**（核心提示詞鏈）
+
+接收上游資料，用表達式把欄位帶入提示詞，再交給語言模型：
+
+```text
+請閱讀以下來自顧客 {{ $json.customer_name }} 的留言：
+"{{ $json.customer_feedback }}"
+
+請輸出：
+1. 繁體中文翻譯
+2. 核心需求歸納（20 字以內）
+3. 建議客服回覆草稿（繁體中文，親切專業語氣）
+```
+
+#### 4. **OpenAI Chat Model**（NVIDIA NIM / OpenRouter）
+
+提供文字理解與生成能力，範例使用 `meta/llama-3.3-70b-instruct`。
+
+> 💡 畫布上的 **Sticky Note（便利貼）** 只是教學說明，不會影響執行結果。
 
 ---
 
-### 🤖 AI 賦能延伸實作（附 Prompt 提詞）
+## 📸 工作流程圖
+
+![Basic LLM Chain 工作流程畫面](./images/Basic_LLM_Chain.png)
+
+---
+
+## 🧠 學習重點
+
+- **提示詞鏈（Chain）觀念**：分清楚單向呼叫 LLM 與 AI 代理循環推理的差異
+- **動態提示詞**：在提示詞中注入 `$json.欄位名稱`，讓同一個流程處理不同資料
+- **OpenAI 相容介面**：透過基礎網址（Base URL）連接 NVIDIA NIM 與 OpenRouter
 
 <details>
-<summary>👉 點擊展開可直接複製給 AI 助理的 Prompt 提詞</summary>
+<summary>🤖 <strong>AI 賦能延伸實作（附提詞）</strong></summary>
 
-> 💡 **任務目標**：透過 AI 在現有工作流後方加入「多語系自動偵測與雙向轉換」功能。
+> 💡 **任務目標**：讓流程依指定語言自動翻譯，並產生符合當地文化的問候語。
 
 ```text
 請幫我在目前的「Basic LLM Chain」工作流程中進行擴充：
@@ -104,12 +96,16 @@
 ```
 </details>
 
-<details>
-<summary>相關設定與文件</summary>
+---
 
-- [NVIDIA NIM 微服務模型串接](../../../nvidia_nim/README.md)
-- [OpenRouter 多模型聚合平台](../../../openrouter/README.md)
+## 📥 相關檔案下載
 
-</details>
+- [🚀 下載完整工作流（JSON）](./Basic_LLM_Chain.json)
+- [🔑 OpenRouter 多模型聚合平台設定](../../../openrouter/README.md)
+- [🔑 NVIDIA NIM 微服務模型設定](../../../nvidia_nim/README.md)
 
-[基礎 AI 節點總覽](../README.md) · [範例 2 資料抽取](../Information_Extractor/README.md) →
+---
+
+| ⬅️ 上一步 | 🏠 回總覽 | 下一步 ➔ |
+| :--- | :---: | ---: |
+| ⬅️ [01 基礎 AI 節點](../README.md) | [🏠 基礎 AI 節點總覽](../README.md) | [範例 2 資料抽取](../Information_Extractor/README.md) ➔ |

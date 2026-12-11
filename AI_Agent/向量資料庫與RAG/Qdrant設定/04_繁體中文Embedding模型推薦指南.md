@@ -1,8 +1,13 @@
-[Qdrant Cloud 設定總覽](./README.md)
+📍 **目前位置**：[🏠 AI 教學總覽](../../README.md) › [02 向量資料庫實作](../README.md) › [Qdrant Cloud 設定總覽](./README.md) › **延伸閱讀 · 繁中嵌入模型推薦**<br>
+⬅️ **上一步**：[第三章 n8n 連線與憑證](./03_n8n連線與憑證設定.md)
 
-# 🧠 第四章：繁體中文 Embedding 模型推薦指南
+---
+
+# 🧠 延伸閱讀：繁體中文嵌入模型怎麼選
 
 在建立繁體中文 RAG 知識庫時，**選錯 Embedding Model，就算 LLM 再聰明也找不到對的資料**。本章整理適合繁體中文情境的免費雲端、本機離線與商用付費 Embedding 模型，幫助您依課堂或專案需求挑選最佳方案。
+
+> 📌 **本課程統一使用 3072 維**：所有範例與集合一律使用 `models/gemini-embedding-001`（`size: 3072`、`distance: Cosine`）。本篇介紹的其他模型維度不同，僅供課後自行專案參考；上課練習請勿更換。
 
 > 🎯 **本章學習目標**
 > - 理解為什麼**繁體中文**不能直接套用英文教學常見的預設 Embedding 模型
@@ -130,8 +135,9 @@ Embedding Model 的工作是把文字轉成代表語意的向量座標。如果�
 2. **避開英文專用模型**：如 `nomic-embed-text`、`mxbai-embed-large`、`all-minilm` 都不適合繁體中文知識庫。
 3. **更換模型務必重建 Collection 並重新匯入資料**：確保寫入、查詢與 Qdrant 的 `size` 完全一致。
 
-<details>
-<summary>相關設定與文件</summary>
+---
+
+## 🔗 相關設定與文件
 
 - [Google AI Studio](https://aistudio.google.com/)
 - [Gemini 與 Gmail 憑證設定](../../../雲端資料庫整合/Gemini與Gmail憑證/README.md)
@@ -139,6 +145,8 @@ Embedding Model 的工作是把文字轉成代表語意的向量座標。如果�
 - [Ollama 安裝指南](../../../ollama安裝/README.md)
 - [Qdrant 範例 3 餐廳菜單智慧推薦](../06_餐廳菜單智慧推薦/README.md)
 
-</details>
+---
 
-← [🔐 第三章：n8n 連線與憑證設定](./03_n8n連線與憑證設定.md) · [Qdrant 設定總覽](./README.md) · [範例 1 信用卡知識庫問答](../01_信用卡知識庫問答/README.md) →
+| ⬅️ 上一步 | 🏠 回總覽 | 下一步 ➔ |
+| :--- | :---: | ---: |
+| ⬅️ [第三章 n8n 連線與憑證](./03_n8n連線與憑證設定.md) | [🏠 Qdrant 設定總覽](./README.md) | [範例 1 信用卡知識庫問答](../01_信用卡知識庫問答/README.md) ➔ |

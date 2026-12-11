@@ -1,139 +1,106 @@
-[AI 教學總覽](../../README.md) › [基礎 AI 節點總覽](../README.md) › **範例 3／6 · 情緒分流**
-
-# 基礎範例 3：Sentiment Analysis（AI 語意情緒分流與客訴預警）
-
-**檔案**　[工作流程](./Sentiment_Analysis.json)
-
-## 📚 工作流程說明
-
-在客戶關係管理（CRM）與自動化客服中，即時辨識使用者的情緒傾向至關重要！
-
-**Sentiment Analysis（情緒分析）** 節點是 n8n 的專用 AI 節點之一。它結合了大語言模型（LLM）的深度語意理解能力，但最特別的是：**它本身就是一個「AI 語意路由器（Semantic Router）」！**
-
-### 💡 核心觀念：為什麼不需要額外串接 IF 節點？
-過去做情緒分析時，我們常誤以為必須先拿到 `sentiment: "negative"` 文字，再接一個 `IF` 節點來判斷。然而在 n8n 中，**Sentiment Analysis 節點原生就提供 3 個輸出端口（Output Ports）**：
-- 🟢 **Output 0 (Positive)**：正面讚揚分支
-- ⚪ **Output 1 (Neutral)**：中立平穩分支
-- 🔴 **Output 2 (Negative)**：負面客訴分支
-
-AI 會根據語意分析結果，**自動將資料導向對應的輸出通道**，完全不需手動撰寫條件判斷式！
-
-> 🤖 **模型註冊與串接指南（推薦資安合規主軸）**：
-> - NVIDIA NIM 微服務模型串接（推薦 `meta/llama-3.3-70b-instruct`）
-> - OpenRouter 多模型聚合平台（推薦 `meta-llama/llama-3.3-70b-instruct`）
+📍 **目前位置**：[🏠 AI 教學總覽](../../README.md) › [01 基礎 AI 節點](../README.md) › **範例 3／6 · 情緒分流**<br>
+⬅️ **上一步**：[範例 2 資料抽取](../Information_Extractor/README.md)
 
 ---
 
-## 🧭 工作流程架構
+# 基礎範例 3：依顧客情緒自動分流客訴（Sentiment Analysis）
 
-![基礎範例 3：Sentiment Analysis（AI 語意情緒分流與客訴預警）流程圖](./images/workflow-diagram.svg)
+客服最怕的是負面留言沒人看見，等到在網路上爆開才處理。**Sentiment Analysis** 節點用語言模型判讀留言的情緒，再 **直接把資料送到對應的分支**：正面、中立、負面各走各的路。
 
----
+它本身就是一個 **語意路由器（Semantic Router）**，不用另外接 IF 節點判斷 `sentiment` 的值。
 
-## 預覽圖
+### 🎯 本範例功能
 
-![](./images/Sentiment_Analysis.png)
-
----
-
-## 📋 節點詳細說明
-
-1. **📝 Sticky Note（便利貼）**
-   - 標記教學重點與原生三路輸出分流機制。
-
-2. **🔄 模擬顧客評論與客訴 (Edit Fields)**
-   - 包含顧客姓名 `customer_name`、訂單編號 `order_id` 與一段表達延誤未到貨且客服失聯的強烈不滿文字 `review_text`。
-
-3. **😊 Sentiment Analysis（情緒分析與語意路由核心）**
-   - **Text to Analyze**：傳入自然語言文字 `{{ $json.review_text }}`。
-   - **三路原生輸出（Outputs）**：
-     - `Positive`（第 1 個輸出端）：導向好評獎勵流程。
-     - `Neutral`（第 2 個輸出端）：導向常規存檔流程。
-     - `Negative`（第 3 個輸出端）：導向負面客訴緊急警報流程。
-   - **輸出屬性（Output JSON）**：
-     - 自動在資料中附加 `sentiment`（情緒類別）與 `confidence_score`（信心指數，0~1）。
-
-4. **🧠 OpenAI Chat Model（連接 NVIDIA NIM / OpenRouter）**
-   - 建議設定 `temperature: 0`，以保持情緒判定的確定性與一致性。
-
-5. **💖 / 📝 / 🚨 三大處置分支節點**
-   - **好評感謝分支 (Positive)**：自動生成感謝詞並發送回購禮券。
-   - **常規日誌分支 (Neutral)**：寫入常規記錄，供日後客服參考。
-   - **緊急警報分支 (Negative)**：提取訂單編號、顧客姓名、負面評論原文與信心指數，即時發送警報給主管介入處理。
+- ✅ **模擬客訴留言**：一則訂單延誤、客服失聯的強烈不滿留言
+- ✅ **原生三路輸出**：Positive／Neutral／Negative 三個輸出端，自動分流
+- ✅ **附帶信心分數**：輸出自動加上 `sentiment` 與 `confidence_score`（0～1）
+- ✅ **三種處置分支**：好評送禮券、中立存檔、負面即時通報主管
 
 ---
 
-## ⚙️ 節點設定指南與參數詳解
+## ⚙️ 使用前準備
 
-在 n8n 中配置 `Sentiment Analysis` 節點時，請掌握以下設定要點：
-
-### 1. 必填參數：Text to Analyze（待分析文字）
-- **欄位作用**：指定要讓 AI 分析情緒的文字內容。
-- **設定方式**：切換為 **`Expression`（表達式）** 模式，填入：
-  ```text
-  {{ $json.review_text }}
-  ```
-- ⚠️ **注意事項**：此欄位為必填項（有紅色驚嘆號），未填寫時無法執行。
-
-### 2. 底部模型插槽：Model *（語言模型）
-- 節點底部標有紅星的 `Model *` 插槽為**必接插槽**。
-- 必須從畫布下方拉線連接一個語言模型節點（如 `OpenAI Chat Model`、`NVIDIA NIM` 或 `Ollama Chat Model`）。
-
-### 3. Options 進階選項（點擊 Add Option）
-- **Sentiment Property**：自訂輸出情緒名稱的欄位（預設為 `sentiment`）。
-- **Score Property**：自訂信心評分的欄位（預設為 `confidence_score`）。
-- **自訂情緒分類（Custom Sentiments）**：若業務需要，可自訂輸出端口（例如增加 `Toxic`、`Urgent` 等多種標籤）。
+1. **建立模型憑證**：依照 [OpenRouter 設定指南](../../../openrouter/README.md) 或 [NVIDIA NIM 設定指南](../../../nvidia_nim/README.md) 建立憑證。
+2. **匯入工作流**：n8n 右上角 **⋯** ➔ **Import from File**，選擇 [`Sentiment_Analysis.json`](./Sentiment_Analysis.json)。
+3. **選擇憑證**：打開 `OpenAI Chat Model` 節點，選取自己的憑證。
+4. **測試**：按下 **Execute Workflow**，確認資料從 `Negative`（第 3 個輸出端）流出，並觸發「🚨 發送緊急主管客訴警報」。
+5. **換一則留言**：把 `review_text` 改成稱讚的內容再執行一次，比對亮起的路徑。
 
 ---
 
-## 🛠️ 常見錯誤排除（Troubleshooting）
+## 🚀 工作流程架構
 
-### ❓ 為什麼執行時出現 `Issues: - Parameter "Text to Analyze" is required.`？
+![基礎範例 3：Sentiment Analysis 流程圖](./images/workflow-diagram.svg)
 
-表示 `Text to Analyze` 欄位目前為空白。請依照以下步驟操作：
+> 💡 **為什麼不需要 IF 節點？** Sentiment Analysis 原生就有 3 個輸出端：🟢 `Positive`（第 1 個）、⚪ `Neutral`（第 2 個）、🔴 `Negative`（第 3 個）。AI 判讀後會自動把資料送往對應的輸出端，下游直接拉線即可。
 
-1. **先點擊左側「Execute previous nodes」**：
-   - 讓前置的「模擬顧客評論」節點先執行，左側 INPUT 面板就會載入 `review_text` 欄位資料。
-2. **切換為 Expression 模式填入變數**：
-   - 將 `Text to Analyze` 切換為 **`Expression`** 模式，填入 `={{ $json.review_text }}`（或直接用滑鼠從左側面板將 `review_text` 拖曳進輸入框）。
-3. **確認底部 Model* 已連線**：
-   - 確認底部紅星插槽已連線至語言模型節點。
-4. **點擊「Execute step」**：
-   - 執行成功後，資料會自動從對應的輸出端口（如 Negative）流出！
+### 節點說明
 
----
+#### 1. **模擬顧客評論與客訴**（Edit Fields / Set）
 
-## 🎯 學習重點
+| 欄位 | 說明 |
+| :--- | :--- |
+| `customer_name` | 顧客姓名 |
+| `order_id` | 訂單編號 |
+| `review_text` | 評論原文（訂單延誤、客服失聯的不滿留言） |
 
-- **AI 語意路由概念**：掌握多分支輸出（Multi-Output Ports）架構，擺脫傳統繁瑣的 IF 條件串接。
-- **即時公關危機攔截**：負面客訴在第一時間經由 Negative 輸出端自動分流，達成秒級警報。
-- **全自動化顧客分群經營**：正面好評即時觸發獎勵機制，提升顧客黏著度與回購率。
+#### 2. **Sentiment Analysis**（情緒分析與語意路由）
 
----
+- **Text to Analyze**：切換為 **Expression** 模式，填入 `{{ $json.review_text }}`（必填）
+- **Model**：節點底部紅星的 `Model *` 插槽必須連接語言模型
+- **輸出**：自動附加 `sentiment`（情緒類別）與 `confidence_score`（信心分數）
 
-### 💡 實際應用場景
+#### 3. **OpenAI Chat Model**（NVIDIA NIM / OpenRouter）
 
-- **電商平台商品評論**：5 星好評自動引導至社群分享，1~2 星差評立即通報售後客服團隊。
-- **客服 Helpdesk 郵件進線分流**：負面情緒信件優先派工（High Priority Queue）。
-- **社群媒體輿情監控**：即時分析粉專留言，過濾公關危機事件。
+建議 `temperature` 設為 `0`，讓情緒判定結果穩定一致。
 
----
+#### 4. **三種處置分支**
 
-### ⚙️ 設定步驟
-
-1. **匯入流程**：將 `Sentiment_Analysis.json` 複製並貼上至 n8n 編輯器中。
-2. **綁定憑證**：在 OpenAI Chat Model 節點中選取您的 NVIDIA NIM 或 OpenRouter 憑證。
-3. **執行測試**：點擊「Execute Workflow」或在 Manual Trigger 點擊測試。
-4. **檢視結果**：觀察資料是否自動從 `Negative`（第 3 個輸出端）流出，並成功觸發「🚨 發送緊急主管客訴警報」。
-
----
-
-## 🤖 AI 賦能延伸實作（附 Prompt 提詞）
+| 輸出端 | 分支 | 處理方式 |
+| :--- | :--- | :--- |
+| 🟢 `Positive` | 💖 好評感謝 | 產生感謝詞並發送回購禮券 |
+| ⚪ `Neutral` | 📝 常規日誌 | 寫入紀錄，供日後客服參考 |
+| 🔴 `Negative` | 🚨 緊急警報 | 帶出訂單編號、姓名、原文與信心分數，通報主管介入 |
 
 <details>
-<summary>👉 點擊展開可直接複製給 AI 助理的 Prompt 提詞</summary>
+<summary>⚙️ <strong>Options 進階選項（Add Option）</strong></summary>
 
-> 💡 **任務目標**：透過 AI 助理在 Sentiment Analysis 後方自動串接 Telegram 警報與 Google Sheets 資料表記錄。
+| 選項 | 說明 |
+| :--- | :--- |
+| **Sentiment Property** | 自訂情緒欄位名稱（預設 `sentiment`） |
+| **Score Property** | 自訂信心分數欄位名稱（預設 `confidence_score`） |
+| **Custom Sentiments** | 自訂情緒類別與輸出端，例如增加 `Toxic`、`Urgent` |
+
+</details>
+
+---
+
+## 🛠️ 常見問題排錯
+
+| 錯誤訊息／狀況 | 原因 | 解決方式 |
+| :--- | :--- | :--- |
+| `Parameter "Text to Analyze" is required.` | 待分析文字欄位是空的 | 先按左側 **Execute previous nodes** 載入資料，再切換為 **Expression** 填入 `={{ $json.review_text }}`（或從左側拖曳 `review_text`） |
+| 節點無法執行、顯示紅色警示 | 底部 `Model *` 沒接語言模型 | 從節點底部拉線連接 `OpenAI Chat Model` |
+| 只有一個分支有資料 | 這是正常行為 | 每筆資料只會從判定結果對應的輸出端流出 |
+
+---
+
+## 📸 工作流程圖
+
+![Sentiment Analysis 工作流程畫面](./images/Sentiment_Analysis.png)
+
+---
+
+## 🧠 學習重點
+
+- **AI 語意路由**：用多個輸出端（Output Ports）分流，取代繁瑣的 IF 條件串接
+- **即時客訴攔截**：負面留言第一時間走 Negative 分支，立即通報
+- **顧客分群經營**：正面好評即時觸發獎勵，提升回購率
+
+<details>
+<summary>🤖 <strong>AI 賦能延伸實作（附提詞）</strong></summary>
+
+> 💡 **任務目標**：在三個分支後方串接 Telegram 警報與 Google Sheets 紀錄。
 
 ```text
 請幫我擴充目前的「Sentiment Analysis」情緒分流工作流程：
@@ -147,12 +114,17 @@ AI 會根據語意分析結果，**自動將資料導向對應的輸出通道**�
 ```
 </details>
 
-<details>
-<summary>相關設定與文件</summary>
+---
 
-- [NVIDIA NIM 微服務模型串接](../../../nvidia_nim/README.md)
-- [OpenRouter 多模型聚合平台](../../../openrouter/README.md)
+## 📥 相關檔案下載
 
-</details>
+- [🚀 下載完整工作流（JSON）](./Sentiment_Analysis.json)
+- [🔑 OpenRouter 多模型聚合平台設定](../../../openrouter/README.md)
+- [🔑 NVIDIA NIM 微服務模型設定](../../../nvidia_nim/README.md)
+- [🔎 延伸練習：情緒分流＋Qdrant 保固條文檢索](./RAG整合版.md)
 
-← [範例 2：Information Extractor](../Information_Extractor/README.md) · [基礎 AI 節點總覽](../README.md) · [範例 4 意圖分類](../Text_Classifier/README.md) →
+---
+
+| ⬅️ 上一步 | 🏠 回總覽 | 下一步 ➔ |
+| :--- | :---: | ---: |
+| ⬅️ [範例 2 資料抽取](../Information_Extractor/README.md) | [🏠 基礎 AI 節點總覽](../README.md) | [範例 4 意圖分類](../Text_Classifier/README.md) ➔ |

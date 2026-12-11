@@ -1,19 +1,20 @@
-[AI 教學總覽](../../README.md) › [Qdrant 總覽](../README.md) › **範例 3／4 · 餐廳菜單智慧推薦**
+📍 **目前位置**：[🏠 AI 教學總覽](../../README.md) › [02 向量資料庫實作](../README.md) › **範例 3／4 · 餐廳菜單智慧推薦**<br>
+⬅️ **上一步**：[範例 2 公司員工手冊問答](../05_公司員工手冊問答機器人/README.md)
 
-# Qdrant 範例 3：餐廳菜單智慧推薦
+---
 
-**檔案**　[工作流程](./餐廳菜單智慧推薦.json) · [菜單資料](./巷弄食堂菜單.csv)
+# Qdrant 範例 3：依飲食條件推薦餐廳菜色
 
-客人走進餐廳最常說的是：「有什麼推薦？」「我不吃辣」「我吃素」「我對花生過敏」「兩個人預算 500」。本範例把「巷弄食堂」的 40 道菜放進 **Qdrant Cloud**，每道菜都帶有分類、價格、辣度、素食、過敏原等**標籤（Metadata / Payload）**，做出一個懂得看菜單的點餐小幫手。
+客人走進餐廳最常說的是：「有什麼推薦？」「我不吃辣」「我吃素」「我對花生過敏」「兩個人預算 500」。本範例把「巷弄食堂」的 40 道菜放進 **向量資料庫（Qdrant）**，每道菜都帶有分類、價格、辣度、素食、過敏原等 **中繼資料（Metadata）**，做出一個懂得看菜單的點餐小幫手。
 
-本範例將表格資料（CSV）的每一列存成一筆向量，並用 Qdrant 的附加資料過濾（Payload Filter）按飲食條件搜尋。
+表格資料（CSV）的每一列會存成一筆向量，再用 Qdrant 的 **附加資料過濾（Payload Filter）** 依飲食條件搜尋。
 
 ### 🎯 本範例功能
 
 - ✅ **CSV 一鍵上架**：上傳菜單 CSV，每道菜自動變成一筆向量
-- ✅ **Metadata 標籤**：分類、價格、辣度、素食、過敏原跟著每道菜存進 Qdrant Payload
+- ✅ **中繼資料標籤**：分類、價格、辣度、素食、過敏原跟著每道菜存進 Qdrant 的 `payload`
 - ✅ **語意推薦**：「天氣好冷想吃熱的」也能找到鍋物和湯品
-- ✅ **Payload Filter**：素食專用工具只會搜尋 `metadata.素食 = "是"` 的菜
+- ✅ **附加資料過濾**：素食專用工具只會搜尋 `metadata.素食 = "是"` 的菜
 - ✅ **預算計算**：AI 幫客人算總金額，不超過預算
 - ✅ **過敏提醒**：排除含過敏原的菜色
 
@@ -21,8 +22,8 @@
 
 ## ⚙️ 使用前準備
 
-1. **設定憑證**。在 n8n 建立 Qdrant 與 Google Gemini 憑證。
-2. **建立 `menu` Collection 與 Payload Index（必做！）**：
+1. **設定憑證**：在 n8n 建立 [Qdrant 憑證](../Qdrant設定/03_n8n連線與憑證設定.md) 與 [Google Gemini 憑證](../../../雲端資料庫整合/Gemini與Gmail憑證/README.md#-google-gemini-憑證)。
+2. **建立 `menu` 集合與附加資料索引（Payload Index，必做）**：
    在 Qdrant Cloud Cluster 頁面右側點選 **Manage Collections** ➔ 左側 **Console**（或本機 Dashboard 的 **Console**）執行以下指令（`size: 3072` 對應 `models/gemini-embedding-001`）：
    ```http
    PUT collections/menu
@@ -40,26 +41,15 @@
    }
    ```
    > ⚠️ **Qdrant Cloud 預設啟用 Strict Mode**：一定要建立 `metadata.素食` 的 `keyword` Payload Index，否則使用 `search_vegetarian_menu` 過濾查詢時會報錯 `Index required but not found`。
-3. **匯入工作流**：匯入 `餐廳菜單智慧推薦.json`，Qdrant 節點選 **Qdrant** 憑證，Gemini 相關節點選 **Google Gemini** 憑證。
-4. **菜單上架**：點兩下「上傳菜單 CSV」➔ **Test step**，上傳 `巷弄食堂菜單.csv`。到 Cluster Dashboard 左側 **Collections** ➔ `menu`，應該可以看到 **40 筆**（Points）。
-5. **開始點餐**：按 **Open chat**，試試：
-
-| 客人說 | 預期 |
-| :--- | :--- |
-| 我不吃辣，想吃素，預算 250 有什麼推薦？ | 使用 `search_vegetarian_menu`；推薦辣度 0 的素食，例如番茄蔬菜燉飯、炸豆腐、玉米濃湯，總價 ≤ 250 |
-| 我吃全素，有什麼主食？ | 排除番茄燉飯、青醬義大利麵（蛋奶素），推薦蔬食咖哩飯、三杯杏鮑菇飯、素食麻婆豆腐飯 |
-| 天氣好冷，想吃熱呼呼的 | 語意搜尋找到麻油雞腿麵線、鍋物、湯品 |
-| 我超愛吃辣，越辣越好 | 推薦辣度 3：川味紅油抄手、麻婆豆腐飯、麻辣鴨血豆腐鍋、口水雞 |
-| 我對花生過敏，想吃點心和甜點 | 排除川味口水雞、花生湯圓，並提醒告知店員 |
-| 兩個大人一個小孩，預算 600，幫我配一餐 | 主食 + 小菜 + 湯，計算總金額 |
-
-> 🔬 **小實驗**：把 System Message 中「吃素時一定要用 search_vegetarian_menu」刪掉，再問「我吃素」，觀察 AI 是否推薦到葷食，體會 Metadata Filter 的價值。
+3. **匯入工作流**：n8n 右上角 **⋯** ➔ **Import from File**，選擇 [`餐廳菜單智慧推薦.json`](./餐廳菜單智慧推薦.json)，Qdrant 節點選 **Qdrant** 憑證，Gemini 相關節點選 **Google Gemini** 憑證。
+4. **菜單上架**：點兩下「上傳菜單 CSV」➔ **Test step**，上傳 [`巷弄食堂菜單.csv`](./巷弄食堂菜單.csv)。到 Cluster Dashboard 左側 **Collections** ➔ `menu`，應該看到 **40 筆** 資料點（Points）。
+5. **開始點餐**：按 **Open chat**，用下方測試題庫點餐。
 
 ---
 
 ## 📄 菜單資料
 
-`巷弄食堂菜單.csv`：40 道菜，欄位如下：
+[`巷弄食堂菜單.csv`](./巷弄食堂菜單.csv)：40 道菜，欄位如下：
 
 | 欄位 | 範例 | 說明 |
 | :--- | :--- | :--- |
@@ -74,7 +64,7 @@
 
 ---
 
-## 🏷️ Metadata 與 Payload Filter
+## 🏷️ 中繼資料（Metadata）與附加資料過濾（Payload Filter）
 
 每道菜透過 n8n 的 Default Data Loader 存進 Qdrant 時，結構如下（Metadata 會自動包在 `payload.metadata` 裡面）：
 
@@ -94,9 +84,9 @@
 | 搜尋方式 | 運作 | 適合 |
 | :--- | :--- | :--- |
 | **語意搜尋** | 比對「意思」有多接近 | 「想吃熱的」「下飯的」「清爽的」 |
-| **Payload Filter** | 先用 `metadata.<欄位>` **精確**篩選，再做語意搜尋 | 「一定要素食」這種不能出錯的條件 |
+| **附加資料過濾** | 先用 `metadata.<欄位>` **精確**篩選，再做語意搜尋 | 「一定要素食」這種不能出錯的條件 |
 
-> 💡 為什麼素食要用 Filter？只靠語意搜尋，「素食」可能會找到「麻婆豆腐飯」（有豆腐，看起來很素），但它其實有豬絞肉。用 `metadata.素食 = "是"` 先過濾，就保證不會推薦到葷食。且因為欄位在 `payload.metadata` 下，Qdrant 的過濾鍵名必須寫成 **`metadata.素食`**。
+> 💡 **為什麼素食要用過濾？** 只靠語意搜尋，「素食」可能會找到「麻婆豆腐飯」（有豆腐，看起來很素），但它其實有豬絞肉。用 `metadata.素食 = "是"` 先過濾，就保證不會推薦到葷食。且因為欄位在 `payload.metadata` 下，Qdrant 的過濾鍵名必須寫成 **`metadata.素食`**。
 
 ---
 
@@ -106,20 +96,25 @@
 
 ### 節點說明
 
-#### 流程 A：菜單上架
+**🅰️ 流程 A：菜單上架**
 
-**1. 上傳菜單 CSV**（n8n Form Trigger）：接受 `.csv`
+#### 1. **上傳菜單 CSV**（n8n Form Trigger）
 
-**2. 解析 CSV**（Extract from File：Extract From CSV）
+接受 `.csv` 檔案。
+
+#### 2. **解析 CSV**（Extract from File：Extract From CSV）
+
 - **Input Binary Field**：`={{ Object.keys($binary)[0] }}`（自動抓上傳檔案的欄位名稱）
 - 輸出 40 筆資料，每筆是一道菜
 
-**3. 寫入 Qdrant**（Qdrant Vector Store：Insert Documents）
+#### 3. **寫入 Qdrant**（Qdrant Vector Store：Insert Documents）
+
 - Qdrant Collection：`menu`
 - **Options ➔ Collection Config**：設定 `size: 3072`、`distance: "Cosine"`（安全網）
 - 💡 重新上架菜單前，請先到 Qdrant Console 執行 `POST collections/menu/points/delete`（Body：`{"filter": {}}`）清空舊菜單，再重新上傳 CSV。
 
-**4. 每道菜一筆文件**（Default Data Loader）
+#### 4. **每道菜一筆文件**（Default Data Loader）
+
 - **Type of Data**：JSON
 - **Mode**：Load Specific Data
 - **Data**：把欄位組成一段文字（這段文字會被轉成向量）
@@ -135,23 +130,30 @@
 - **Options ➔ Metadata**：`編號`、`菜名`、`類別`、`價格`、`辣度`、`素食`、`過敏原`（CSV 的欄位名稱直接當成 Metadata 名稱）
 - 每道菜不到 200 字，不需要額外切塊，一道菜剛好一筆向量
 
-**5. Gemini Embeddings（寫入）**：`models/gemini-embedding-001`（免費額度可用，原生輸出 3072 維）
+#### 5. **Gemini Embeddings**（寫入用嵌入模型）
 
-#### 流程 B：點餐推薦
+`models/gemini-embedding-001`（免費額度可用，原生輸出 3072 維）
 
-**6. 點餐推薦小幫手**（AI Agent）
-System Message 重點：
+**🅱️ 流程 B：點餐推薦**
+
+#### 6. **點餐推薦小幫手**（AI Agent）
+
+系統提示詞（System Message）重點：
 - 客人提到吃素時**一定要用 `search_vegetarian_menu`**
 - 不吃辣 ➔ 只推薦辣度 0；全素 ➔ 排除「蛋奶素」；過敏 ➔ 排除含該過敏原的菜並提醒告知店員
 - 有預算時計算總金額，不可超過
 - 推薦 2～4 道，每道寫菜名、價格、推薦理由
 
-**7. Google Gemini Chat Model**：Temperature `0.5`（推薦語可以活潑一點）
+#### 7. **Google Gemini Chat Model**
 
-**8. search_menu**（Qdrant Vector Store：Retrieve Documents (As Tool)）
+Temperature `0.5`（推薦語可以活潑一點）
+
+#### 8. **search_menu**（Qdrant Vector Store：Retrieve Documents (As Tool)）
+
 - Qdrant Collection：`menu`，Limit：`8`
 
-**9. search_vegetarian_menu**（Qdrant Vector Store：Retrieve Documents (As Tool)）
+#### 9. **search_vegetarian_menu**（Qdrant Vector Store：Retrieve Documents (As Tool)）
+
 - Qdrant Collection：`menu`，Limit：`8`
 - **Options ➔ Search Filter JSON**：
   ```json
@@ -169,13 +171,30 @@ System Message 重點：
 
 ---
 
-<details>
-<summary>相關設定與文件</summary>
+## 🧪 測試題庫
 
-- [Qdrant Cloud 設定指南](../Qdrant設定/README.md)
-- [Gemini 與 Gmail 憑證設定](../../../雲端資料庫整合/Gemini與Gmail憑證/README.md)
-- [Qdrant Docker 安裝指南](../Qdrant_Docker設定/README.md)
+| 客人說 | 預期結果 |
+| :--- | :--- |
+| 我不吃辣，想吃素，預算 250 有什麼推薦？ | 使用 `search_vegetarian_menu`；推薦辣度 0 的素食，例如番茄蔬菜燉飯、炸豆腐、玉米濃湯，總價 ≤ 250 |
+| 我吃全素，有什麼主食？ | 排除番茄燉飯、青醬義大利麵（蛋奶素），推薦蔬食咖哩飯、三杯杏鮑菇飯、素食麻婆豆腐飯 |
+| 天氣好冷，想吃熱呼呼的 | 語意搜尋找到麻油雞腿麵線、鍋物、湯品 |
+| 我超愛吃辣，越辣越好 | 推薦辣度 3：川味紅油抄手、麻婆豆腐飯、麻辣鴨血豆腐鍋、口水雞 |
+| 我對花生過敏，想吃點心和甜點 | 排除川味口水雞、花生湯圓，並提醒告知店員 |
+| 兩個大人一個小孩，預算 600，幫我配一餐 | 主食 + 小菜 + 湯，計算總金額 |
 
-</details>
+> 🔬 **小實驗**：把系統提示詞中「吃素時一定要用 search_vegetarian_menu」刪掉，再問「我吃素」，觀察 AI 是否推薦到葷食，體會附加資料過濾的價值。
 
-← [範例 2 公司員工手冊問答機器人](../05_公司員工手冊問答機器人/README.md) · [Qdrant 實作總覽](../README.md) · [範例 4 維修中心客服信自動回覆](../07_維修中心客服信自動回覆/README.md) →
+---
+
+## 📥 相關檔案下載
+
+- [🚀 下載完整工作流（JSON）](./餐廳菜單智慧推薦.json)
+- [📄 巷弄食堂菜單（CSV）](./巷弄食堂菜單.csv)
+- [🔷 Qdrant Cloud 設定指南](../Qdrant設定/README.md)／[🐳 Qdrant Docker 安裝指南](../Qdrant_Docker設定/README.md)
+- [🔑 Gemini 與 Gmail 憑證設定](../../../雲端資料庫整合/Gemini與Gmail憑證/README.md)
+
+---
+
+| ⬅️ 上一步 | 🏠 回總覽 | 下一步 ➔ |
+| :--- | :---: | ---: |
+| ⬅️ [範例 2 公司員工手冊問答](../05_公司員工手冊問答機器人/README.md) | [🏠 向量資料庫實作總覽](../README.md) | [範例 4 維修中心客服信](../07_維修中心客服信自動回覆/README.md) ➔ |

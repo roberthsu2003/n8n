@@ -1,62 +1,84 @@
-[Qdrant 總覽](../../向量資料庫與RAG/README.md)
-
-# Qdrant 延伸練習：員工手冊檢索與雙語回答
-
-**檔案**　[員工手冊](../../向量資料庫與RAG/05_公司員工手冊問答機器人/星橋數位員工手冊.md) · [工作流程](./Basic_LLM_Chain_RAG.json)
-
-在 基礎版 Basic LLM Chain 中，我們直接將單筆顧客留言塞進 **提示詞（Prompt）** 進行翻譯與回覆。但在實務上，員工或顧客常問公司內部規定（例如「年假有幾天？」「加班誤餐費怎麼報？」），這些答案藏在數千字的手冊裡，無法每次整份貼進提示詞。
-
-本範例示範如何**不依賴 AI 代理（AI Agent）**，只用最基礎的 **Basic LLM Chain** 搭配 **向量資料庫（Qdrant）** 手動拼出標準 **檢索增強生成（RAG）** 管線，幫助您徹底看懂底層的運作流程。
-
-![範例 1（RAG 整合版）：Basic LLM Chain ＋ Qdrant 員工手冊檢索](./images/Basic_LLM_Chain_RAG.svg)
+📍 **目前位置**：[🏠 AI 教學總覽](../../README.md) › [01 基礎 AI 節點](../README.md) › **Qdrant 延伸 1／5 · 員工手冊檢索**<br>
+⬅️ **上一步**：[範例 1 基礎提示詞](./README.md)
 
 ---
 
-## 📦 一、前置資料與共用知識庫準備
+# Qdrant 延伸 1：檢索員工手冊並以雙語回答（Basic LLM Chain）
 
-本工作流直接共用 **`handbook`** 集合（與進階實戰的「公司員工手冊問答機器人」同一份資料，**建好一次即可共用**）：
+基礎範例 1 直接把單筆留言放進提示詞。但員工常問的是公司規定（「年假有幾天？」「加班誤餐費怎麼報？」），答案藏在幾千字的手冊裡，不可能每次整份貼進提示詞。
 
-1. 完成 **向量資料庫（Qdrant）** 連線設定並建立 `handbook` 集合（`size: 3072`、`distance: "Cosine"`）：👉 Qdrant Cloud 設定指南（或 Qdrant Docker 地端指南）。
-2. 前往 Qdrant 範例 2：公司員工手冊問答機器人，執行流程 A 的上傳表單，將 `星橋數位員工手冊.md` 寫入 `handbook` 集合。
-3. 準備兩組免費 API 憑證：
-   - **OpenRouter API 憑證**（聊天生成）：參考 OpenRouter 設定指南，預設使用免費模型 `meta-llama/llama-3.3-70b-instruct:free`。
-   - **Google Gemini 憑證**（向量嵌入）：參考 Gemini 與 Gmail 憑證設定，用於 `models/gemini-embedding-001`。
+本範例 **不使用 AI 代理（AI Agent）**，只用最基礎的 **Basic LLM Chain** 搭配 **向量資料庫（Qdrant）**，一步一步拼出 **檢索增強生成（RAG）** 流程，讓你看懂底層怎麼運作。
 
----
+### 🎯 本範例功能
 
-## 🧩 三、節點詳細解析（手動拆解 RAG 原理）
-
-| 順序 | 節點名稱 | 節點類型與模式 | 核心作用 |
-| :---: | :--- | :--- | :--- |
-| 1 | **執行工作流 (Manual Trigger)** | `Manual Trigger` | 手動點擊執行測試 |
-| 2 | **模擬員工提問** | `Edit Fields (Set)` | 設定 `employee_name` 與 `employee_question` |
-| 3 | **從 Qdrant 檢索員工手冊** | `Qdrant Vector Store`（`Get Many` / `load`） | 透過 `Embeddings Google Gemini` 將問題轉為 3072 維向量，從 `handbook` 撈回最相似的 **5 個段落（`topK: 5`）** |
-| 4 | **合併檢索段落** | `Code`（`Run Once for All Items`） | **關鍵防雷節點！** 將 Qdrant 回傳的 5 筆資料合併成單一字串 `retrieved_context`，讓下游只呼叫 1 次語言模型 |
-| 5 | **Basic LLM Chain** | `Basic LLM Chain` | 將「員工提問 ＋ 檢索段落」注入提示詞，要求輸出繁體中文解答、引用章節與英文簡述 |
-| 6 | **OpenRouter 免費模型** | `OpenAI Chat Model` | 設定 `Base URL: https://openrouter.ai/api/v1`，調用 `meta-llama/llama-3.3-70b-instruct:free`（`temperature: 0.2`） |
-
-> 💡 **為什麼一定要加「合併檢索段落 (Code)」節點？**  
-> 在 n8n 中，`Qdrant Vector Store` 在 `Get Many`（`load`）模式下回傳 5 筆相關段落時，會輸出 **5 個獨立項目（5 Items）**。如果直接連到 `Basic LLM Chain`，n8n 會針對每個項目各執行一次模型（等於重複問 AI 5 次、消耗 5 倍額度，還只看到單一段落！）。透過 Code 節點先整批合併成 1 個項目，就能一次把 5 段背景知識完整交給 AI 綜合回答。
+- ✅ **共用 `handbook` 集合**：和 Qdrant 範例 2 同一份員工手冊，建好一次即可共用
+- ✅ **手動拆解 RAG**：檢索 ➔ 合併段落 ➔ 注入提示詞 ➔ 產生回答，每一步都看得到
+- ✅ **只呼叫一次模型**：用 Code 節點把 5 個段落合併，避免重複問 AI 5 次
+- ✅ **雙語回答**：輸出繁體中文解答、引用章節與英文簡述
 
 ---
 
-## 🧪 四、測試題庫（可直接修改「模擬員工提問」驗證）
+## ⚙️ 使用前準備
 
-| 測試提問（`employee_question`） | 預期檢索段落與回答重點 |
+1. **建立 Qdrant 連線**：依照 [Qdrant Cloud 設定指南](../../向量資料庫與RAG/Qdrant設定/README.md)（或 [Qdrant Docker 地端指南](../../向量資料庫與RAG/Qdrant_Docker設定/README.md)）建立 `handbook` 集合（`size: 3072`、`distance: Cosine`）。
+2. **寫入員工手冊**：到 [Qdrant 範例 2：公司員工手冊問答](../../向量資料庫與RAG/05_公司員工手冊問答機器人/README.md) 執行流程 A 的上傳表單，把 [`星橋數位員工手冊.md`](../../向量資料庫與RAG/05_公司員工手冊問答機器人/星橋數位員工手冊.md) 寫入 `handbook`。
+3. **建立憑證**：
+   - [OpenRouter API](../../../openrouter/README.md)（聊天生成，免費模型 `meta-llama/llama-3.3-70b-instruct:free`）
+   - [Google Gemini](../../../雲端資料庫整合/Gemini與Gmail憑證/README.md#-google-gemini-憑證)（向量嵌入，`models/gemini-embedding-001`）
+4. **匯入工作流**：n8n 右上角 **⋯** ➔ **Import from File**，選擇 [`Basic_LLM_Chain_RAG.json`](./Basic_LLM_Chain_RAG.json)，並為各節點選好憑證。
+5. **測試**：按下 **Execute Workflow**，點開 `Basic LLM Chain` 查看回答與引用章節。
+
+---
+
+## 🚀 工作流程架構
+
+![Qdrant 延伸 1：Basic LLM Chain ＋ Qdrant 員工手冊檢索](./images/Basic_LLM_Chain_RAG.svg)
+
+### 節點說明
+
+#### 1. **執行工作流**（Manual Trigger）
+
+手動按下執行測試。
+
+#### 2. **模擬員工提問**（Edit Fields / Set）
+
+設定 `employee_name` 與 `employee_question`。
+
+#### 3. **從 Qdrant 檢索員工手冊**（Qdrant Vector Store：Get Many）
+
+透過 `Embeddings Google Gemini` 把問題轉成 3072 維向量，從 `handbook` 取回最相似的 **5 個段落**（`topK: 5`）。
+
+#### 4. **合併檢索段落**（Code：Run Once for All Items）
+
+把 Qdrant 回傳的 5 筆資料合併成一個字串 `retrieved_context`，讓下游只呼叫一次語言模型。
+
+> 💡 **為什麼一定要合併？** Qdrant 在 `Get Many` 模式回傳 5 個段落時，會輸出 **5 個獨立項目（Items）**。直接接到 Basic LLM Chain，n8n 會對每個項目各執行一次模型：等於問 AI 5 次、消耗 5 倍額度，而且每次只看到一個段落。先合併成 1 個項目，AI 才能一次讀完 5 段背景知識再綜合回答。
+
+#### 5. **Basic LLM Chain**
+
+把「員工提問 ＋ 檢索段落」注入提示詞，要求輸出繁體中文解答、引用章節與英文簡述。
+
+#### 6. **OpenRouter 免費模型**（OpenAI Chat Model）
+
+`Base URL` 設為 `https://openrouter.ai/api/v1`，使用 `meta-llama/llama-3.3-70b-instruct:free`（`temperature: 0.2`）。
+
+---
+
+## 🧪 測試題庫
+
+直接修改「模擬員工提問」節點的 `employee_question` 驗證：
+
+| 測試提問（`employee_question`） | 預期回答重點 |
 | :--- | :--- |
 | `我到職兩年半，年假有幾天？另外平日加班到晚上九點可以報晚餐嗎？` | 特休 **10 天**（滿 2 年未滿 3 年）；平日加班至 20:00 後可報 **誤餐費 150 元** |
-| `去台中出差兩天一夜，住宿和膳雜費可以報多少？` | 住宿上限 **2,400 元/晚**、膳雜費每日 **600 元** |
-| `可以用自己的 ChatGPT 整理客戶資料嗎？` | **不行**，請使用公司企業版 AI 工具（依據資訊安全章節） |
-| `公司有提供員工宿舍嗎？` | 測試防幻覺：應誠實回覆手冊未提及，建議寄信至 `hr@starbridge.example` |
-
----
-
-## 🤖 五、AI 賦能延伸實作（附提詞）
+| `去台中出差兩天一夜，住宿和膳雜費可以報多少？` | 住宿上限 **2,400 元／晚**、膳雜費每日 **600 元** |
+| `可以用自己的 ChatGPT 整理客戶資料嗎？` | **不行**，請使用公司企業版 AI 工具（資訊安全章節） |
+| `公司有提供員工宿舍嗎？` | 防幻覺：應回答手冊未提及，建議寄信至 `hr@starbridge.example` |
 
 <details>
-<summary>👉 點擊展開可直接複製給 AI 助理的提詞</summary>
+<summary>🤖 <strong>AI 賦能延伸實作（附提詞）</strong></summary>
 
-> 💡 **任務目標**：將手動測試改為網頁表單提問，並自動把人資解答寄信回覆給提問同仁。
+> 💡 **任務目標**：改成網頁表單提問，並把解答寄回給提問同仁。
 
 ```text
 請幫我擴充「Basic_LLM_Chain_RAG」工作流程：
@@ -67,15 +89,17 @@
 ```
 </details>
 
-<details>
-<summary>相關設定與文件</summary>
+---
 
-- [Qdrant Cloud 設定指南](../../向量資料庫與RAG/Qdrant設定/README.md)
-- [Qdrant Docker 地端指南](../../向量資料庫與RAG/Qdrant_Docker設定/README.md)
-- [Qdrant 範例 2：公司員工手冊問答機器人](../../向量資料庫與RAG/05_公司員工手冊問答機器人/README.md)
-- [OpenRouter 設定指南](../../../openrouter/README.md)
-- [Gemini 與 Gmail 憑證設定](../../../雲端資料庫整合/Gemini與Gmail憑證/README.md)
+## 📥 相關檔案下載
 
-</details>
+- [🚀 下載完整工作流（JSON）](./Basic_LLM_Chain_RAG.json)
+- [📄 星橋數位員工手冊（知識文件）](../../向量資料庫與RAG/05_公司員工手冊問答機器人/星橋數位員工手冊.md)
+- [📘 基礎版：Basic LLM Chain](./README.md)
+- [🤖 Qdrant 範例 2：公司員工手冊問答（AI 代理版）](../../向量資料庫與RAG/05_公司員工手冊問答機器人/README.md)
 
-← [回基礎節點教學](./README.md) · [Qdrant 實作總覽](../../向量資料庫與RAG/README.md) · [Qdrant 範例 1 信用卡知識庫問答](../../向量資料庫與RAG/01_信用卡知識庫問答/README.md) →
+---
+
+| ⬅️ 上一步 | 🏠 回總覽 | 下一步 ➔ |
+| :--- | :---: | ---: |
+| ⬅️ [範例 1 基礎提示詞](./README.md) | [🏠 基礎 AI 節點總覽](../README.md) | [延伸 2 菜單素食篩選](../Information_Extractor/RAG整合版.md) ➔ |

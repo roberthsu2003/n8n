@@ -1,179 +1,153 @@
-[AI 教學總覽](../../README.md) › [基礎 AI 節點總覽](../README.md) › **選做 2／2 · Google Drive 規章同步**
-
-# 應用實戰 2：Question and Answer Chain 整合 Google Drive 動態規章同步與 LINE 高可用客服
-
-**檔案**　[工作流程](./回應line_bot4.json) · [信用卡權益說明](./信用卡權益說明.txt)
-
-> 🎯 **本課核心目標**：實現企業級「**文件雲端化動態維護**」與「**高可用通訊架構**」！將規章知識庫從本機寫死升級為 **Google Drive 自動搜尋、下載、文字提取與向量化**；並在 LINE 客服端導入 **Respond to Webhook 秒級響應**，徹底杜絕 LINE 官方重送造成的重複回覆問題。
+📍 **目前位置**：[🏠 AI 教學總覽](../../README.md) › [01 基礎 AI 節點](../README.md) › **選做 2／2 · Google Drive 規章同步**<br>
+⬅️ **上一步**：[選做 1 LINE 智慧客服](../Question_and_Answer_Chain_應用1/README.md)
 
 ---
 
-## 🧭 一、為什麼需要從「應用 1」升級至「應用 2」？
+# 選做 2：Google 雲端硬碟規章同步與 LINE 防重複回覆
 
-在「應用 1」中，我們已經成功讓 LINE 與 RAG 結合。但在實際企業運作中，往往會面臨兩個致命痛點：
+選做 1 已經讓 LINE 接上信用卡問答，但實際上線還會遇到兩個問題：規章一改版就得請工程師進 n8n 貼上幾萬字的新內容；AI 回答要花幾秒，LINE 等不到回應就會重送訊息，機器人連回兩三次同樣的答案。
 
-```
-【傳統痛點 1】：規章修訂需工程師手動改流程
-公司每年更新信用卡回饋或售後條款，工程師必須手動進 n8n 複製貼上好幾萬字規章 ➔ 缺乏效率且容易出錯。
+本範例把規章改放到 **Google 雲端硬碟（Google Drive）**，由 n8n 自動搜尋、下載並重建知識庫；LINE 端則加上 **Respond to Webhook**，收到訊息就先回應 LINE，再慢慢產生答案。
 
-【傳統痛點 2】：LINE Webhook 逾時重送導致重複回答
-大語言模型檢索長文通常需要 3~5 秒，若網路稍有波動，LINE 官方 Webhook 只要在特定秒數內未收到 HTTP 200 回應，
-便會判定「發送失敗」並自動重送 2~3 次！導致使用者問一句話，機器人卻連回兩三次一模一樣的長文訊息。
-```
+### 🎯 本範例功能
 
-### 💡 應用 2 的解方：
-1. **Google Drive 雲端動態同步**：行政或法務部門只要在雲端硬碟更新「信用卡權益說明.txt」，n8n 便能自動搜尋、下載、解讀文字並重新建立索引，實現業務與技術解耦。
-2. **Respond to Webhook 雙軌架構**：收到 LINE 訊息的瞬間，第一路立刻向 LINE 官方伺服器回傳 `{"status": "ok"}` 報平安，第二路安心進行 RAG 檢索與生成，最後透過 LINE Reply API 優雅回覆，徹底解決重複觸發！
+- ✅ **規章雲端維護**：行政或法務人員只要更新雲端硬碟上的 `信用卡權益說明.txt`
+- ✅ **自動同步三步驟**：搜尋檔案 ➔ 下載檔案 ➔ 擷取文字，再切片寫入向量庫
+- ✅ **雙軌回應**：一路立刻回傳 `{"status": "ok"}` 給 LINE，另一路進行檢索與回答
+- ✅ **杜絕重複回覆**：LINE 不會因為等太久而重送同一則訊息
 
----
-
-## 🏗️ 二、工作流程全景架構
-
-本流程由 **「動態雲端同步路線」** 與 **「LINE 高可用雙軌路線」** 構成：
-
-![應用實戰 2：Question and Answer Chain 整合 Google Drive 動態規章同步與 LINE 高可用客服流程圖](./images/workflow-diagram.svg)
+| 問題 | 選做 1 的做法 | 選做 2 的解法 |
+| :--- | :--- | :--- |
+| 規章改版 | 工程師手動貼上新內容 | 更新雲端硬碟檔案，重新執行寫入端 |
+| LINE 重送訊息 | AI 回答完才回應 LINE，可能逾時 | 收到訊息立即回應 200 OK，答案另外回覆 |
 
 ---
 
-## 🌟 三、核心技術細節與實戰亮點
+## ⚙️ 使用前準備
 
-### 💡 亮點 1：Google Drive 檔案動態讀取三部曲
-傳統 n8n 處理二進位檔案需要複雜的設定，在本作法中透過三個精準節點達成全自動管線：
+1. **完成選做 1**：先完成 [LINE 智慧客服](../Question_and_Answer_Chain_應用1/README.md) 的 LINE Channel、Header Auth 憑證與 Webhook 設定。
+2. **準備雲端硬碟資料夾**：
+   - 在 Google Cloud Console 啟用 **Google Drive API**，建立 OAuth 2.0 用戶端 ID（或使用 n8n 內建的 Google OAuth 連結）。
+   - 在雲端硬碟建立專用資料夾（例如 `企業規章知識庫`），上傳 [`信用卡權益說明.txt`](./信用卡權益說明.txt)。
+   - 複製資料夾網址最後一段英數字，這就是 Folder ID。
+3. **匯入工作流**：n8n 右上角 **⋯** ➔ **Import from File**，選擇 [`回應line_bot4.json`](./回應line_bot4.json)。
+4. **設定 Google Drive 節點**：打開「Google Drive 搜尋檔案」節點，選擇雲端硬碟憑證，以 ID 模式把 Folder ID 貼到 `Folder` 欄位，按 **Test step** 確認能找到檔案。
+5. **建立知識庫**：按「**When clicking ‘Execute workflow’**」，觀察搜尋 ➔ 下載 ➔ 擷取文字 ➔ 切片 ➔ 寫入是否都成功。
+6. **正式啟用**：工作流切換為 **Active**，在 LINE 聊天室傳送下方測試題。
 
-1. **Google Drive 搜尋檔案 (Search)**：
-   - 資源：`fileFolder`
-   - 搜尋字串：`信用卡權益說明`
-   - 指定資料夾 ID：`folderId`（限定搜尋特定專案目錄，避免撈錯檔案）
-   - Limit：`1`（取得最新一筆）
-2. **Google Drive 下載檔案 (Download)**：
-   - 操作：`download`
-   - File ID：`={{ $json.id }}`（動態承接搜尋節點吐出的檔案 ID）
-   - Binary Property Name：`data`
-3. **Extract from File（檔案文字提取）**：
-   - 操作：`text`
-   - 自動將下載的二進位純文字檔轉譯為字串，由後續的 `Set 整理欄位` 將 `data` 映射為 `policy_text`。
+> 🔄 規章更新或 n8n 重新啟動後，再執行一次寫入端即可。
 
 ---
 
-### 💡 亮點 2：Respond to Webhook 雙軌設計（消滅重複回覆惡夢）
-LINE Messaging API 的 Webhook 機制非常嚴格，若發送 Webhook 後幾秒內未收到接收端回應 `HTTP 200 OK`，LINE 伺服器會認為「訊息遞送失敗」而進行自動重試重發。
+## 🚀 工作流程架構
 
-傳統做法中，若將 Webhook 的回應模式設定為 `On Received` 或直到整條 AI 鏈路跑完才回應，極容易引發重送。
+本流程由 **雲端同步路線（寫入端）** 與 **LINE 雙軌路線（查詢端）** 組成：
 
-本工作流程在 `Webhook` 節點下方**並行分流**：
-```text
-                  ┌───► Respond to Webhook (0.1秒秒回 200 OK，向 LINE 簽收)
-Webhook (收到訊息) ┤
-                  └───► QA Chain ➔ LINE美化回覆 ➔ HTTP Request (安心慢慢思考並發送解答)
-```
-- **Respond to Webhook 節點**：
-  - Respond With：`JSON`
-  - Response Body：`{ "status": "ok" }`
-  - 此舉能在 100 毫秒內立刻平息 LINE 伺服器的重發等待，徹底杜絕重複訊息。
+![選做應用 2：Google Drive 規章同步與 LINE 高可用客服流程圖](./images/workflow-diagram.svg)
 
----
+### 節點說明
 
-### 💡 亮點 3：手機版專屬繁中 Prompt 與 Regex 清洗
-與應用 1 相同，本工作流嚴格遵守 LINE 聊天室視覺標準：
-1. **Prompt 約束**：嚴禁 `#`、`**`、`-` 等 Markdown 語法，要求使用 Emoji 與「•」項目條列。
-2. **Code 節點二次清洗**：確保即便 LLM 輸出瑕疵，也能在發往 LINE 之前自動過濾。
+**🅰️ 雲端同步與向量寫入端**
 
----
-
-## 🧩 五、各節點詳細參數設定一覽
-
-### 🅰️ 雲端同步與向量寫入端
-
-| 節點名稱 | 節點類型 | 關鍵參數設定 | 功能說明 |
-|---|---|---|---|
+| 節點名稱 | 節點類型 | 關鍵參數 | 功能 |
+| :--- | :--- | :--- | :--- |
 | **When clicking ‘Execute workflow’** | `manualTrigger` | 預設 | 手動執行雲端同步與向量庫重建 |
-| **Google Drive 搜尋檔案** | `googleDrive` | `resource = fileFolder`, `queryString = 信用卡權益說明`, `limit = 1` | 在指定的 Google Drive 目錄搜尋規章檔案 |
-| **Google Drive 下載檔案** | `googleDrive` | `operation = download`, `fileId = ={{ $json.id }}`, `binary = data` | 下載該檔案為二進位資料 |
-| **Extract from File** | `extractFromFile` | `operation = text` | 將二進位串流解讀為純文字字串 |
-| **Set 整理欄位** | `set` | `policy_text = ={{ $json.data }}` | 統整欄位名稱，供 Data Loader 讀取 |
-| **Simple Vector Store** | `vectorStoreInMemory` | `mode = insert`, `memoryKey = vector_store_key`, `clearStore = true` | 接收文字切片並寫入記憶體向量庫 |
-| **Default Data Loader** | `documentDefaultDataLoader` | `jsonMode = expressionData`, `jsonData = ={{ $json.policy_text }}` | 轉為 Document 物件 |
-| **Recursive Character Text Splitter** | `textSplitterRecursiveCharacterTextSplitter` | `chunkSize = 600`, `chunkOverlap = 200` | 智慧遞迴切片 |
-| **Embeddings Google Gemini** | `embeddingsGoogleGemini` | `Credential: Google Gemini(PaLM) Api account` | 產生 768 維語意向量 |
+| **Google Drive 搜尋檔案** | `googleDrive` | `resource = fileFolder`、`queryString = 信用卡權益說明`、`folderId`、`limit = 1` | 在指定資料夾搜尋規章檔案 |
+| **Google Drive 下載檔案** | `googleDrive` | `operation = download`、`fileId = ={{ $json.id }}`、Binary Property `data` | 下載檔案為二進位資料 |
+| **Extract from File** | `extractFromFile` | `operation = text` | 把二進位檔轉成純文字 |
+| **Set 整理欄位** | `set` | `policy_text = ={{ $json.data }}` | 統一欄位名稱，供資料載入器讀取 |
+| **Simple Vector Store** | `vectorStoreInMemory` | `mode = insert`、`memoryKey = vector_store_key`、`clearStore = true` | 清空後寫入記憶體向量庫 |
+| **Default Data Loader** | `documentDefaultDataLoader` | `jsonMode = expressionData`、`jsonData = ={{ $json.policy_text }}` | 轉成文件（Document）物件 |
+| **Recursive Character Text Splitter** | `textSplitterRecursiveCharacterTextSplitter` | `chunkSize = 600`、`chunkOverlap = 200` | 依語意遞迴切片 |
+| **Embeddings Google Gemini** | `embeddingsGoogleGemini` | `modelName = models/gemini-embedding-001` | 產生 3072 維語意向量 |
+
+**🅱️ LINE 雙軌查詢端**
+
+| 節點名稱 | 節點類型 | 關鍵參數 | 功能 |
+| :--- | :--- | :--- | :--- |
+| **Webhook** | `webhook` | `httpMethod = POST`、`path = tvdi_line_bot`、`responseMode = responseNode` | 接收 LINE 訊息事件 |
+| **Respond to Webhook** | `respondToWebhook` | `respondWith = JSON`、`responseBody = {"status": "ok"}` | ⚡ 立即回覆 200 OK，避免 LINE 重送 |
+| **Question and Answer Chain** | `chainRetrievalQa` | LINE 專用繁中提示詞 | 檢索條文並產生回答 |
+| **Google Gemini Chat Model** | `lmChatGoogleGemini` | `modelName = models/gemini-3.8-flash` | 產生回答的聊天模型 |
+| **Vector Store Retriever** | `retrieverVectorStore` | 預設 Top-k | 取出最相關的條文片段 |
+| **Simple Vector Store1** | `vectorStoreInMemory` | `mode = retrieve`、`memoryKey = vector_store_key` | 查詢端向量庫 |
+| **Embeddings Google Gemini1** | `embeddingsGoogleGemini` | `modelName = models/gemini-embedding-001` | 把問題轉成 3072 維向量 |
+| **LINE美化回覆** | `code` | 正規表達式清除 Markdown | 產出純文字回覆 `line_reply` |
+| **HTTP Request** | `httpRequest` | `POST https://api.line.me/v2/bot/message/reply` | 把答案回覆到 LINE 聊天室 |
 
 ---
 
-### 🅱️ LINE 高可用即時查詢端
+## 🌟 雙軌回應設計（Respond to Webhook）
 
-| 節點名稱 | 節點類型 | 關鍵參數設定 | 功能說明 |
-|---|---|---|---|
-| **Webhook** | `webhook` | `httpMethod = POST`, `path = tvdi_line_bot`, `responseMode = responseNode` | 接收用戶 LINE 訊息通知 |
-| **Respond to Webhook** | `respondToWebhook` | `respondWith = JSON`, `responseBody = {"status": "ok"}` | ⚡ 100ms 內回覆 200 OK，防止重發 |
-| **Question and Answer Chain** | `chainRetrievalQa` | 專屬繁中 LINE Prompt，引用 Webhook 提問 | 負責語意檢索與解答生成 |
-| **Google Gemini Chat Model** | `lmChatGoogleGemini` | `modelName = models/gemini-3.8-flash` | Gemini Flash 語言模型核心 |
-| **Vector Store Retriever** | `retrieverVectorStore` | 預設 | 檢索適配器（Top-k 檢索） |
-| **Simple Vector Store1** | `vectorStoreInMemory` | `mode = retrieve`, `memoryKey = vector_store_key` | 查詢端向量庫 |
-| **Embeddings Google Gemini1** | `embeddingsGoogleGemini` | 與寫入端共用同款模型 | 問題向量化 |
-| **LINE美化回覆** | `code` | 正則表達式清除 Markdown 語法 | 產出極簡純文字回覆 `line_reply` |
-| **HTTP Request** | `httpRequest` | `POST https://api.line.me/v2/bot/message/reply` | 發送回覆訊息至客戶 LINE 聊天室 |
+LINE 送出 Webhook 後，幾秒內沒收到 `HTTP 200 OK` 就會判定遞送失敗並重送。若等整條 AI 流程跑完才回應，很容易逾時。因此本流程在 `Webhook` 後方 **並行分成兩路**：
+
+```text
+                  ┌───► Respond to Webhook（立即回 200 OK，向 LINE 簽收）
+Webhook（收到訊息）┤
+                  └───► QA Chain ➔ LINE美化回覆 ➔ HTTP Request（慢慢思考並送出答案）
+```
+
+> 💡 提示詞與 Code 清洗節點的設計和 [選做 1](../Question_and_Answer_Chain_應用1/README.md#-三個設計重點) 相同：禁止 Markdown，改用 Emoji 與「•」條列。
 
 ---
 
-## ☁️ 六、Google Drive 串接與測試步驟
+## 🧪 測試題庫
 
-### 步驟 1：建立 Google Cloud 憑證並上傳規章
-1. 前往 Google Cloud Console 啟用 **Google Drive API**。
-2. 建立 OAuth 2.0 Client ID 憑證（或使用 n8n 內建之 Google OAuth 連結）。
-3. 在 Google Drive 中建立一個專用資料夾（例如：`企業規章知識庫`）。
-4. 將 `信用卡權益說明.txt` 上傳至該資料夾中。
-5. 複製該 Google Drive 資料夾網址中的 Folder ID（網址最後一段英數字符號）。
+在 LINE 聊天室針對雲端下載的最新規章實測：
 
-### 步驟 2：配置 n8n Google Drive 節點
-1. 雙擊打開 **Google Drive 搜尋檔案** 節點。
-2. 選取您的 Google Drive 帳號憑證。
-3. 將剛剛複製的 Folder ID 貼入 `Folder` 欄位（以 ID 模式）。
-4. 點擊 **Test step**，確認能成功搜尋到檔案並取得檔案 ID。
+| 題目 | LINE 提問 | 預期回覆重點 |
+| :---: | :--- | :--- |
+| **1. 分期手續費** | `請問刷卡買 3 萬元的電腦想分 12 期，手續費是多少？每期要繳多少錢？` | 費率 7.5%，手續費 2,250 元，總額 32,250 元，每期 2,687 元 |
+| **2. 班機延誤** | `刷你們的卡買機票有送旅遊平安險嗎？如果飛機延誤 8 小時可以賠多少錢？` | 500 萬元旅平險；延誤 8 小時理賠 6,000 元（上限 9,000 元） |
 
-### 步驟 3：執行寫入端管線
-點擊畫布上的「**When clicking ‘Execute workflow’**」，觀察從 Google Drive 搜尋 ➔ 下載 ➔ 提取純文字 ➔ 切片 ➔ 向量化寫入的流暢運行，確保記憶體知識庫建置完成！
+<details>
+<summary>📱 查看完整的預期 LINE 回覆</summary>
 
----
+**題 1：分期付款手續費**
+```text
+📌 重點答案
+• 12 期手續費率為 7.5%
+• 分期手續費：30,000 × 7.5% = 2,250 元
+• 總支付金額：32,250 元
+• 每期應繳金額：2,687 元
 
-## 🎯 七、實際驗證測試情境
+💡 補充說明
+單筆消費滿 3,000 元即可辦理分期，須於結帳日前 3 天提出申請。若店家有提供配合的特約零利率分期則免手續費。
+```
 
-在手機 LINE 聊天室中，針對雲端下載的最新規章手冊進行實測：
+**題 2：旅遊平安險與班機延誤**
+```text
+📌 重點答案
+• 刷卡購買 80% 以上團費或機票，享 500 萬元旅遊平安險
+• 班機延誤 4 小時理賠 3,000 元
+• 班機延誤 8 小時理賠 6,000 元（上限 12 小時 9,000 元）
 
-### 題 1：分期付款手續費（多條件精確比對）
-- 💬 **LINE 提問**：`請問刷卡買 3 萬元的電腦想分 12 期，手續費是多少？每期要繳多少錢？`
-- 🎯 **預期 LINE 回覆**：
-  ```text
-  📌 重點答案
-  • 12 期手續費率為 7.5%
-  • 分期手續費：30,000 × 7.5% = 2,250 元
-  • 總支付金額：32,250 元
-  • 每期應繳金額：2,687 元
-
-  💡 補充說明
-  單筆消費滿 3,000 元即可辦理分期，須於結帳日前 3 天提出申請。若店家有提供配合的特約零利率分期則免手續費。
-  ```
-
-### 題 2：旅遊平安險與班機延誤理賠（理賠金額精確度）
-- 💬 **LINE 提問**：`刷你們的卡買機票有送旅遊平安險嗎？如果飛機延誤 8 小時可以賠多少錢？`
-- 🎯 **預期 LINE 回覆**：
-  ```text
-  📌 重點答案
-  • 刷卡購買 80% 以上團費或機票，享 500 萬元旅遊平安險
-  • 班機延誤 4 小時理賠 3,000 元
-  • 班機延誤 8 小時理賠 6,000 元（上限 12 小時 9,000 元）
-
-  💡 補充說明
-  申請理賠時請務必保留登機證正本與航空公司開立之班機延誤證明書。
-  ```
+💡 補充說明
+申請理賠時請務必保留登機證正本與航空公司開立之班機延誤證明書。
+```
+</details>
 
 ---
 
-## 🛠️ 八、常見錯誤與排查清單
+## 🛠️ 常見問題排錯
 
-| 異常現象 | 發生原因 | 解決方法 |
-|---|---|---|
-| 🔴 **Google Drive 搜尋不到檔案** | Folder ID 設定錯誤、或搜尋關鍵字與 Google Drive 檔名不吻合。 | 確認檔案確實存在該資料夾內，檔名包含「信用卡權益說明」，且 Folder ID 設定正確。 |
-| 🔴 **Extract from File 報錯** | 二進位屬性名稱不匹配。 | 確認下載節點的 Binary Property Name 為 `data`，Extract 節點的輸入也對應到相同屬性。 |
-| 🔴 **LINE 依然重複送出兩三次訊息** | `Webhook` 節點未開啟 `responseMode = responseNode`，導致 `Respond to Webhook` 節點失效。 | 雙擊打開 Webhook 節點，確認 **Response Mode** 設定為 **Using 'Respond to Webhook' Node**。 |
-| 🔴 **重新啟動 n8n 後問答無資料** | In-Memory 向量庫重開機後會自動釋放記憶體。 | 點擊一次寫入端的 `When clicking ‘Execute workflow’`，幾秒鐘即可重新自雲端下載並建立索引。 |
+| 錯誤訊息／狀況 | 原因 | 解決方式 |
+| :--- | :--- | :--- |
+| 🔴 Google Drive 搜尋不到檔案 | Folder ID 錯誤，或檔名不含搜尋關鍵字 | 確認檔案在該資料夾內、檔名包含「信用卡權益說明」，且 Folder ID 正確 |
+| 🔴 `Extract from File` 報錯 | 二進位屬性名稱不一致 | 確認下載節點的 Binary Property Name 為 `data`，Extract 節點也讀取 `data` |
+| 🔴 LINE 仍然重複送出訊息 | `Webhook` 未設定 `responseMode = responseNode`，`Respond to Webhook` 沒生效 | Webhook 節點的 **Response Mode** 改為 **Using 'Respond to Webhook' Node** |
+| 🔴 重新啟動 n8n 後沒有資料 | 記憶體向量庫重啟後清空 | 再執行一次寫入端，重新從雲端下載並建立索引 |
 
-← [選做 1 LINE 智慧客服](../Question_and_Answer_Chain_應用1/README.md) · [基礎 AI 節點總覽](../README.md) · [前往 Qdrant 實作](../../向量資料庫與RAG/README.md) →
+---
+
+## 📥 相關檔案下載
+
+- [🚀 下載完整工作流（JSON）](./回應line_bot4.json)
+- [📄 信用卡權益說明（上傳到雲端硬碟用）](./信用卡權益說明.txt)
+- [🔗 LINE Developers Console](https://developers.line.biz/)
+
+---
+
+| ⬅️ 上一步 | 🏠 回總覽 | 下一步 ➔ |
+| :--- | :---: | ---: |
+| ⬅️ [選做 1 LINE 智慧客服](../Question_and_Answer_Chain_應用1/README.md) | [🏠 基礎 AI 節點總覽](../README.md) | [02 向量資料庫實作](../../向量資料庫與RAG/README.md) ➔ |
