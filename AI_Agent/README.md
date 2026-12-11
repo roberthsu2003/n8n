@@ -1,7 +1,7 @@
 # 🤖 n8n AI 應用與智慧代理（AI Agent）教學總覽
 
 歡迎來到 **n8n AI 應用教學專區**！  
-本專區依照真實課堂進度設計為 **三個階段**：先學會前 5 個基礎 AI 節點，接著認識 **向量資料庫（Qdrant）** 並完成第 6 個問答鏈，最後在階段二整合 Qdrant 與 **AI 代理（AI Agent）** 落地實戰。
+本專區依照真實課堂進度設計為 **三個階段**：先學會前 5 個基礎 AI 節點，接著認識 **向量資料庫（Qdrant）** 並完成問答鏈（Question &amp; Answer Chain），最後在階段二整合 Qdrant 與 **AI 代理（AI Agent）** 落地實戰。
 
 ![n8n AI 課程三步驟教學路線圖](./images/ai_learning_roadmap.svg)
 
@@ -17,12 +17,19 @@
 ## 🧭 三步驟學習導覽（依序點擊進入）
 
 ### 第一步：[階段一（上）：基礎專用 AI 前 5 個節點](./階段一_基礎專用AI節點/README.md)
-先掌握提示詞互動、結構化抽取、情緒分流、意圖分類與長文摘要（純基礎版，無須外部資料庫）。
+先掌握提示詞互動、結構化抽取、情緒分流、意圖分類與長文摘要（純基礎版，無須外部資料庫）：
+1. **Basic LLM Chain**：基礎提示詞與多語言翻譯
+2. **Information Extractor**：非結構化文字轉強型別 JSON
+3. **Sentiment Analysis**：文字情緒分析與原生三路分流
+4. **Text Classifier**：文字意圖分類與動態多路路由
+5. **Summarization Chain**：長文本分塊智慧摘要
 
-### 第二步：Qdrant 向量資料庫 ➔ 第 6 個節點（Q&amp;A Chain）
+### 第二步：Qdrant 向量資料庫 ➔ 問答鏈（Question &amp; Answer Chain）
 先完成 Qdrant 向量資料庫設定，再學習使用《信用卡權益說明.txt》的問答鏈與 LINE 智慧客服：
+
+#### 🔷 [直接學習：Qdrant 向量資料庫與 RAG 專區](./向量資料庫與RAG/README.md)
 - 👉 [**先學 Qdrant 向量資料庫設定**](./向量資料庫與RAG/Qdrant設定/README.md)
-- 👉 [**再學習第 6 節點：Question &amp; Answer Chain**](./階段一_基礎專用AI節點/Question_and_Answer_Chain/README.md)
+- 👉 [**再學習 Question &amp; Answer Chain（RAG 規章知識庫問答）**](./階段一_基礎專用AI節點/Question_and_Answer_Chain/README.md)
 
 ### 第三步：[階段二：Qdrant 與 AI 代理整合應用](./階段二_AI_Agent核心與工具調用/README.md)
 結合已學過的基礎語言模型與 Qdrant，進行前 5 節點整合 RAG 應用、AI Agent 工具調用，以及員工手冊／菜單／維修客服三大實戰。
