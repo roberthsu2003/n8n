@@ -10,43 +10,38 @@
     </marker>
   </defs>
   <style>
-    .title { font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 20px; font-weight: 700; fill: #0F172A; }
-    .step { font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 13px; font-weight: 700; fill: #1D4ED8; }
-    .btitle { font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 15px; font-weight: 700; fill: #0F172A; }
-    .bsub { font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 12.5px; fill: #475569; }
+    .title { font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 21px; font-weight: 700; fill: #0F172A; }
+    .step { font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 13.5px; font-weight: 700; }
+    .btitle { font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 16px; font-weight: 700; fill: #0F172A; }
+    .bsub { font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 13px; fill: #475569; }
   </style>
 
-  <text x="580" y="38" text-anchor="middle" class="title">AI 代理（AI Agent）與向量知識庫學習路線圖</text>
+  <text x="580" y="40" text-anchor="middle" class="title">n8n AI 課程三步驟教學路線圖</text>
 
-  <rect x="30" y="76" width="245" height="190" rx="14" fill="#ECFDF5" stroke="#10B981" stroke-width="2" />
-  <text x="152" y="108" text-anchor="middle" class="step">第一步：基礎紮根</text>
-  <text x="152" y="138" text-anchor="middle" class="btitle">階段一：基礎專用 AI 節點</text>
-  <text x="152" y="168" text-anchor="middle" class="bsub">掌握 6 大單向處理鏈</text>
-  <text x="152" y="190" text-anchor="middle" class="bsub">含各節點整合 Qdrant RAG 版</text>
-  <text x="152" y="212" text-anchor="middle" class="bsub">與 LINE 信用卡客服實戰</text>
+  <!-- 第一步 -->
+  <rect x="40" y="76" width="320" height="205" rx="16" fill="#ECFDF5" stroke="#10B981" stroke-width="2" />
+  <text x="200" y="112" text-anchor="middle" class="step" fill="#059669">第一步｜階段一（上）</text>
+  <text x="200" y="144" text-anchor="middle" class="btitle">基礎專用 AI 前 5 個節點</text>
+  <text x="200" y="176" text-anchor="middle" class="bsub">Basic LLM · Extractor · Sentiment</text>
+  <text x="200" y="198" text-anchor="middle" class="bsub">Text Classifier · Summarization</text>
+  <text x="200" y="226" text-anchor="middle" class="bsub">單向處理鏈，先不碰向量資料庫</text>
 
-  <rect x="315" y="76" width="245" height="190" rx="14" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2" />
-  <text x="437" y="108" text-anchor="middle" class="step" fill="#6D28D9">第二步：知識庫持久化</text>
-  <text x="437" y="138" text-anchor="middle" class="btitle">向量資料庫與 RAG 專區</text>
-  <text x="437" y="168" text-anchor="middle" class="bsub">Qdrant Cloud / Docker 設定</text>
-  <text x="437" y="190" text-anchor="middle" class="bsub">3072 維 Gemini 嵌入模型</text>
-  <text x="437" y="212" text-anchor="middle" class="bsub">共用 4 個知識庫 ＋ 實戰 05～07</text>
+  <!-- 第二步 -->
+  <rect x="420" y="76" width="320" height="205" rx="16" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2" />
+  <text x="580" y="112" text-anchor="middle" class="step" fill="#6D28D9">第二步｜階段一（下）</text>
+  <text x="580" y="144" text-anchor="middle" class="btitle">先學 Qdrant ➔ 再教第 6 節點</text>
+  <text x="580" y="176" text-anchor="middle" class="bsub">Qdrant Cloud / Docker（3072 維）</text>
+  <text x="580" y="198" text-anchor="middle" class="bsub">Question &amp; Answer Chain 問答鏈</text>
+  <text x="580" y="226" text-anchor="middle" class="bsub">使用《信用卡權益說明.txt》＋ LINE 客服</text>
 
-  <rect x="600" y="76" width="245" height="190" rx="14" fill="#FEFCE8" stroke="#CA8A04" stroke-width="2" />
-  <text x="722" y="108" text-anchor="middle" class="step" fill="#B45309">第三步：自主推理</text>
-  <text x="722" y="138" text-anchor="middle" class="btitle">階段二：AI Agent 工具調用</text>
-  <text x="722" y="168" text-anchor="middle" class="bsub">對話記憶（Memory）</text>
-  <text x="722" y="190" text-anchor="middle" class="bsub">HTTP Request API 工具</text>
-  <text x="722" y="212" text-anchor="middle" class="bsub">多工具自主決策與 $fromAI()</text>
+  <!-- 第三步 -->
+  <rect x="800" y="76" width="320" height="205" rx="16" fill="#FEFCE8" stroke="#CA8A04" stroke-width="2" />
+  <text x="960" y="112" text-anchor="middle" class="step" fill="#B45309">第三步｜階段二</text>
+  <text x="960" y="144" text-anchor="middle" class="btitle">Qdrant 與 AI 代理整合應用</text>
+  <text x="960" y="176" text-anchor="middle" class="bsub">前 5 節點整合 Qdrant RAG 實戰</text>
+  <text x="960" y="198" text-anchor="middle" class="bsub">AI Agent 記憶與外部 API 工具</text>
+  <text x="960" y="226" text-anchor="middle" class="bsub">員工手冊 · 菜單推薦 · 維修自動回信</text>
 
-  <rect x="885" y="76" width="245" height="190" rx="14" fill="#FEF2F2" stroke="#EF4444" stroke-width="2" />
-  <text x="1007" y="108" text-anchor="middle" class="step" fill="#B91C1C">第四步：企業落地</text>
-  <text x="1007" y="138" text-anchor="middle" class="btitle">階段三：進階與多代理團隊</text>
-  <text x="1007" y="168" text-anchor="middle" class="bsub">子工作流調度（Call Workflow）</text>
-  <text x="1007" y="190" text-anchor="middle" class="bsub">Supervisor 多代理協作</text>
-  <text x="1007" y="212" text-anchor="middle" class="bsub">全渠道客服中樞</text>
-
-  <line x1="275" y1="171" x2="315" y2="171" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arrow)" />
-  <line x1="560" y1="171" x2="600" y2="171" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arrow)" />
-  <line x1="845" y1="171" x2="885" y2="171" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arrow)" />
+  <line x1="360" y1="178" x2="420" y2="178" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arrow)" />
+  <line x1="740" y1="178" x2="800" y2="178" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arrow)" />
 </svg>

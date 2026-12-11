@@ -1,59 +1,52 @@
-# 🟡 階段二：AI Agent 核心與工具調用
-
-歡迎進入 **AI 應用學習第二階段**！
-
-當您的業務需求超越了單純的文字處理，需要 AI **具備自主思考、保持連續對話記憶、自主判斷並調用外部工具（API / 查詢）** 時，我們就正式進入 **AI Agent（智慧代理）** 的世界。
-
-> 🤖 **模型註冊與串接指南（推薦資安合規主軸）**：
-> - [**NVIDIA NIM 微服務模型串接**](../../nvidia_nim/README.md)（免費取得 API Key，使用 `meta/llama-3.3-70b-instruct`）
-> - [**OpenRouter 多模型聚合平台**](../../openrouter/README.md)（單一 Key 調用多種主流合規模型）
+📍 **學習進度**：[🏠 AI 總目錄](../README.md) ➔ [🟢 階段一：基礎專用 AI 節點](../階段一_基礎專用AI節點/README.md) ➔ [🔷 Qdrant 設定](../向量資料庫與RAG/Qdrant設定/README.md) ➔ **🟡 階段二：整合應用**
 
 ---
 
-## 🧭 階段二 範例導覽
+# 🟡 階段二：AI 代理（AI Agent）與 Qdrant RAG 整合應用
 
-```mermaid
-flowchart LR
-    subgraph AgentCore["AI Agent 核心大腦"]
-        Brain["🤖 AI Agent (Tools Agent)"]
-        Model["🧠 NVIDIA NIM / OpenRouter"]
-        Memory["💾 Window Buffer Memory"]
-    end
+歡迎進入 **AI 應用學習第二階段**！  
+在此階段之前，您已經掌握了 **基礎專用 AI 節點**、**大型語言模型（LLM）** 與 **向量資料庫（Qdrant）**。現在我們將把這些技術串聯起來，涵蓋 **「前 5 個專用節點整合 Qdrant 實戰」**、**「AI 代理（AI Agent）記憶與外部工具調用」**，以及 **「三大企業級知識庫整合專案」**。
 
-    subgraph ToolsEcosystem["工具生態系"]
-        Tool1["🚲 YouBike 即時站點 API"]
-        Tool2["☀️ 天氣預報 API"]
-        Tool3["📰 新聞 RSS 串流"]
-    end
-
-    Input["💬 使用者提問 / Chat Trigger"] --> Brain
-    Brain <--> Model
-    Brain <--> Memory
-    Brain <--> ToolsEcosystem
-    Brain --> Output["📤 智慧綜合回覆"]
-```
+![階段二：Qdrant 與 AI 代理（AI Agent）整合應用總覽](./images/stage2_overview.svg)
 
 ---
 
-### 1. [範例 1：智能客服聊天機器人（純對話與對話記憶）](./智能客服聊天機器人/README.md)
-*零門檻入門！學習 AI Agent 骨幹架構、角色設定與 Window Buffer Memory 連續對話記憶。*
-- **學習重點**：AI Agent 核心節點、Chat Trigger 對話入口、System Prompt 邊界規範、記憶長度控制。
-- **附帶樣版**：[`智能客服聊天機器人.json`](./智能客服聊天機器人/智能客服聊天機器人.json)
+## 一、前 5 節點升級：整合 Qdrant RAG 應用（OpenRouter ＋ Gemini 嵌入）
+
+將階段一學過的前 5 個專用節點，直接串接共用的 4 個 Qdrant 知識庫（`handbook`、`menu`、`repair-faq`、`credit-card`），拆解檢索與生成結合的完整設計：
+
+| 對應節點 | 整合應用情境 | 共用 Qdrant 集合 | 教學與工作流 |
+| :---: | :--- | :---: | :--- |
+| **1. Basic LLM Chain** | 員工手冊檢索 ➔ 合併段落 ➔ 雙語解答 | `handbook` | [📖 教學](../階段一_基礎專用AI節點/Basic_LLM_Chain/RAG整合版.md) ｜ [📦 JSON](../階段一_基礎專用AI節點/Basic_LLM_Chain/Basic_LLM_Chain_RAG.json) |
+| **2. Information Extractor** | 抽取飲食條件 JSON ➔ `metadata.素食` 過濾檢索 ➔ 算總價 | `menu` | [📖 教學](../階段一_基礎專用AI節點/Information_Extractor/RAG整合版.md) ｜ [📦 JSON](../階段一_基礎專用AI節點/Information_Extractor/Information_Extractor_RAG.json) |
+| **3. Sentiment Analysis** | 負面客訴／中立問價 ➔ 查保固與進水條款擬安撫草稿與告警 | `repair-faq` | [📖 教學](../階段一_基礎專用AI節點/Sentiment_Analysis/RAG整合版.md) ｜ [📦 JSON](../階段一_基礎專用AI節點/Sentiment_Analysis/Sentiment_Analysis_RAG.json) |
+| **4. Text Classifier** | 維修意圖四路分類 ➔ 專員強化查詢詞並共用查 FAQ | `repair-faq` | [📖 教學](../階段一_基礎專用AI節點/Text_Classifier/RAG整合版.md) ｜ [📦 JSON](../階段一_基礎專用AI節點/Text_Classifier/Text_Classifier_RAG.json) |
+| **5. Summarization Chain** | 檢索主題 8 段條文 ➔ 分塊濃縮成一頁式懶人包 | `credit-card` | [📖 教學](../階段一_基礎專用AI節點/Summarization_Chain/RAG整合版.md) ｜ [📦 JSON](../階段一_基礎專用AI節點/Summarization_Chain/Summarization_Chain_RAG.json) |
 
 ---
 
-### 2. [範例 2：臺北市 YouBike 2.0 即時站點查詢助理（單一工具呼叫）](./台北市youbike站點資訊查詢/README.md)
-*讓 AI 具備聯網查資料能力！串接政府開放資料 API 即時查詢站點可借可還車輛數。*
-- **學習重點**：掛載 HTTP Request Tool、Tool Description 對 LLM 決策的影響、API 資料解讀轉譯。
-- **附帶樣版**：[`台北市youbike站點資訊查詢.json`](./台北市youbike站點資訊查詢/台北市youbike站點資訊查詢.json)
+## 二、AI 代理（AI Agent）核心與外部 API 工具
+
+當任務需要「自主判斷要呼叫哪個工具」與「多輪連續對話記憶」時，就由 **AI 代理（AI Agent）** 登場：
+
+| 範例 | 主題 | 學習重點 | 教學與工作流 |
+| :---: | :--- | :--- | :--- |
+| **1** | **智能客服聊天機器人** | Chat Trigger 對話入口、系統提示詞規範與 Window Buffer Memory 對話記憶 | [📖 教學](./智能客服聊天機器人/README.md) ｜ [📦 JSON](./智能客服聊天機器人/智能客服聊天機器人.json) |
+| **2** | **臺北市 YouBike 2.0 即時查詢** | 掛載單一 HTTP Request Tool、工具描述對 AI 決策的影響 | [📖 教學](./台北市youbike站點資訊查詢/README.md) ｜ [📦 JSON](./台北市youbike站點資訊查詢/台北市youbike站點資訊查詢.json) |
+| **3** | **即時天氣與新聞助理** | 多工具並存自主決策、`$fromAI()` 動態參數注入與 RSS 讀取 | [📖 教學](./天氣和新聞查詢_使用Ollama/README.md) ｜ [📦 JSON](./天氣和新聞查詢_使用Ollama/天氣和新聞查詢_使用Ollama.json) |
 
 ---
 
-### 3. [範例 3：多工具整合即時天氣與新聞助理（多工具動態決策）](./天氣和新聞查詢_使用Ollama/README.md)
-*多工具動態決策！AI 自主判斷使用者想問天氣還是新聞，並使用 `$fromAI()` 動態生成查詢參數。*
-- **學習重點**：多工具路由判斷、`$fromAI()` 參數動態提取、RSS Feed Read Tool 串流讀取。
-- **附帶樣版**：[`天氣和新聞查詢_使用Ollama.json`](./天氣和新聞查詢_使用Ollama/天氣和新聞查詢_使用Ollama.json)
+## 三、AI 代理（AI Agent）＋ Qdrant 企業知識庫實戰（含建庫表單）
+
+這三個完整實戰同時提供 **「流程 A：表單上傳建立 Qdrant 集合」** 與 **「流程 B：AI Agent 掛載檢索工具問答」**，建立好的集合即可直接共用給上方第一節的 5 個整合應用：
+
+| 實戰範例 | 情境與集合 | 核心技術 | 教學與工作流 |
+| :---: | :--- | :--- | :--- |
+| **05** | **公司員工手冊問答機器人**（`handbook`） | Markdown 標題切塊、`models/gemini-embedding-001`、AI Agent 多輪追問與章節溯源 | [📖 教學](../向量資料庫與RAG/05_公司員工手冊問答機器人/README.md) ｜ [📦 JSON](../向量資料庫與RAG/05_公司員工手冊問答機器人/公司員工手冊問答機器人.json) |
+| **06** | **餐廳菜單智慧推薦**（`menu`） | CSV 每列轉向量、`metadata.素食` 附加資料索引、雙檢索工具與預算計算 | [📖 教學](../向量資料庫與RAG/06_餐廳菜單智慧推薦/README.md) ｜ [📦 JSON](../向量資料庫與RAG/06_餐廳菜單智慧推薦/餐廳菜單智慧推薦.json) |
+| **07** | **維修中心客服信自動回覆**（`repair-faq` ＋ Supabase） | Gmail 自動讀信、結構化輸出解析器、人機審核草稿與 Supabase 工單閉環 | [📖 教學](../向量資料庫與RAG/07_維修中心客服信自動回覆/README.md) ｜ [📦 JSON](../向量資料庫與RAG/07_維修中心客服信自動回覆/維修中心客服信自動回覆.json) |
 
 ---
 
-[⬅️ 返回階段一：基礎專用 AI 節點](../階段一_基礎專用AI節點/README.md) ｜ [➡️ 前往階段三：企業級進階實戰與多代理](../階段三_企業級進階實戰與多代理/README.md) ｜ [🏠 返回 AI 總目錄](../README.md)
+[⬅️ 返回階段一：基礎專用 AI 節點](../階段一_基礎專用AI節點/README.md) ｜ [🔷 向量資料庫與 RAG 專區](../向量資料庫與RAG/README.md) ｜ [🏠 返回 AI 總目錄](../README.md)

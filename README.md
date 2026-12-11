@@ -98,12 +98,11 @@
 
 ---
 
-### 🤖 6. [AI Agent 與向量知識庫（RAG）整合：打造智慧多代理團隊](./AI_Agent/README.md)
-結合大型語言模型（OpenRouter、NVIDIA NIM、Google Gemini）與企業向量知識庫、自動化工作流：
-* **[🟢 階段一：基礎專用 AI 節點（含整合 Qdrant RAG 版）](./AI_Agent/階段一_基礎專用AI節點/README.md)**：Basic LLM Chain、Information Extractor、Sentiment Analysis、Text Classifier、Summarization Chain 與 Q&A Chain（改用《信用卡權益說明.txt》）皆提供基礎版與整合 Qdrant RAG 版。
-* **[🔷 向量資料庫與檢索增強生成（RAG）專區](./AI_Agent/向量資料庫與RAG/README.md)**：Qdrant Cloud / Docker 設定、繁體中文嵌入模型推薦，以及「員工手冊問答機器人」、「餐廳菜單智慧推薦」、「維修中心客服信自動回覆」三大實戰。
-* **[🟡 階段二：AI Agent 核心與工具調用](./AI_Agent/階段二_AI_Agent核心與工具調用/README.md)**：智能客服聊天機器人（Memory 記憶）、臺北市 YouBike 2.0 即時查詢（API Tool）、即時天氣與新聞助理（多工具自主決策）。
-* **[🔴 階段三：企業級進階實戰與多代理](./AI_Agent/階段三_企業級進階實戰與多代理/README.md)**：萬能工作流助理（Call Workflow Tool）、Gmail 客服郵件分類與工單閉環、Multi-Agent Supervisor 多代理人協同團隊、端到端全渠道客服中樞。
+### 🤖 6. [AI Agent 與向量知識庫（RAG）整合](./AI_Agent/README.md)
+依真實課堂教學進度設計，結合大型語言模型（OpenRouter、NVIDIA NIM、Google Gemini）與 Qdrant 向量知識庫：
+* **[🟢 階段一：基礎專用 AI 節點 ➔ Qdrant ➔ 第 6 節點與 LINE](./AI_Agent/階段一_基礎專用AI節點/README.md)**：先學前 5 個基礎專用節點，再設定 Qdrant 向量資料庫，最後以《信用卡權益說明.txt》完成問答鏈與 LINE 智慧客服。
+* **[🔷 向量資料庫與檢索增強生成（RAG）專區](./AI_Agent/向量資料庫與RAG/README.md)**：Qdrant Cloud / Docker 設定、繁體中文嵌入模型推薦，以及共用知識庫資源。
+* **[🟡 階段二：AI Agent 與 Qdrant RAG 整合應用](./AI_Agent/階段二_AI_Agent核心與工具調用/README.md)**：前 5 個基礎節點整合 Qdrant RAG 應用、AI Agent 工具調用（記憶、YouBike、天氣新聞），以及「員工手冊」、「餐廳菜單」、「維修客服信」三大實戰。
 
 ---
 
