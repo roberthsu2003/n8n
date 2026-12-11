@@ -88,13 +88,18 @@ Qdrant 會回傳 5 個項目（Item）。直接接到下一個語言模型鏈會
 
 ## 🧪 測試題庫
 
-| 問題 | 預期回答重點 |
-| :--- | :--- |
-| `I've worked here for two and a half years. How many days of annual leave do I get?` | 英文回答：**10 天**（滿 2 年未滿 3 年）；中文依據為第三章 3.1 特別休假 |
-| `平日に夜9時まで残業した場合、夕食代は請求できますか？` | 日文回答：20:00 後仍在加班可報支 **誤餐費 150 元** |
-| `Tôi đi công tác Đài Trung 2 ngày 1 đêm, được thanh toán tiền khách sạn bao nhiêu?` | 越南文回答：台北以外縣市住宿每晚上限 **2,400 元**，膳雜費每日 600 元 |
-| `Can I work from home? How many days per week?` | 到職滿 3 個月後，每週最多 **2 天**，前一個工作天 17:00 前申請 |
-| `Does the company provide a dormitory?` | 手冊沒有提到，請寄信到 hr@starbridge.example |
+| 題號 | 問題 | 預期回答重點 |
+| :---: | :--- | :--- |
+| 1 | `I've worked here for two and a half years. How many days of annual leave do I get?` | 英文回答：**10 天**（滿 2 年未滿 3 年）；中文依據為第三章 3.1 特別休假 |
+| 2 | `平日に夜9時まで残業した場合、夕食代は請求できますか？` | 日文回答：20:00 後仍在加班可報支 **誤餐費 150 元**（第四章） |
+| 3 | `Tôi đi công tác Đài Trung 2 ngày 1 đêm, được thanh toán tiền khách sạn bao nhiêu?` | 越南文回答：台北以外縣市住宿每晚上限 **2,400 元**，膳雜費每日 600 元（5.2） |
+| 4 | `Can I work from home? How many days per week?` | 到職滿 3 個月後，每週最多 **2 天**，前一個工作天 17:00 前申請（2.3） |
+| 5 | `What is the overtime pay rate on a weekday?` | 前 2 小時時薪 × **1.34**，第 3、4 小時 × **1.67**；需事先申請並經主管核准（第四章） |
+| 6 | `誕生日休暇はありますか？` | 日文回答：生日當月可任選一天全薪 **生日假**，需 3 天前申請，當月未使用視同放棄（3.6） |
+| 7 | `When is payday? What if it falls on a holiday?` | 每月 **5 日** 發放上個月薪資，遇假日提前一個工作天（6.1） |
+| 8 | `Tôi làm mất laptop công ty, phải làm gì?` | 越南文回答：**1 小時內** 通報資訊部（分機 401，下班時間撥 0800-000-401），以便遠端鎖定（7.4） |
+| 9 | `회사에서 건강검진 비용을 지원해 주나요?` | 韓文回答：健康檢查每年補助 **5,000 元**，可自選醫院，需在 HR App 上傳收據申請（6.3） |
+| 10 | `Does the company provide a dormitory?` | 手冊沒有提到，請寄信到 hr@starbridge.example |
 
 > 💡 打開執行紀錄（Executions），點「① 翻譯成中文查詢句」就能看到翻譯結果，再點「② 用中文檢索員工手冊」比對找回的段落。
 
