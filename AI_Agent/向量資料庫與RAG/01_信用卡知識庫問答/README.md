@@ -1,4 +1,4 @@
-📍 **目前位置**：[🏠 AI 教學總覽](../../README.md) › [02 向量資料庫實作](../README.md) › **範例 1／4 · 信用卡知識庫問答**<br>
+📍 **目前位置**：[🏠 AI Agent 與 LLM 模型整合](../../README.md) › [02 向量資料庫實作](../README.md) › **範例 1／4 · 信用卡知識庫問答**<br>
 ⬅️ **上一步**：[Qdrant 前置設定](../README.md#qdrant-setup)
 
 ---
@@ -47,6 +47,8 @@
 #### 2. **測試問答**（Chat Trigger ➔ Question and Answer Chain）
 
 回到畫布按 **Open chat** 逐題測試。檢索器會從 `credit-card` 取出相關片段，交給問答鏈回答。
+
+> 💡 問答鏈的答案放在 `response` 欄位，但聊天視窗只會讀取 `output` 欄位。因此流程最後接了一個「整理聊天回覆」（Edit Fields）節點，把 `response` 轉存成 `output`，聊天視窗才會顯示文字答案。
 
 ---
 

@@ -71,7 +71,7 @@
       "id": "b0389358-e864-53c2-a787-9b416c4bc19a",
       "name": "上傳員工手冊",
       "type": "n8n-nodes-base.formTrigger",
-      "typeVersion": 2.2,
+      "typeVersion": 2.7,
       "position": [
         0,
         80
@@ -94,7 +94,7 @@
       "id": "15550d36-0780-5f56-8c1a-58c04ac7e228",
       "name": "寫入 Qdrant",
       "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
-      "typeVersion": 1.3,
+      "typeVersion": 1.4,
       "position": [
         260,
         80
@@ -162,7 +162,7 @@
       "id": "a137c93c-aae1-59ea-bd17-4663bccc7b9d",
       "name": "員工提問",
       "type": "@n8n/n8n-nodes-langchain.chatTrigger",
-      "typeVersion": 1.1,
+      "typeVersion": 1.5,
       "position": [
         0,
         660
@@ -178,7 +178,7 @@
       "id": "4d04daf0-c40d-5425-b33f-689d63c9158f",
       "name": "HR 小幫手",
       "type": "@n8n/n8n-nodes-langchain.agent",
-      "typeVersion": 2.2,
+      "typeVersion": 3.1,
       "position": [
         260,
         660
@@ -186,7 +186,7 @@
     },
     {
       "parameters": {
-        "modelName": "models/gemini-2.5-flash",
+        "modelName": "models/gemini-3.8-flash",
         "options": {
           "temperature": 0.2
         }
@@ -194,7 +194,7 @@
       "id": "ffcb5c44-dc7f-5fd3-a0c3-c1ab5f551896",
       "name": "Google Gemini Chat Model",
       "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
-      "typeVersion": 1,
+      "typeVersion": 1.2,
       "position": [
         100,
         880
@@ -207,7 +207,7 @@
       "id": "d238563b-75fb-5778-94cf-3a1958491155",
       "name": "對話記憶",
       "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
-      "typeVersion": 1.3,
+      "typeVersion": 1.4,
       "position": [
         260,
         880
@@ -229,7 +229,7 @@
       "id": "e6233421-4dd2-55dd-83d7-7e16852267dc",
       "name": "search_handbook",
       "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
-      "typeVersion": 1.3,
+      "typeVersion": 1.4,
       "position": [
         440,
         880

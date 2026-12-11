@@ -1,5 +1,5 @@
-📍 **目前位置**：[🏠 AI 教學總覽](../README.md) › **01 基礎 AI 節點**<br>
-⬅️ **上一步**：[AI 教學總覽](../README.md)
+📍 **目前位置**：[🏠 AI Agent 與 LLM 模型整合](../README.md) › **01 基礎 AI 節點**<br>
+⬅️ **上一步**：[AI Agent 與 LLM 模型整合](../README.md)
 
 ---
 
@@ -118,4 +118,4 @@
 
 | ⬅️ 上一步 | 🏠 回總覽 | 下一步 ➔ |
 | :--- | :---: | ---: |
-| ⬅️ [AI 教學總覽](../README.md) | [🏠 AI 教學總覽](../README.md) | [範例 1 基礎提示詞](./Basic_LLM_Chain/README.md) ➔ |
+| ⬅️ [AI Agent 與 LLM 模型整合](../README.md) | [🏠 AI Agent 與 LLM 模型整合](../README.md) | [範例 1 基礎提示詞](./Basic_LLM_Chain/README.md) ➔ |

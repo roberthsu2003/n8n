@@ -1,4 +1,4 @@
-📍 **目前位置**：[🏠 AI 教學總覽](../../README.md) › [01 基礎 AI 節點](../README.md) › **Qdrant 延伸 1／5 · 員工手冊檢索**<br>
+📍 **目前位置**：[🏠 AI Agent 與 LLM 模型整合](../../README.md) › [01 基礎 AI 節點](../README.md) › **Qdrant 延伸 1／5 · 員工手冊檢索**<br>
 ⬅️ **上一步**：[範例 1 基礎提示詞](./README.md)
 
 ---

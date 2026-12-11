@@ -1,4 +1,4 @@
-📍 **目前位置**：[🏠 AI 教學總覽](../../README.md) › [02 向量資料庫實作](../README.md) › **Qdrant Cloud 設定總覽**<br>
+📍 **目前位置**：[🏠 AI Agent 與 LLM 模型整合](../../README.md) › [02 向量資料庫實作](../README.md) › **Qdrant Cloud 設定總覽**<br>
 ⬅️ **上一步**：[02 向量資料庫實作](../README.md)
 
 ---

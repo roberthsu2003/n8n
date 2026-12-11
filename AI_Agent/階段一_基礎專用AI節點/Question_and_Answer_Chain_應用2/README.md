@@ -1,4 +1,4 @@
-📍 **目前位置**：[🏠 AI 教學總覽](../../README.md) › [01 基礎 AI 節點](../README.md) › **選做 2／2 · Google Drive 規章同步**<br>
+📍 **目前位置**：[🏠 AI Agent 與 LLM 模型整合](../../README.md) › [01 基礎 AI 節點](../README.md) › **選做 2／2 · Google Drive 規章同步**<br>
 ⬅️ **上一步**：[選做 1 LINE 智慧客服](../Question_and_Answer_Chain_應用1/README.md)
 
 ---

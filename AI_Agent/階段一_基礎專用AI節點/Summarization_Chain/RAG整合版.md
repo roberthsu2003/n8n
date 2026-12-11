@@ -1,4 +1,4 @@
-📍 **目前位置**：[🏠 AI 教學總覽](../../README.md) › [01 基礎 AI 節點](../README.md) › **Qdrant 延伸 5／5 · 信用卡主題摘要**<br>
+📍 **目前位置**：[🏠 AI Agent 與 LLM 模型整合](../../README.md) › [01 基礎 AI 節點](../README.md) › **Qdrant 延伸 5／5 · 信用卡主題摘要**<br>
 ⬅️ **上一步**：[延伸 4 意圖分類＋客服草稿](../Text_Classifier/RAG整合版.md)
 
 ---

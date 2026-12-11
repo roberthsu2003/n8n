@@ -1,4 +1,4 @@
-📍 **目前位置**：[🏠 AI 教學總覽](../README.md) › **02 向量資料庫實作**<br>
+📍 **目前位置**：[🏠 AI Agent 與 LLM 模型整合](../README.md) › **02 向量資料庫實作**<br>
 ⬅️ **上一步**：[01 基礎 AI 節點](../階段一_基礎專用AI節點/README.md)
 
 ---
@@ -87,4 +87,4 @@
 
 | ⬅️ 上一步 | 🏠 回總覽 | 下一步 ➔ |
 | :--- | :---: | ---: |
-| ⬅️ [01 基礎 AI 節點](../階段一_基礎專用AI節點/README.md) | [🏠 AI 教學總覽](../README.md) | [Qdrant Cloud 設定總覽](./Qdrant設定/README.md) ➔<br>或 [Qdrant Docker 地端設定](./Qdrant_Docker設定/README.md) ➔ |
+| ⬅️ [01 基礎 AI 節點](../階段一_基礎專用AI節點/README.md) | [🏠 AI Agent 與 LLM 模型整合](../README.md) | [Qdrant Cloud 設定總覽](./Qdrant設定/README.md) ➔<br>或 [Qdrant Docker 地端設定](./Qdrant_Docker設定/README.md) ➔ |

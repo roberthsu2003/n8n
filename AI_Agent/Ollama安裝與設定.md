@@ -1,5 +1,5 @@
-📍 **目前位置**：[🏠 AI 教學總覽](./README.md) › **Ollama 安裝與設定**<br>
-⬅️ **上一步**：[AI 教學總覽](./README.md)
+📍 **目前位置**：[🏠 AI Agent 與 LLM 模型整合](./README.md) › **Ollama 安裝與設定**<br>
+⬅️ **上一步**：[AI Agent 與 LLM 模型整合](./README.md)
 
 ---
 
@@ -101,4 +101,4 @@ ollama run llama2:7b "你好，請自我介紹"
 
 | ⬅️ 上一步 | 🏠 回總覽 | 下一步 ➔ |
 | :--- | :---: | ---: |
-| ⬅️ [AI 教學總覽](./README.md) | [🏠 AI 教學總覽](./README.md) | [範例 1 基礎提示詞](./階段一_基礎專用AI節點/Basic_LLM_Chain/README.md) ➔ |
+| ⬅️ [AI Agent 與 LLM 模型整合](./README.md) | [🏠 AI Agent 與 LLM 模型整合](./README.md) | [範例 1 基礎提示詞](./階段一_基礎專用AI節點/Basic_LLM_Chain/README.md) ➔ |

@@ -71,7 +71,7 @@
       "id": "ee594cbd-cb14-5e5d-a630-29958051c5fe",
       "name": "上傳菜單 CSV",
       "type": "n8n-nodes-base.formTrigger",
-      "typeVersion": 2.2,
+      "typeVersion": 2.7,
       "position": [
         0,
         80
@@ -86,7 +86,7 @@
       "id": "1237cf3a-350a-591a-825e-2e25bb1bc3ce",
       "name": "解析 CSV",
       "type": "n8n-nodes-base.extractFromFile",
-      "typeVersion": 1,
+      "typeVersion": 1.2,
       "position": [
         220,
         80
@@ -108,7 +108,7 @@
       "id": "0cc59604-0f7d-5404-987b-ed47c31a58aa",
       "name": "寫入 Qdrant",
       "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
-      "typeVersion": 1.3,
+      "typeVersion": 1.4,
       "position": [
         460,
         80
@@ -182,7 +182,7 @@
       "id": "37018de5-e5f2-53dc-8d0d-4891e960cbf4",
       "name": "客人提問",
       "type": "@n8n/n8n-nodes-langchain.chatTrigger",
-      "typeVersion": 1.1,
+      "typeVersion": 1.5,
       "position": [
         0,
         700
@@ -198,7 +198,7 @@
       "id": "e4105b8c-fd00-5498-ba3a-6e9735a106da",
       "name": "點餐推薦小幫手",
       "type": "@n8n/n8n-nodes-langchain.agent",
-      "typeVersion": 2.2,
+      "typeVersion": 3.1,
       "position": [
         300,
         700
@@ -206,7 +206,7 @@
     },
     {
       "parameters": {
-        "modelName": "models/gemini-2.5-flash",
+        "modelName": "models/gemini-3.8-flash",
         "options": {
           "temperature": 0.5
         }
@@ -214,7 +214,7 @@
       "id": "ba473dd3-7b7f-5fdd-ab03-f3a50cdb9c2d",
       "name": "Google Gemini Chat Model",
       "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
-      "typeVersion": 1,
+      "typeVersion": 1.2,
       "position": [
         60,
         920
@@ -227,7 +227,7 @@
       "id": "d892629a-ce23-5231-90e7-d9942ab5c5c9",
       "name": "對話記憶",
       "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
-      "typeVersion": 1.3,
+      "typeVersion": 1.4,
       "position": [
         220,
         920
@@ -249,7 +249,7 @@
       "id": "50760717-ca66-5a36-b95a-4f4db01c01e1",
       "name": "search_menu",
       "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
-      "typeVersion": 1.3,
+      "typeVersion": 1.4,
       "position": [
         420,
         920
@@ -273,7 +273,7 @@
       "id": "717a791c-1ef7-52c8-a9a2-99a4e2de7c3a",
       "name": "search_vegetarian_menu",
       "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
-      "typeVersion": 1.3,
+      "typeVersion": 1.4,
       "position": [
         700,
         920

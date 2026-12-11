@@ -71,7 +71,7 @@
       "id": "8d098e90-8329-58b8-bcd7-01aa82052649",
       "name": "上傳維修 FAQ",
       "type": "n8n-nodes-base.formTrigger",
-      "typeVersion": 2.2,
+      "typeVersion": 2.7,
       "position": [
         0,
         80
@@ -94,7 +94,7 @@
       "id": "4347a1f1-65e2-5c0a-8c95-c93e4d1f7c45",
       "name": "寫入 Qdrant",
       "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
-      "typeVersion": 1.3,
+      "typeVersion": 1.4,
       "position": [
         260,
         80
@@ -173,7 +173,7 @@
       "id": "939860b3-15ad-5569-80ab-1044e8f3b991",
       "name": "收到客服信",
       "type": "n8n-nodes-base.gmailTrigger",
-      "typeVersion": 1.2,
+      "typeVersion": 1.4,
       "position": [
         0,
         680
@@ -226,7 +226,7 @@
       "id": "7bdcf344-69f0-51dc-b588-332f52d65ccc",
       "name": "整理信件",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 3.4,
+      "typeVersion": 3.5,
       "position": [
         220,
         680
@@ -244,7 +244,7 @@
       "id": "e0a9787b-53b5-5420-9a2c-be67867fd6d5",
       "name": "AI 客服",
       "type": "@n8n/n8n-nodes-langchain.agent",
-      "typeVersion": 2.2,
+      "typeVersion": 3.1,
       "position": [
         460,
         680
@@ -252,7 +252,7 @@
     },
     {
       "parameters": {
-        "modelName": "models/gemini-2.5-flash",
+        "modelName": "models/gemini-3.8-flash",
         "options": {
           "temperature": 0.2
         }
@@ -260,7 +260,7 @@
       "id": "d1eb421a-eddb-57da-acb4-c26dff1b9fda",
       "name": "Google Gemini Chat Model",
       "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
-      "typeVersion": 1,
+      "typeVersion": 1.2,
       "position": [
         300,
         900
@@ -282,7 +282,7 @@
       "id": "b5615f3a-ee16-5c96-972b-f79fe5ddeff3",
       "name": "search_repair_faq",
       "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
-      "typeVersion": 1.3,
+      "typeVersion": 1.4,
       "position": [
         480,
         900
@@ -308,7 +308,7 @@
       "id": "e1f5d3c3-9cba-5106-bc77-3f8bf407b038",
       "name": "輸出格式",
       "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
-      "typeVersion": 1.2,
+      "typeVersion": 1.3,
       "position": [
         680,
         900
@@ -328,7 +328,7 @@
       "id": "268a8aba-9a85-5c43-861b-d26596241500",
       "name": "建立回覆草稿",
       "type": "n8n-nodes-base.gmail",
-      "typeVersion": 2.1,
+      "typeVersion": 2.2,
       "position": [
         820,
         680
@@ -443,7 +443,7 @@
       "id": "9508d5fd-4ae8-5b06-a551-dd2925aa92d5",
       "name": "建立客服工單",
       "type": "n8n-nodes-base.postgres",
-      "typeVersion": 2.5,
+      "typeVersion": 2.9,
       "position": [
         1060,
         680
@@ -457,7 +457,7 @@
       "id": "df0bb51a-cc5f-59b6-8986-4649a46f87b0",
       "name": "標記為已讀",
       "type": "n8n-nodes-base.gmail",
-      "typeVersion": 2.1,
+      "typeVersion": 2.2,
       "position": [
         1300,
         680

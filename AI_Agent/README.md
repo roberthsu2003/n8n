@@ -1,9 +1,9 @@
-📍 **目前位置**：[🏠 n8n 教學講義](../README.md) › **n8n AI 教學總覽**<br>
+📍 **目前位置**：[🏠 n8n 教學講義](../README.md) › **AI Agent 與 LLM 模型整合**<br>
 ⬅️ **上一步**：[n8n 教學講義](../README.md)
 
 ---
 
-# 🤖 n8n AI 教學總覽
+# 🤖 AI Agent 與 LLM 模型整合
 
 - 🎯 **學習路線**：先用提示詞（Prompt）處理一則顧客留言，再讓模型查閱信用卡手冊，最後讓 **AI 代理（AI Agent）** 把查詢文件當成工具，用在員工問答、菜單推薦與維修客服
 - 🧰 **環境需求**：n8n、OpenRouter 憑證；做到知識庫問答時再加上 Google Gemini 憑證與 Qdrant

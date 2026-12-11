@@ -1,4 +1,4 @@
-📍 **目前位置**：[🏠 AI 教學總覽](../../README.md) › [02 向量資料庫實作](../README.md) › **範例 2／4 · 公司員工手冊問答**<br>
+📍 **目前位置**：[🏠 AI Agent 與 LLM 模型整合](../../README.md) › [02 向量資料庫實作](../README.md) › **範例 2／4 · 公司員工手冊問答**<br>
 ⬅️ **上一步**：[範例 1 信用卡知識庫問答](../01_信用卡知識庫問答/README.md)
 
 ---
@@ -110,7 +110,7 @@
 
 #### 8. **Google Gemini Chat Model**
 
-`models/gemini-2.5-flash`，Temperature `0.2`。
+`models/gemini-3.8-flash`，Temperature `0.2`。
 
 #### 9. **對話記憶**（Simple Memory）
 

@@ -1,4 +1,4 @@
-📍 **目前位置**：[🏠 AI 教學總覽](../../README.md) › [01 基礎 AI 節點](../README.md) › **Qdrant 延伸 4／5 · 意圖分類＋客服草稿**<br>
+📍 **目前位置**：[🏠 AI Agent 與 LLM 模型整合](../../README.md) › [01 基礎 AI 節點](../README.md) › **Qdrant 延伸 4／5 · 意圖分類＋客服草稿**<br>
 ⬅️ **上一步**：[延伸 3 情緒分流＋保固條文](../Sentiment_Analysis/RAG整合版.md)
 
 ---

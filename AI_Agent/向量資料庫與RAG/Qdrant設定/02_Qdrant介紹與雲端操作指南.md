@@ -1,4 +1,4 @@
-📍 **目前位置**：[🏠 AI 教學總覽](../../README.md) › [02 向量資料庫實作](../README.md) › [Qdrant Cloud 設定總覽](./README.md) › **第二章 · Qdrant 雲端操作**<br>
+📍 **目前位置**：[🏠 AI Agent 與 LLM 模型整合](../../README.md) › [02 向量資料庫實作](../README.md) › [Qdrant Cloud 設定總覽](./README.md) › **第二章 · Qdrant 雲端操作**<br>
 ⬅️ **上一步**：[第一章 向量資料庫核心觀念](./01_向量資料庫核心觀念.md)
 
 ---

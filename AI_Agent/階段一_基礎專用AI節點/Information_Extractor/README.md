@@ -1,4 +1,4 @@
-📍 **目前位置**：[🏠 AI 教學總覽](../../README.md) › [01 基礎 AI 節點](../README.md) › **範例 2／6 · 資料抽取**<br>
+📍 **目前位置**：[🏠 AI Agent 與 LLM 模型整合](../../README.md) › [01 基礎 AI 節點](../README.md) › **範例 2／6 · 資料抽取**<br>
 ⬅️ **上一步**：[範例 1 基礎提示詞](../Basic_LLM_Chain/README.md)
 
 ---

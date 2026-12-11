@@ -98,7 +98,7 @@
 
 ---
 
-### 🤖 6. [n8n AI 教學](./AI_Agent/README.md)
+### 🤖 6. [AI Agent 與 LLM 模型整合](./AI_Agent/README.md)
 
 * **[基礎 AI 節點](./AI_Agent/階段一_基礎專用AI節點/README.md)**。六個範例，從提示詞到記憶體知識庫問答。
 * **[Qdrant](./AI_Agent/向量資料庫與RAG/README.md)**。四個獨立範例，從 `credit-card` 信用卡問答開始。

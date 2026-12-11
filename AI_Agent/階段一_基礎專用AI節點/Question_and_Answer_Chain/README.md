@@ -1,4 +1,4 @@
-📍 **目前位置**：[🏠 AI 教學總覽](../../README.md) › [01 基礎 AI 節點](../README.md) › **範例 6／6 · 記憶體知識庫問答**<br>
+📍 **目前位置**：[🏠 AI Agent 與 LLM 模型整合](../../README.md) › [01 基礎 AI 節點](../README.md) › **範例 6／6 · 記憶體知識庫問答**<br>
 ⬅️ **上一步**：[範例 5 長文摘要](../Summarization_Chain/README.md)
 
 ---
