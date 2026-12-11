@@ -63,7 +63,7 @@
 ### 📥 下載本章實作檔案
 
 - 📄 **實作文字檔**：[**`信用卡權益說明.txt`**](../../階段一_基礎專用AI節點/Question_and_Answer_Chain/信用卡權益說明.txt)（下載後於下一章透過 n8n 上傳至 Qdrant）
-- 🚀 **對應實作工作流**：[**`Question_and_Answer_Chain_RAG.json`**](../../階段一_基礎專用AI節點/Question_and_Answer_Chain/Question_and_Answer_Chain_RAG.json)（將於 [第三章](./03_n8n連線與憑證設定.md) 連上 n8n 後匯入使用）
+- 🚀 完成設定後，前往 [第三章的信用卡知識庫實作](./03_n8n連線與憑證設定.md#信用卡知識庫實作) 下載並匯入工作流程。
 
 ### 📌 本章實作集合規格
 

@@ -1,4 +1,4 @@
-📍 **學習進度**：[🏠 階段一總覽](../README.md) ➔ **基礎範例 4（意圖分類）** ➔ [🔷 整合 Qdrant RAG 版](./RAG整合版.md)
+📍 **學習進度**：[階段一總覽](../README.md) ➔ [範例 3 情緒分流](../Sentiment_Analysis/README.md) ➔ **範例 4 意圖分類**
 
 # 基礎範例 4：Text Classifier（AI 意圖分類與動態多路路由）
 
@@ -158,4 +158,4 @@ flowchart LR
 
 | ⬅️ 上一頁 | 🏠 回總覽 | 下一章 ➔ |
 | :--- | :---: | ---: |
-| [📄 範例 3：Sentiment Analysis](../Sentiment_Analysis/README.md) | [🟢 階段一總覽](../README.md) | [🔷 範例 4（整合 Qdrant RAG 版）](./RAG整合版.md) |
+| [📄 範例 3：Sentiment Analysis](../Sentiment_Analysis/README.md) | [🟢 階段一總覽](../README.md) | [範例 5 長文摘要](../Summarization_Chain/README.md) |

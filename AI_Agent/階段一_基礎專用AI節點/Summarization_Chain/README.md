@@ -1,4 +1,4 @@
-📍 **學習進度**：[🏠 階段一總覽](../README.md) ➔ **基礎範例 5（長文摘要）** ➔ [🔷 整合 Qdrant RAG 版](./RAG整合版.md)
+📍 **學習進度**：[階段一總覽](../README.md) ➔ [範例 4 意圖分類](../Text_Classifier/README.md) ➔ **範例 5 長文摘要**
 
 # 基礎範例 5：Summarization Chain（長篇文檔智慧分塊摘要）
 
@@ -154,4 +154,4 @@ flowchart LR
 
 | ⬅️ 上一頁 | 🏠 回總覽 | 下一章 ➔ |
 | :--- | :---: | ---: |
-| [📄 範例 4：Text Classifier](../Text_Classifier/README.md) | [🟢 階段一總覽](../README.md) | [🔷 範例 5（整合 Qdrant RAG 版）](./RAG整合版.md) |
+| [📄 範例 4：Text Classifier](../Text_Classifier/README.md) | [🟢 階段一總覽](../README.md) | [範例 6 記憶體問答](../Question_and_Answer_Chain/README.md) |

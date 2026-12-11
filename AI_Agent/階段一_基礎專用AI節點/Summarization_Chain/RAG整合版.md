@@ -1,4 +1,4 @@
-📍 **學習進度**：[🏠 階段一總覽](../README.md) ➔ [基礎範例 5（長文摘要）](./README.md) ➔ **整合 Qdrant RAG 版** ➔ [範例 6（基礎版）：Q&amp;A Chain](../Question_and_Answer_Chain/README.md)
+📍 **學習進度**：[階段二 AI 代理與進階應用](../../階段二_AI_Agent核心與工具調用/README.md) ➔ [信用卡知識庫實作](../../向量資料庫與RAG/Qdrant設定/03_n8n連線與憑證設定.md#信用卡知識庫實作) ➔ **信用卡主題摘要**
 
 ---
 
@@ -16,7 +16,7 @@
 
 本工作流預設查詢 **`credit-card`** 集合（亦可一鍵切換為 `handbook`）：
 
-1. 先前往 [**範例 6（Qdrant 持久化版）**](../Question_and_Answer_Chain/RAG整合版.md) 或使用 Qdrant 控制面板建立 `credit-card` 集合（`size: 3072`、`distance: "Cosine"`），並上傳 [`信用卡權益說明.txt`](../Question_and_Answer_Chain/信用卡權益說明.txt)。
+1. 依 [信用卡知識庫實作](../../向量資料庫與RAG/Qdrant設定/03_n8n連線與憑證設定.md#信用卡知識庫實作) 建立 `credit-card` 集合，並把信用卡權益手冊寫入 Qdrant。
 2. 設定 **OpenRouter API**（`meta-llama/llama-3.3-70b-instruct:free`）與 **Google Gemini**（`models/gemini-embedding-001`）憑證。
 
 ---
@@ -70,4 +70,4 @@
 
 | ⬅️ 上一頁 | 🏠 回總覽 | 下一章 ➔ |
 | :--- | :---: | ---: |
-| [📄 範例 5 基礎版（長文摘要）](./README.md) | [🟢 階段一總覽](../README.md) | [📄 範例 6（基礎版）：Q&amp;A Chain（記憶體版）](../Question_and_Answer_Chain/README.md) |
+| [信用卡知識庫實作](../../向量資料庫與RAG/Qdrant設定/03_n8n連線與憑證設定.md#信用卡知識庫實作) | [階段二總覽](../../階段二_AI_Agent核心與工具調用/README.md) | [Qdrant 進階實作](../../向量資料庫與RAG/README.md) |

@@ -20,8 +20,8 @@
     .zone { font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 14px; font-weight: 700; fill: #1E293B; }
   </style>
 
-  <text x="600" y="38" text-anchor="middle" class="title">範例 6（RAG 整合版）：Question &amp; Answer Chain ＋ Qdrant 持久化信用卡知識庫</text>
-  <text x="600" y="64" text-anchor="middle" class="sub">拆分為「流程 A：表單建庫（執行一次）」與「流程 B：Chat Trigger 永久問答」，徹底擺脫記憶體重啟清空問題</text>
+  <text x="600" y="38" text-anchor="middle" class="title">Qdrant 信用卡知識庫 · 寫入與查詢</text>
+  <text x="600" y="64" text-anchor="middle" class="sub">表單上傳與聊天提問共用 credit-card 集合</text>
 
   <!-- 流程 A -->
   <rect x="40" y="90" width="1120" height="196" rx="14" fill="#F0F9FF" stroke="#BAE6FD" stroke-width="1.8" />
@@ -54,7 +54,7 @@
 
   <!-- 流程 B -->
   <rect x="40" y="308" width="1120" height="224" rx="14" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.8" />
-  <text x="64" y="336" class="zone">流程 B：卡友即時權益問答（Chat Trigger 永久查詢，可與範例 5 RAG 版共用 credit-card）</text>
+  <text x="64" y="336" class="zone">流程 B · 從聊天視窗提問，查詢 Qdrant 的 credit-card 集合</text>
 
   <rect x="64" y="362" width="210" height="72" rx="10" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.8" />
   <text x="169" y="392" text-anchor="middle" class="btitle">卡友提問 (Chat Trigger)</text>
@@ -62,7 +62,7 @@
 
   <rect x="330" y="362" width="235" height="72" rx="10" fill="#FFFFFF" stroke="#10B981" stroke-width="2" />
   <text x="447" y="392" text-anchor="middle" class="btitle">Question &amp; Answer Chain</text>
-  <text x="447" y="414" text-anchor="middle" class="bsub">嚴格依規章條文回覆、防幻覺</text>
+  <text x="447" y="414" text-anchor="middle" class="bsub">根據檢索到的規章片段回答</text>
 
   <rect x="625" y="354" width="245" height="66" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.6" />
   <text x="747" y="382" text-anchor="middle" class="btitle">OpenRouter 免費模型</text>

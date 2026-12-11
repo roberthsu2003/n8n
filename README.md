@@ -100,9 +100,9 @@
 
 ### 🤖 6. [AI Agent 與向量知識庫（RAG）整合](./AI_Agent/README.md)
 依真實課堂教學進度設計，結合大型語言模型（OpenRouter、NVIDIA NIM、Google Gemini）與 Qdrant 向量知識庫：
-* **[🟢 階段一：基礎專用 AI 節點 ➔ Qdrant ➔ 第 6 節點與 LINE](./AI_Agent/階段一_基礎專用AI節點/README.md)**：先學前 5 個基礎專用節點，再設定 Qdrant 向量資料庫，最後以《信用卡權益說明.txt》完成問答鏈與 LINE 智慧客服。
-* **[🔷 向量資料庫與檢索增強生成（RAG）專區](./AI_Agent/向量資料庫與RAG/README.md)**：Qdrant Cloud / Docker 設定、繁體中文嵌入模型推薦，以及共用知識庫資源。
-* **[🟡 階段二：AI Agent 與 Qdrant RAG 整合應用](./AI_Agent/階段二_AI_Agent核心與工具調用/README.md)**：前 5 個基礎節點整合 Qdrant RAG 應用、AI Agent 工具調用（記憶、YouBike、天氣新聞），以及「員工手冊」、「餐廳菜單」、「維修客服信」三大實戰。
+* **[階段一　基礎專用 AI 節點](./AI_Agent/階段一_基礎專用AI節點/README.md)**。完成六個範例，從提示詞到儲存在 n8n 記憶體的信用卡知識庫問答。
+* **[階段二　AI 代理（AI Agent）](./AI_Agent/階段二_AI_Agent核心與工具調用/README.md)**。練習對話記憶、YouBike 查詢，以及天氣與新聞工具呼叫。
+* **[進階實作　向量資料庫與檢索增強生成（RAG）](./AI_Agent/向量資料庫與RAG/README.md)**。設定 Qdrant，建立可長期保存的知識庫，再練習員工手冊、菜單推薦或維修客服信。
 
 ---
 

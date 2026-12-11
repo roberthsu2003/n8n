@@ -3,7 +3,7 @@
   "nodes": [
     {
       "parameters": {
-        "content": "## 基礎 5 整合版：Summarization Chain ＋ Qdrant 主題懶人包\n\n「**向量檢索（聚焦主題）＋ 摘要鏈（分塊濃縮）**」的黃金組合：\n1. 設定想彙整的長文主題（例如「信用卡旅遊綜合保險與理賠申請流程」）。\n2. 從 Qdrant `credit-card` 集合一次撈出最相關的 **8 個條文段落（`topK: 8`）**。\n3. 透過 **Code 節點**將 8 段條文組合成長文 `document_content`。\n4. 交給 **Summarization Chain**（自動切塊 1000 字＋重疊 200 字）濃縮為一頁式繁體中文懶人包。\n\n📌 前置準備：請先至範例 6（RAG 版）上傳 `信用卡權益說明.txt` 至 `credit-card` 集合（亦可將集合改為 `handbook` 摘要員工手冊）。",
+        "content": "## 基礎 5 整合版：Summarization Chain ＋ Qdrant 主題懶人包\n\n「**向量檢索（聚焦主題）＋ 摘要鏈（分塊濃縮）**」的黃金組合：\n1. 設定想彙整的長文主題（例如「信用卡旅遊綜合保險與理賠申請流程」）。\n2. 從 Qdrant `credit-card` 集合一次撈出最相關的 **8 個條文段落（`topK: 8`）**。\n3. 透過 **Code 節點**將 8 段條文組合成長文 `document_content`。\n4. 交給 **Summarization Chain**（自動切塊 1000 字＋重疊 200 字）濃縮為一頁式繁體中文懶人包。\n\n📌 前置準備：請先依「Qdrant 設定 → n8n 連線與憑證設定 → 信用卡知識庫實作」上傳 `信用卡權益說明.txt` 至 `credit-card` 集合（亦可將集合改為 `handbook` 摘要員工手冊）。",
         "height": 290,
         "width": 720,
         "color": 7

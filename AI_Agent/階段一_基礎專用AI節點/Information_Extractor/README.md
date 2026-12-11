@@ -1,4 +1,4 @@
-📍 **學習進度**：[🏠 階段一總覽](../README.md) ➔ **基礎範例 2（結構化抽取）** ➔ [🔷 整合 Qdrant RAG 版](./RAG整合版.md)
+📍 **學習進度**：[階段一總覽](../README.md) ➔ [範例 1 基礎提示詞](../Basic_LLM_Chain/README.md) ➔ **範例 2 資料抽取**
 
 # 基礎範例 2：Information Extractor（非結構化文字轉結構化 JSON）
 
@@ -166,4 +166,4 @@ flowchart LR
 
 | ⬅️ 上一頁 | 🏠 回總覽 | 下一章 ➔ |
 | :--- | :---: | ---: |
-| [📄 範例 1：Basic LLM Chain](../Basic_LLM_Chain/README.md) | [🟢 階段一總覽](../README.md) | [🔷 範例 2（整合 Qdrant RAG 版）](./RAG整合版.md) |
+| [📄 範例 1：Basic LLM Chain](../Basic_LLM_Chain/README.md) | [🟢 階段一總覽](../README.md) | [範例 3 情緒分流](../Sentiment_Analysis/README.md) |

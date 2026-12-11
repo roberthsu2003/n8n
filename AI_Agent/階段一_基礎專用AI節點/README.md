@@ -1,13 +1,14 @@
-📍 **學習進度**：[🏠 AI 總目錄](../README.md) ➔ **🟢 階段一：基礎專用 AI 節點** ➔ [🔷 先學 Qdrant](../向量資料庫與RAG/Qdrant設定/README.md) ➔ [🟡 階段二：整合應用](../階段二_AI_Agent核心與工具調用/README.md)
+📍 **學習進度**：[AI 教學總覽](../README.md) ➔ **階段一 基礎專用 AI 節點** ➔ [階段二 AI 代理](../階段二_AI_Agent核心與工具調用/README.md)
 
 ---
 
 # 🟢 階段一：基礎專用 AI 節點
 
-歡迎進入 **AI 應用學習第一階段**！  
-這六個節點屬於「確定性的單向處理鏈」，建議先依序學習 **前 5 個節點（純基礎版，無須外部資料庫）**，接著完成 **向量資料庫（Qdrant）** 設定，最後再實作 **範例 6：Question &amp; Answer Chain**。
+依序完成範例 1～6，從基礎提示詞走到信用卡知識庫問答。六個範例都能在 n8n 直接練習，無須事先設定 Qdrant。範例 6 使用 **記憶體向量庫（Simple Vector Store）**，重啟 n8n 後可重新執行工作流程重建。
 
-![階段一課堂教學順序：1～5 基礎節點 ➔ 先學 Qdrant ➔ 第 6 節點與 LINE 應用](./images/stage1_overview.svg)
+開始前先準備 [OpenRouter 憑證](../../openrouter/README.md)。範例 6 另需 [Google Gemini 憑證](../../雲端資料庫整合/Gemini與Gmail憑證/README.md#-google-gemini-憑證) 來生成嵌入向量（Embeddings）。
+
+![階段一學習順序。範例 1～5 基礎處理，接著做範例 6 記憶體問答，完成後可選做 LINE 應用](./images/stage1_overview.svg)
 
 ---
 
@@ -46,18 +47,20 @@
 
 ---
 
-> ⚠️ **學習範例 6 前必看：請先完成 Qdrant 設定！**  
-> 在開始 **範例 6（Question &amp; Answer Chain）** 之前，請務必先完成 **向量資料庫（Qdrant）** 註冊、建立 `credit-card` 集合與 n8n 憑證設定，再回來進行實作：  
-> 👉 [**前往設定：Qdrant 向量資料庫與 n8n 連線指南**](../向量資料庫與RAG/Qdrant設定/README.md)
+### 6. [範例 6：Question &amp; Answer Chain（記憶體知識庫問答）](./Question_and_Answer_Chain/README.md)
 
-### 6. [範例 6：Question &amp; Answer Chain（RAG 規章知識庫問答）](./Question_and_Answer_Chain/README.md)
-*標準 **檢索增強生成（RAG）** 知識庫問答！使用台灣聯合銀行《信用卡權益說明.txt》，讓 AI 嚴格依據規章條文回覆卡友提問，徹底消除模型幻覺。*
-- **學習重點**：Write／Retrieve 雙向量庫架構、檢索適配器（Vector Store Retriever）、`models/gemini-embedding-001`（3072 維）向量化與防幻覺驗證。
-- **雙版本入口**：
-  - 🧠 [基礎記憶體版教學](./Question_and_Answer_Chain/README.md)（[`Question_and_Answer_Chain.json`](./Question_and_Answer_Chain/Question_and_Answer_Chain.json)）
-  - 🔷 [**Qdrant 持久化版教學（須先設定 Qdrant）**](./Question_and_Answer_Chain/RAG整合版.md)（[`Question_and_Answer_Chain_RAG.json`](./Question_and_Answer_Chain/Question_and_Answer_Chain_RAG.json)）
-- **知識文件**：[`信用卡權益說明.txt`](./Question_and_Answer_Chain/信用卡權益說明.txt)
+用信用卡權益手冊練習 **檢索增強生成（RAG）**。先將文件寫入 n8n 記憶體，再找出相關段落交給問答鏈。
+
+- [下載工作流程](./Question_and_Answer_Chain/Question_and_Answer_Chain.json)
+- [下載信用卡權益說明](./Question_and_Answer_Chain/信用卡權益說明.txt)
+
+## 選做練習
+
+| 教學 | 練習內容 |
+| :--- | :--- |
+| [LINE 智慧客服](./Question_and_Answer_Chain_應用1/README.md) | 將記憶體知識庫問答接到 LINE。 |
+| [Google Drive 規章同步與 LINE 客服](./Question_and_Answer_Chain_應用2/README.md) | 用 Google Drive 更新規章，再載入 n8n 記憶體。建議先完成 LINE 智慧客服。 |
 
 ---
 
-[🏠 返回 AI 總目錄](../README.md) ｜ [🔷 先學 Qdrant 向量資料庫](../向量資料庫與RAG/Qdrant設定/README.md) ｜ [➡️ 前往階段二：整合應用](../階段二_AI_Agent核心與工具調用/README.md)
+[🏠 返回 AI 教學總覽](../README.md) ｜ [➡️ 前往階段二 AI 代理](../階段二_AI_Agent核心與工具調用/README.md)

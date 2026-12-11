@@ -17,12 +17,12 @@
     .bsub { font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 12px; fill: #475569; }
   </style>
 
-  <text x="600" y="38" text-anchor="middle" class="title">階段一課堂教學順序：1～5 基礎節點 ➔ 先學 Qdrant ➔ 第 6 節點與 LINE 應用</text>
-  <text x="600" y="64" text-anchor="middle" class="sub">先掌握單向處理鏈，再導入向量資料庫（Qdrant）完成規章問答；前 5 節點的 Qdrant 整合版於階段二統一實作</text>
+  <text x="600" y="38" text-anchor="middle" class="title">階段一學習順序 · 基礎專用 AI 節點</text>
+  <text x="600" y="64" text-anchor="middle" class="sub">從文字處理到信用卡知識庫問答，範例 1～6 都可在 n8n 練習</text>
 
   <!-- 區塊一：前 5 個基礎節點 -->
   <rect x="30" y="88" width="380" height="315" rx="14" fill="#F0F9FF" stroke="#BAE6FD" stroke-width="2" />
-  <text x="220" y="116" text-anchor="middle" class="zone" fill="#0369A1">一、先學習：前 5 個基礎專用節點（純基礎版）</text>
+  <text x="220" y="116" text-anchor="middle" class="zone" fill="#0369A1">範例 1～5 · 基礎文字處理</text>
 
   <rect x="52" y="134" width="336" height="44" rx="8" fill="#FFFFFF" stroke="#38BDF8" stroke-width="1.4" />
   <text x="68" y="161" class="btitle">1. Basic LLM Chain（基礎提示詞與翻譯）</text>
@@ -39,35 +39,35 @@
   <rect x="52" y="342" width="336" height="44" rx="8" fill="#FFFFFF" stroke="#38BDF8" stroke-width="1.4" />
   <text x="68" y="369" class="btitle">5. Summarization Chain（長文分塊濃縮）</text>
 
-  <!-- 區塊二：先學 Qdrant -->
+  <!-- 範例 6：記憶體知識庫 -->
   <rect x="455" y="138" width="270" height="210" rx="14" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2" />
-  <text x="590" y="170" text-anchor="middle" class="zone" fill="#6D28D9">二、銜接必學：Qdrant 設定</text>
+  <text x="590" y="170" text-anchor="middle" class="zone" fill="#6D28D9">範例 6 · 記憶體知識庫問答</text>
   <rect x="475" y="192" width="230" height="60" rx="10" fill="#FFFFFF" stroke="#A78BFA" stroke-width="1.4" />
-  <text x="590" y="218" text-anchor="middle" class="btitle">向量資料庫核心觀念</text>
-  <text x="590" y="238" text-anchor="middle" class="bsub">3072 維 Gemini 嵌入模型</text>
+  <text x="590" y="218" text-anchor="middle" class="btitle">問答鏈</text>
+  <text x="590" y="238" text-anchor="middle" class="bsub">Question &amp; Answer Chain</text>
 
   <rect x="475" y="268" width="230" height="60" rx="10" fill="#FFFFFF" stroke="#A78BFA" stroke-width="1.4" />
-  <text x="590" y="294" text-anchor="middle" class="btitle">Qdrant Cloud / Docker</text>
-  <text x="590" y="314" text-anchor="middle" class="bsub">建立 credit-card 等集合</text>
+  <text x="590" y="294" text-anchor="middle" class="btitle">向量暫存在 n8n 記憶體</text>
+  <text x="590" y="314" text-anchor="middle" class="bsub">重啟後重新執行即可重建</text>
 
-  <!-- 區塊三：第 6 節點與 LINE 應用 -->
+  <!-- 選做練習 -->
   <rect x="770" y="88" width="400" height="315" rx="14" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="2" />
-  <text x="970" y="116" text-anchor="middle" class="zone" fill="#047857">三、再學習：第 6 個節點與 LINE 應用</text>
+  <text x="970" y="116" text-anchor="middle" class="zone" fill="#047857">選做 · LINE 客服應用</text>
 
   <rect x="792" y="138" width="356" height="82" rx="10" fill="#FFFFFF" stroke="#10B981" stroke-width="1.8" />
-  <text x="810" y="166" class="btitle">6. Question &amp; Answer Chain（問答鏈）</text>
-  <text x="810" y="188" class="bsub">改用《信用卡權益說明.txt》</text>
-  <text x="810" y="206" class="bsub">含記憶體入門版 ＋ Qdrant 持久化版</text>
+  <text x="810" y="166" class="btitle">將信用卡問答接到 LINE</text>
+  <text x="810" y="188" class="bsub">延續同一份信用卡權益手冊</text>
+  <text x="810" y="206" class="bsub">兩份範本皆使用記憶體向量庫</text>
 
   <rect x="792" y="232" width="356" height="68" rx="10" fill="#FFFFFF" stroke="#10B981" stroke-width="1.4" />
-  <text x="810" y="260" class="btitle">7. 應用 1：LINE 智慧客服整合</text>
-  <text x="810" y="280" class="bsub">LINE Webhook ＋ 清除 Markdown 美化排版</text>
+  <text x="810" y="260" class="btitle">應用 1 · LINE 智慧客服</text>
+  <text x="810" y="280" class="bsub">用 LINE 訊息觸發問答</text>
 
   <rect x="792" y="312" width="356" height="68" rx="10" fill="#FFFFFF" stroke="#10B981" stroke-width="1.4" />
-  <text x="810" y="340" class="btitle">8. 應用 2：Google Drive + LINE 高可用</text>
-  <text x="810" y="360" class="bsub">動態同步規章 ＋ Respond to Webhook 防重送</text>
+  <text x="810" y="340" class="btitle">應用 2 · Google Drive 規章同步</text>
+  <text x="810" y="360" class="bsub">重新載入更新後的規章</text>
 
   <!-- 連接箭頭 -->
   <line x1="410" y1="243" x2="455" y2="243" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arrow)" />
-  <line x1="725" y1="243" x2="770" y2="243" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arrow)" />
+  <line x1="725" y1="243" x2="770" y2="243" stroke="#2563EB" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#arrow)" />
 </svg>

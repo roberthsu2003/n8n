@@ -1,4 +1,4 @@
-📍 **學習進度**：[🏠 階段一總覽](../README.md) ➔ **基礎範例 3（情緒分流）** ➔ [🔷 整合 Qdrant RAG 版](./RAG整合版.md)
+📍 **學習進度**：[階段一總覽](../README.md) ➔ [範例 2 資料抽取](../Information_Extractor/README.md) ➔ **範例 3 情緒分流**
 
 # 基礎範例 3：Sentiment Analysis（AI 語意情緒分流與客訴預警）
 
@@ -166,4 +166,4 @@ flowchart LR
 
 | ⬅️ 上一頁 | 🏠 回總覽 | 下一章 ➔ |
 | :--- | :---: | ---: |
-| [📄 範例 2：Information Extractor](../Information_Extractor/README.md) | [🟢 階段一總覽](../README.md) | [🔷 範例 3（整合 Qdrant RAG 版）](./RAG整合版.md) |
+| [📄 範例 2：Information Extractor](../Information_Extractor/README.md) | [🟢 階段一總覽](../README.md) | [範例 4 意圖分類](../Text_Classifier/README.md) |

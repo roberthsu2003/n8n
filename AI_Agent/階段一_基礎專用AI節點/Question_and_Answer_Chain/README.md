@@ -1,43 +1,33 @@
-📍 **學習進度**：[🏠 階段一總覽](../README.md) ➔ **基礎範例 6（記憶體向量庫入門）** ➔ [🔷 整合 Qdrant RAG 持久化版](./RAG整合版.md) ➔ [📱 範例 7：LINE 智慧客服](../Question_and_Answer_Chain_應用1/README.md)
+📍 **學習進度**：[🏠 階段一總覽](../README.md) ➔ [範例 5 長文摘要](../Summarization_Chain/README.md) ➔ **範例 6 記憶體問答**
 
 ---
 
-# 基礎範例 6：Question &amp; Answer Chain（RAG 規章知識庫問答）
+# 基礎範例 6：Question &amp; Answer Chain（記憶體知識庫問答）
 
-> 🎯 **本課核心目標**：使用台灣聯合銀行 [**《信用卡權益說明.txt》**](./信用卡權益說明.txt) 實作 n8n 標準的 **檢索增強生成（RAG）** 問答架構，讓 AI 嚴格依據真實權益手冊回答卡友提問，**徹底消除胡言亂語與模型幻覺**！
+本課用 [《信用卡權益說明.txt》](./信用卡權益說明.txt) 練習 **檢索增強生成（RAG）**。工作流程先找出相關條文，再交給模型回答。
+
+> **知識庫暫存在 n8n 記憶體。** 寫入和查詢都使用 **記憶體向量庫（Simple Vector Store）**。重新啟動 n8n 後，向量庫會清空。原始文字已預載於「載入信用卡權益說明」節點，再按一次 `Execute workflow` 就會重建向量庫並執行問答。這個範例只需 OpenRouter 和 Gemini 憑證，無須設定 Qdrant。 [n8n 節點說明](https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.vectorstoreinmemory#vector-store-data-isnt-persistent)
+
+[下載工作流程](./Question_and_Answer_Chain.json) · [設定與執行步驟](#run-workflow) · [測試題庫](#六測試題庫對應信用卡權益說明txt防幻覺驗證)
 
 ---
 
 ## 🧭 一、核心觀念：什麼是檢索增強生成（RAG）？
 
-在金融與客服問答中，通用 **大型語言模型（LLM）** 常會憑空編造年費門檻或回饋上限，這稱為 **模型幻覺（Hallucination）**。
-
-```text
-┌────────────────────────────────────────────────────────────────────────┐
-│ 💡 生活化比喻：                                                        │
-│ RAG =「開書考試」。不是要 AI 硬背整本信用卡手冊，而是先幫它翻到對的那一頁！│
-└────────────────────────────────────────────────────────────────────────┘
-```
-
-| 做法 | 運作方式 | 優點 | 致命缺點 |
-| :--- | :--- | :---: | :--- |
-| **1. 直接問大型語言模型** | 直接提問：「*尊榮卡次年刷多少免年費？*」 | 速度快 | ❌ 模型不知道台灣聯合銀行這張虛構卡規，只能**憑空瞎編** |
-| **2. 整份塞進提示詞** | 把整份 1.3 萬字的信用卡權益手冊貼在提示詞裡 | 資訊完整 | ❌ 耗費大量字元額度、超過免費模型上限，且容易漏看中間條文 |
-| **3. 檢索增強生成（RAG，本課做法）** | 先檢索最相關的 5 個切片段落，再交給模型回答 | 準確、省額度 | ✅ **精準防幻覺、可追溯條文、大幅節省呼叫成本** |
+把檢索增強生成想成開書作答。問到「尊榮卡次年刷多少可以免年費？」時，流程先從手冊找出最多 5 個最相關的片段，再交給 **大型語言模型（LLM）** 組織答案。可以用本頁測試題核對免年費門檻、回饋上限，以及模型遇到手冊未載明的問題時怎麼回答。
 
 ---
 
-## 🏗️ 二、工作流程全景架構（寫入端 vs 查詢端）
+## 🏗️ 二、工作流程架構（寫入與查詢）
 
 在 n8n 中，標準問答鏈由 **「寫入端（建立知識庫）」** 與 **「查詢端（檢索與回答）」** 兩條路線組成：
 
 ![範例 6 基礎版：Question & Answer Chain（記憶體向量庫 RAG 入門）](./images/Question_and_Answer_Chain_architecture.svg)
 
-> 📌 **關鍵架構提醒**：
-> 1. **為什麼畫面上會有兩顆向量資料庫節點？**  
->    - `Insert` 模式才有 `Document` 插槽，負責把《信用卡權益說明》切片寫入資料庫。  
->    - `Retrieve` 模式只有 `Embedding` 插槽，負責提供語意檢索。一顆節點無法同時兼具兩種插槽，因此必須拆為兩顆！  
-> 2. **記憶體生命週期限制**：基礎版使用 **記憶體向量庫（In-Memory Vector Store）**，資料僅暫存於記憶體中，重啟 n8n 後即清空；若想升級為永久保存、重啟不遺失的企業版知識庫，請前往 👉 [**範例 6（整合 Qdrant RAG 持久化版）**](./RAG整合版.md)。
+| 畫布節點 | 在這份範例的工作 |
+| :--- | :--- |
+| 寫入向量資料庫（`Insert`） | 讀取手冊全文，切成片段，再用 Gemini 生成嵌入向量（Embeddings），存入 n8n 記憶體。 |
+| 記憶體向量庫（`Retrieve`） | 使用同一個記憶體鍵（`Memory Key`）找到剛寫入的資料，透過檢索器（Vector Store Retriever）把最相關的片段交給問答鏈。 |
 
 ---
 
@@ -52,7 +42,8 @@
 
 | 斷點現象 | 原因說明 | 正確接法 |
 | :--- | :--- | :--- |
-| 🔴 **問答鏈底部 `Retriever *` 亮紅燈** | 問答鏈要求檢索器型別，無法直接連向量資料庫 | 先接 **`Vector Store Retriever`**（`topK: 5`），再從其底部連至 **`In-Memory Vector Store`** |
+| 🔴 **問答鏈底部 `Retriever *` 亮紅燈** | 問答鏈需要檢索器 | 先接 `Vector Store Retriever`（`topK: 5`），再從其底部連至 `In-Memory Vector Store`（節點類型為 `Simple Vector Store`）。 |
+| 查詢時沒有可用的知識片段 | 寫入端尚未執行，或兩端使用了不同的記憶體鍵 | 從起點執行完整工作流程，確認兩個向量庫節點採用相同的 `Memory Key`。 |
 | 🔴 **資料載入器底部 `Text Splitter *` 亮紅燈** | 長文本必須經過文本切片器分割才能計算向量 | 接上 **`Recursive Character Text Splitter`**（`Chunk Size: 600`、`Chunk Overlap: 120`） |
 | 🔴 **模型或嵌入節點亮紅燈** | 尚未選取對應的 API 憑證 | 聊天模型選取 **`OpenRouter API`**；嵌入模型選取 **`Google Gemini`** |
 | 🔴 **`The value "string" is not supported!`** | 預設資料載入器型別誤選為 `string` | 將 `Type of Data` 改選為 **`JSON`**，`JSON Mode` 選 `Expression` 並填入 `={{ $json.policy_text }}` |
@@ -73,10 +64,11 @@
    - **鐵則**：寫入端與查詢端必須連接**同一顆嵌入節點**，確保向量空間維度完全對齊。
    - 📘 尚未申請憑證請參考：[**Google Gemini 憑證設定**](../../../雲端資料庫整合/Gemini與Gmail憑證/README.md)
 
-> 💡 **為什麼記憶體版不用手動建表設維度？**  
-> **記憶體向量庫（In-Memory Vector Store）** 會自動依傳入的陣列長度建立暫存空間；只有切換到外部實體向量資料庫（如 **Qdrant**）建立集合時，才必須手動指定 `size: 3072`、`distance: "Cosine"`。
+> 本範例的嵌入模型輸出 3072 維向量。記憶體向量庫直接存入這些向量，匯入工作流程後即可練習。
 
 ---
+
+<a name="六測試題庫對應信用卡權益說明txt防幻覺驗證"></a>
 
 ## 🎯 六、測試題庫（對應《信用卡權益說明.txt》防幻覺驗證）
 
@@ -100,14 +92,16 @@
 
 ---
 
+<a name="run-workflow"></a>
+
 ## ⚙️ 七、設定與執行步驟
 
 1. **匯入流程**：下載 [`Question_and_Answer_Chain.json`](./Question_and_Answer_Chain.json) 並匯入 n8n 畫布。
 2. **綁定憑證**：
    - **OpenRouter 免費模型** ➔ 選取您的 `OpenRouter API` 憑證。
    - **Embeddings Google Gemini** ➔ 選取您的 `Google Gemini` 憑證。
-3. **執行測試**：點擊畫布下方的 **Execute workflow**（每次重啟 n8n 後須從起點完整跑過一次寫入端）。
-4. **檢視成果**：打開「整理與輸出政策解答」節點，確認 `rag_answer` 是否精準列出年費與海外回饋細節。
+3. 點擊畫布下方的 **Execute workflow**，讓流程依序完成寫入和查詢。重新啟動 n8n 後，再從起點執行一次。
+4. 打開「整理與輸出政策解答」節點，將 `rag_answer` 與上方題庫的預設題答案核對。
 
 ---
 
@@ -131,4 +125,7 @@
 
 | ⬅️ 上一頁 | 🏠 回總覽 | 下一章 ➔ |
 | :--- | :---: | ---: |
-| [📄 範例 5（RAG 版）：主題懶人包](../Summarization_Chain/RAG整合版.md) | [🟢 階段一總覽](../README.md) | [🔷 範例 6（Qdrant 持久化版）](./RAG整合版.md) |
+| [範例 5 長文摘要](../Summarization_Chain/README.md) | [階段一總覽](../README.md) | [階段二 AI 代理](../../階段二_AI_Agent核心與工具調用/README.md) |
+
+- 想從 LINE 提問，可接著做 [LINE 智慧客服](../Question_and_Answer_Chain_應用1/README.md)。
+- 想讓知識庫在 n8n 重啟後仍可查詢，可前往 [Qdrant 信用卡知識庫練習](../../向量資料庫與RAG/Qdrant設定/03_n8n連線與憑證設定.md#信用卡知識庫實作)。

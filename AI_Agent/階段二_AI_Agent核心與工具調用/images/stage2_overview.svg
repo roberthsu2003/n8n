@@ -17,52 +17,55 @@
     .bsub { font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 12px; fill: #475569; }
   </style>
 
-  <text x="600" y="38" text-anchor="middle" class="title">階段二：Qdrant 與 AI 代理（AI Agent）整合應用總覽</text>
-  <text x="600" y="64" text-anchor="middle" class="sub">結合已學過的「基礎 AI 節點」與「Qdrant 向量知識庫」，正式邁入企業實戰與自主代理工具調用</text>
+  <text x="600" y="38" text-anchor="middle" class="title">階段二 · AI 代理（AI Agent）與知識庫應用</text>
+  <text x="600" y="64" text-anchor="middle" class="sub">先練習對話和工具，再建置一個知識庫，最後將同一集合用於其他節點</text>
 
-  <!-- 左欄：前 5 節點整合 RAG -->
-  <rect x="30" y="90" width="360" height="295" rx="14" fill="#ECFDF5" stroke="#10B981" stroke-width="2" />
-  <text x="210" y="120" text-anchor="middle" class="zone" fill="#047857">一、基礎節點整合 Qdrant RAG</text>
-  <rect x="50" y="138" width="320" height="40" rx="8" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.3" />
-  <text x="64" y="163" class="btitle">1-RAG：Basic LLM ＋ 員工手冊</text>
-  <rect x="50" y="185" width="320" height="40" rx="8" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.3" />
-  <text x="64" y="210" class="btitle">2-RAG：Extractor ＋ 素食菜單過濾</text>
-  <rect x="50" y="232" width="320" height="40" rx="8" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.3" />
-  <text x="64" y="257" class="btitle">3-RAG：Sentiment ＋ 保固客訴安撫</text>
-  <rect x="50" y="279" width="320" height="40" rx="8" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.3" />
-  <text x="64" y="304" class="btitle">4-RAG：Classifier ＋ 專員查 FAQ</text>
-  <rect x="50" y="326" width="320" height="40" rx="8" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.3" />
-  <text x="64" y="351" class="btitle">5-RAG：Summarization ＋ 懶人包</text>
+  <g transform="translate(-390 0)">
+    <rect x="420" y="90" width="360" height="295" rx="14" fill="#FEFCE8" stroke="#CA8A04" stroke-width="2" />
+    <text x="600" y="120" text-anchor="middle" class="zone" fill="#B45309">一、AI 代理（AI Agent）核心練習</text>
+    <rect x="440" y="142" width="320" height="66" rx="10" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.5" />
+    <text x="458" y="170" class="btitle">智能客服聊天機器人</text>
+    <text x="458" y="190" class="bsub">Chat Trigger ＋ 連續對話記憶（Memory）</text>
 
-  <!-- 中欄：AI Agent 核心與 API 工具 -->
-  <rect x="420" y="90" width="360" height="295" rx="14" fill="#FEFCE8" stroke="#CA8A04" stroke-width="2" />
-  <text x="600" y="120" text-anchor="middle" class="zone" fill="#B45309">二、AI Agent 核心與外部 API 工具</text>
-  <rect x="440" y="142" width="320" height="66" rx="10" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.5" />
-  <text x="458" y="170" class="btitle">智能客服聊天機器人</text>
-  <text x="458" y="190" class="bsub">Chat Trigger ＋ 連續對話記憶（Memory）</text>
+    <rect x="440" y="220" width="320" height="66" rx="10" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.5" />
+    <text x="458" y="248" class="btitle">臺北市 YouBike 2.0 即時查詢</text>
+    <text x="458" y="268" class="bsub">掛載單一 HTTP Request API 工具</text>
 
-  <rect x="440" y="220" width="320" height="66" rx="10" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.5" />
-  <text x="458" y="248" class="btitle">臺北市 YouBike 2.0 即時查詢</text>
-  <text x="458" y="268" class="bsub">掛載單一 HTTP Request API 工具</text>
+    <rect x="440" y="298" width="320" height="66" rx="10" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.5" />
+    <text x="458" y="326" class="btitle">即時天氣與新聞助理</text>
+    <text x="458" y="346" class="bsub">多工具自主決策 ＋ $fromAI() 動態參數</text>
+  </g>
 
-  <rect x="440" y="298" width="320" height="66" rx="10" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.5" />
-  <text x="458" y="326" class="btitle">即時天氣與新聞助理</text>
-  <text x="458" y="346" class="bsub">多工具自主決策 ＋ $fromAI() 動態參數</text>
+  <g transform="translate(-390 0)">
+    <rect x="810" y="90" width="360" height="295" rx="14" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2" />
+    <text x="990" y="120" text-anchor="middle" class="zone" fill="#6D28D9">二、Qdrant 知識庫實作</text>
+    <rect x="830" y="142" width="320" height="66" rx="10" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.5" />
+    <text x="848" y="170" class="btitle">05 公司員工手冊問答機器人</text>
+    <text x="848" y="190" class="bsub">建立 handbook 集合 · 記憶多輪追問</text>
 
-  <!-- 右欄：AI Agent ＋ Qdrant 三大企業實戰 -->
-  <rect x="810" y="90" width="360" height="295" rx="14" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2" />
-  <text x="990" y="120" text-anchor="middle" class="zone" fill="#6D28D9">三、AI Agent ＋ Qdrant 企業實戰</text>
-  <rect x="830" y="142" width="320" height="66" rx="10" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.5" />
-  <text x="848" y="170" class="btitle">05 公司員工手冊問答機器人</text>
-  <text x="848" y="190" class="bsub">建立 handbook 集合 · 記憶多輪追問</text>
+    <rect x="830" y="220" width="320" height="66" rx="10" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.5" />
+    <text x="848" y="248" class="btitle">06 餐廳菜單智慧推薦</text>
+    <text x="848" y="268" class="bsub">建立 menu 集合 · 素食與預算雙工具推薦</text>
 
-  <rect x="830" y="220" width="320" height="66" rx="10" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.5" />
-  <text x="848" y="248" class="btitle">06 餐廳菜單智慧推薦</text>
-  <text x="848" y="268" class="bsub">建立 menu 集合 · 素食與預算雙工具推薦</text>
+    <rect x="830" y="298" width="320" height="66" rx="10" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.5" />
+    <text x="848" y="326" class="btitle">07 維修中心客服信自動回覆</text>
+    <text x="848" y="346" class="bsub">repair-faq ＋ Gmail 草稿 ＋ Supabase 工單</text>
+  </g>
 
-  <rect x="830" y="298" width="320" height="66" rx="10" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.5" />
-  <text x="848" y="326" class="btitle">07 維修中心客服信自動回覆</text>
-  <text x="848" y="346" class="bsub">repair-faq ＋ Gmail 草稿 ＋ Supabase 工單</text>
+  <g transform="translate(780 0)">
+    <rect x="30" y="90" width="360" height="295" rx="14" fill="#ECFDF5" stroke="#10B981" stroke-width="2" />
+    <text x="210" y="120" text-anchor="middle" class="zone" fill="#047857">三、共用知識庫延伸練習</text>
+    <rect x="50" y="138" width="320" height="40" rx="8" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.3" />
+    <text x="64" y="163" class="btitle">1-RAG：Basic LLM ＋ 員工手冊</text>
+    <rect x="50" y="185" width="320" height="40" rx="8" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.3" />
+    <text x="64" y="210" class="btitle">2-RAG：Extractor ＋ 素食菜單過濾</text>
+    <rect x="50" y="232" width="320" height="40" rx="8" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.3" />
+    <text x="64" y="257" class="btitle">3-RAG：Sentiment ＋ 保固客訴安撫</text>
+    <rect x="50" y="279" width="320" height="40" rx="8" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.3" />
+    <text x="64" y="304" class="btitle">4-RAG：Classifier ＋ 專員查 FAQ</text>
+    <rect x="50" y="326" width="320" height="40" rx="8" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.3" />
+    <text x="64" y="351" class="btitle">5-RAG：Summarization ＋ 懶人包</text>
+  </g>
 
   <line x1="390" y1="238" x2="420" y2="238" stroke="#2563EB" stroke-width="2" marker-end="url(#arrow)" />
   <line x1="780" y1="238" x2="810" y2="238" stroke="#2563EB" stroke-width="2" marker-end="url(#arrow)" />

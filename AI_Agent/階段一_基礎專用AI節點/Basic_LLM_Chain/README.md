@@ -1,4 +1,4 @@
-📍 **學習進度**：[🏠 階段一總覽](../README.md) ➔ **基礎範例 1（純提示詞）** ➔ [🔷 整合 Qdrant RAG 版](./RAG整合版.md)
+📍 **學習進度**：[階段一總覽](../README.md) ➔ **範例 1 基礎提示詞**
 
 # 基礎範例 1：Basic LLM Chain（基礎提示詞與文字生成）
 
@@ -120,4 +120,4 @@ flowchart LR
 
 | ⬅️ 上一頁 | 🏠 回總覽 | 下一章 ➔ |
 | :--- | :---: | ---: |
-| — | [🟢 階段一總覽](../README.md) | [🔷 範例 1（整合 Qdrant RAG 版）](./RAG整合版.md) |
+| — | [🟢 階段一總覽](../README.md) | [範例 2 資料抽取](../Information_Extractor/README.md) |

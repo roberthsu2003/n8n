@@ -1,47 +1,49 @@
-📍 **學習進度**：[🏠 AI 總目錄](../README.md) ➔ [🟢 階段一：基礎專用 AI 節點](../階段一_基礎專用AI節點/README.md) ➔ **🔷 向量資料庫與 RAG** ➔ [🟡 階段二：AI Agent 核心與工具調用](../階段二_AI_Agent核心與工具調用/README.md)
+📍 **學習進度**：[AI 教學總覽](../README.md) ➔ [階段一 基礎專用 AI 節點](../階段一_基礎專用AI節點/README.md) ➔ [階段二 AI 代理](../階段二_AI_Agent核心與工具調用/README.md) ➔ **Qdrant 進階實作**
 
 ---
 
 # 🔷 向量資料庫與檢索增強生成（RAG）實戰專區
 
-歡迎來到 **向量資料庫與檢索增強生成（RAG）專區**！在學完 [🟢 階段一：基礎專用 AI 節點](../階段一_基礎專用AI節點/README.md) 的單向處理鏈後，下一步就是讓工作流擁有**可長期保存、可跨範例共用的私有知識庫**，不再受限於重啟就會清空的記憶體向量庫。
+想讓知識庫在 n8n 重啟後仍可查詢，或供多個工作流程共用時，可以將文件存入 Qdrant。第一次做檢索增強生成（RAG），可先練習 [階段一的記憶體問答](../階段一_基礎專用AI節點/Question_and_Answer_Chain/README.md)。
 
-本專區使用 **Qdrant Cloud**（免綁信用卡，亦附 **Qdrant Docker 地端自架**指南），搭配免費的 Google **`models/gemini-embedding-001`** 嵌入模型（`3072` 維）與 **OpenRouter 免費聊天模型**，串聯起階段一 6 大專用節點的整合應用與 3 個進階 **AI 代理（AI Agent）** 實戰範例。
-
-> 💡 **AI 協作時代學習法**：在完成基礎節點設定並透過 **模型上下文協定（MCP）** 連線 AI 助理後，您可以直接複製下方各範例折疊區塊（`<details>`）內的 **「AI 賦能延伸實作」** 提詞，交由 AI 助理替您在畫布上自動擴充進階邏輯。
+1. 選擇 **Qdrant Cloud** 或 **Qdrant Docker**，完成下方的 [前置設定](#qdrant-setup)。
+2. 決定要做哪個題目，依 [集合對照表](#qdrant-collections) 建立該集合並寫入文件。
+3. 執行範例的查詢端確認有回覆，再用同一集合練習其他節點。
 
 ![共用 4 個 Qdrant 知識庫：串聯基礎節點與 AI 代理實戰](./images/rag_qdrant_roadmap.svg)
 
 ---
 
+<a name="qdrant-setup"></a>
+
 ## 🔑 一、前置設定與憑證準備
 
 本章使用的服務皆提供免費方案，**不需要綁定信用卡**：
 
-1. 🔷 **[Qdrant Cloud 註冊與連線設定](./Qdrant設定/README.md)**（必讀：包含核心觀念、圖形介面操作、n8n 憑證與繁體中文嵌入模型推薦）
-2. 🐳 **[Qdrant Docker 地端安裝與 n8n 連線指南](./Qdrant_Docker設定/README.md)**（選讀：想把資料留在自己電腦且永不休眠時參考，與雲端版只需切換憑證即可互通）
-3. 🌐 **[OpenRouter 多模型聚合平台設定](../../openrouter/README.md)**（階段一 RAG 版預設使用免費端點 `meta-llama/llama-3.3-70b-instruct:free`）
-4. 🤖 **[Google Gemini 與 Gmail 憑證設定](../../雲端資料庫整合/Gemini與Gmail憑證/README.md)**（用於 `models/gemini-embedding-001` 向量化與範例 07 的 Gmail 收發草稿）
-5. 🐘 **[Supabase 設定與 n8n 連線指南](../../雲端資料庫整合/Supabase設定/README.md)**（僅範例 07 儲存客服工單時需要）
+- **資料庫擇一**。使用 [Qdrant Cloud 註冊與連線設定](./Qdrant設定/README.md)，或使用 [Qdrant Docker 地端安裝與連線設定](./Qdrant_Docker設定/README.md)。
+- **模型憑證**。依工作流程設定 [OpenRouter](../../openrouter/README.md) 的聊天模型，以及 [Google Gemini](../../雲端資料庫整合/Gemini與Gmail憑證/README.md#-google-gemini-憑證) 的嵌入模型 `models/gemini-embedding-001`。
+- **維修客服信專用**。加上 [Gmail 憑證](../../雲端資料庫整合/Gemini與Gmail憑證/README.md#-gmail-憑證) 與 [Supabase 連線](../../雲端資料庫整合/Supabase設定/README.md)。
 
 ---
 
+<a name="qdrant-collections"></a>
+
 ## 🗂️ 二、4 個共用 Qdrant 集合（Collection）規格與對應總表
 
-本專案採用「**建置一次知識庫，多範例共用查詢**」的教學設計。只要在 Qdrant 建立以下 4 個集合（全部設定 `size: 3072`、`distance: "Cosine"`），即可同時操作 **階段一前 6 個整合 RAG 版** 與 **進階 AI 代理實戰範例**：
+每次先建立本次實作需要的集合，再依「建庫與查詢範本」欄寫入資料。四個集合都使用 `size: 3072`、`distance: "Cosine"`。
 
-| 集合（Collection）名稱 | 資料來源檔案 | 階段一：基礎專用 AI 節點（RAG 版） | 進階實戰：AI 代理（AI Agent） |
+| 集合（Collection）名稱 | 資料來源檔案 | 建庫與查詢範本 | 共用集合的延伸練習 |
 | :---: | :--- | :--- | :--- |
-| **`handbook`** | [`星橋數位員工手冊.md`](./05_公司員工手冊問答機器人/星橋數位員工手冊.md) | [範例 1：Basic LLM Chain（RAG 版）](../階段一_基礎專用AI節點/Basic_LLM_Chain/RAG整合版.md) | [範例 05：公司員工手冊問答機器人](./05_公司員工手冊問答機器人/README.md) |
-| **`menu`**<br/>*(須建 `metadata.素食` 索引)* | [`巷弄食堂菜單.csv`](./06_餐廳菜單智慧推薦/巷弄食堂菜單.csv) | [範例 2：Information Extractor（RAG 版）](../階段一_基礎專用AI節點/Information_Extractor/RAG整合版.md) | [範例 06：餐廳菜單智慧推薦](./06_餐廳菜單智慧推薦/README.md) |
-| **`repair-faq`** | [`快修通維修服務FAQ.md`](./07_維修中心客服信自動回覆/快修通維修服務FAQ.md) | [範例 3：Sentiment Analysis（RAG 版）](../階段一_基礎專用AI節點/Sentiment_Analysis/RAG整合版.md)<br/>[範例 4：Text Classifier（RAG 版）](../階段一_基礎專用AI節點/Text_Classifier/RAG整合版.md) | [範例 07：維修中心客服信自動回覆](./07_維修中心客服信自動回覆/README.md) |
-| **`credit-card`** | [`信用卡權益說明.txt`](../階段一_基礎專用AI節點/Question_and_Answer_Chain/信用卡權益說明.txt) | [範例 5：Summarization Chain（RAG 版）](../階段一_基礎專用AI節點/Summarization_Chain/RAG整合版.md)<br/>[範例 6：Question &amp; Answer Chain（RAG 版）](../階段一_基礎專用AI節點/Question_and_Answer_Chain/RAG整合版.md) | 可延伸升級 [範例 7](../階段一_基礎專用AI節點/Question_and_Answer_Chain_應用1/README.md) 與 [範例 8](../階段一_基礎專用AI節點/Question_and_Answer_Chain_應用2/README.md) 的 LINE 客服 |
+| **`handbook`** | [`星橋數位員工手冊.md`](./05_公司員工手冊問答機器人/星橋數位員工手冊.md) | [範例 05：公司員工手冊問答機器人](./05_公司員工手冊問答機器人/README.md) | [範例 1：Basic LLM Chain（RAG 版）](../階段一_基礎專用AI節點/Basic_LLM_Chain/RAG整合版.md) |
+| **`menu`**<br/>*(須建 `metadata.素食` 索引)* | [`巷弄食堂菜單.csv`](./06_餐廳菜單智慧推薦/巷弄食堂菜單.csv) | [範例 06：餐廳菜單智慧推薦](./06_餐廳菜單智慧推薦/README.md) | [範例 2：Information Extractor（RAG 版）](../階段一_基礎專用AI節點/Information_Extractor/RAG整合版.md) |
+| **`repair-faq`** | [`快修通維修服務FAQ.md`](./07_維修中心客服信自動回覆/快修通維修服務FAQ.md) | [範例 07：維修中心客服信自動回覆](./07_維修中心客服信自動回覆/README.md) | [範例 3：Sentiment Analysis（RAG 版）](../階段一_基礎專用AI節點/Sentiment_Analysis/RAG整合版.md)<br/>[範例 4：Text Classifier（RAG 版）](../階段一_基礎專用AI節點/Text_Classifier/RAG整合版.md) |
+| **`credit-card`** | [`信用卡權益說明.txt`](../階段一_基礎專用AI節點/Question_and_Answer_Chain/信用卡權益說明.txt) | [信用卡知識庫實作](./Qdrant設定/03_n8n連線與憑證設定.md#信用卡知識庫實作) | [信用卡主題摘要](../階段一_基礎專用AI節點/Summarization_Chain/RAG整合版.md) |
 
 ---
 
 ## 🚀 三、Qdrant ＋ AI 代理（AI Agent）實戰範例
 
-> ⚠️ **先修提醒**：實作以下 3 個整合 **AI 代理（AI Agent）**、**對話記憶（Memory）** 與 **結構化輸出解析器（Structured Output Parser）** 的進階範例前，建議先具備 [🟢 階段一](../階段一_基礎專用AI節點/README.md) 與 [🟡 階段二](../階段二_AI_Agent核心與工具調用/README.md) 的基本操作概念。
+> 建議先完成 [階段二的 AI 代理核心練習](../階段二_AI_Agent核心與工具調用/README.md#一ai-代理核心練習)，再選下面一個實作。
 
 ### 1. [範例 05：公司員工手冊問答機器人](./05_公司員工手冊問答機器人/README.md)
 
@@ -143,6 +145,6 @@
 
 ---
 
-| ⬅️ 上一階段 | 🏠 回總覽 | 下一階段 ➔ |
+| ⬅️ 先修 | 🏠 回總覽 | 開始建庫 ➔ |
 | :--- | :---: | ---: |
-| [🟢 階段一：基礎專用 AI 節點](../階段一_基礎專用AI節點/README.md) | [🏠 AI 總目錄](../README.md) | [🟡 階段二：AI Agent 核心與工具調用](../階段二_AI_Agent核心與工具調用/README.md) |
+| [階段二 AI 代理](../階段二_AI_Agent核心與工具調用/README.md) | [AI 教學總覽](../README.md) | [依集合選擇建庫範本](#qdrant-collections) |

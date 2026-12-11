@@ -5,12 +5,12 @@
 ## 目錄
 
 - [Qdrant Cloud vs Qdrant Docker 怎麼選？](#-qdrant-cloud-vs-qdrant-docker-怎麼選)
-- [運作架構原理](#-運作架構原理)
+- [運作架構原理](#docker-architecture)
 - [前置準備](#-前置準備)
 - [方式一：使用 docker run 快速啟動（最簡單）](#-方式一使用-docker-run-快速啟動最簡單)
 - [方式二：使用 Docker Compose 管理（推薦與 n8n 整合）](#-方式二使用-docker-compose-管理推薦與-n8n-整合)
 - [驗證安裝與使用內建 Web Dashboard](#️-驗證安裝與使用內建-web-dashboard)
-- [建立 3072 維 Collection（對應 gemini-embedding-001）](#-建立-3072-維-collection對應-gemini-embedding-001)
+- [建立 3072 維 Collection（對應 gemini-embedding-001）](#docker-create-collection)
 - [在 n8n 建立地端 Qdrant 憑證（關鍵連線網址對照）](#-在-n8n-建立地端-qdrant-憑證關鍵連線網址對照)
 - [版本更新、資料備份與完整重置](#-版本更新資料備份與完整重置)
 - [常見問題排錯](#️-常見問題排錯)
@@ -31,6 +31,8 @@
 > 💡 **切換零成本**：範例 05～07 使用相同版本的 Qdrant API，只要在 n8n 把 Qdrant 節點的憑證從 `Qdrant` 切換為 `Qdrant Docker`，工作流完全不用修改就能無痛切換！
 
 ---
+
+<a name="docker-architecture"></a>
 
 ## 🏗️ 運作架構原理
 
@@ -163,6 +165,8 @@ curl http://localhost:6333/healthz
 
 ---
 
+<a name="docker-create-collection"></a>
+
 ## 🗂️ 建立 3072 維 Collection（對應 gemini-embedding-001）
 
 打開 `http://localhost:6333/dashboard#/console`，貼上以下指令並依序執行（▶），即可一次建好全課程共用的 4 個集合與 `menu` 的附加資料索引：
@@ -227,6 +231,8 @@ PUT collections/credit-card
    - 若採用情境 A（未設環境變數），此欄**留空**即可。
    - 若採用情境 B（有設 `QDRANT__SERVICE__API_KEY`），填入相同的金鑰。
 4. 憑證名稱改為 `Qdrant Docker`，點 **Save**，確認出現 `Connection tested successfully`。
+
+連線完成後，依 [集合對照表](../README.md#qdrant-collections) 選擇建庫範本。以信用卡問答開始時，可直接前往 [信用卡知識庫實作](../Qdrant設定/03_n8n連線與憑證設定.md#信用卡知識庫實作)。
 
 > 💡 **想要 100% 完全離線、連 Google Gemini API 都不用嗎？**
 > 本章範例預設採用 Google 免費的 `models/gemini-embedding-001`（3072 維）搭配 Qdrant；如果您想打造完全斷網也能跑的本地 RAG，可以參考 [Ollama 安裝指南](../../../ollama安裝/README.md)，改用本地 Embedding 模型（例如 `bge-m3`，1024 維），並把 Qdrant Collection 的 `size` 改建為對應維度即可！

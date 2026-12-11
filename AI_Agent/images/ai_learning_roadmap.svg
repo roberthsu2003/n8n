@@ -16,31 +16,31 @@
     .bsub { font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 13px; fill: #475569; }
   </style>
 
-  <text x="580" y="40" text-anchor="middle" class="title">n8n AI 課程三步驟教學路線圖</text>
+  <text x="580" y="40" text-anchor="middle" class="title">n8n AI 應用學習路線</text>
 
   <!-- 第一步 -->
   <rect x="40" y="76" width="320" height="205" rx="16" fill="#ECFDF5" stroke="#10B981" stroke-width="2" />
-  <text x="200" y="112" text-anchor="middle" class="step" fill="#059669">第一步｜階段一（上）</text>
-  <text x="200" y="144" text-anchor="middle" class="btitle">基礎專用 AI 前 5 個節點</text>
-  <text x="200" y="176" text-anchor="middle" class="bsub">Basic LLM · Extractor · Sentiment</text>
-  <text x="200" y="198" text-anchor="middle" class="bsub">Text Classifier · Summarization</text>
-  <text x="200" y="226" text-anchor="middle" class="bsub">單向處理鏈，先不碰向量資料庫</text>
+  <text x="200" y="112" text-anchor="middle" class="step" fill="#059669">階段一</text>
+  <text x="200" y="144" text-anchor="middle" class="btitle">基礎專用 AI 節點</text>
+  <text x="200" y="176" text-anchor="middle" class="bsub">範例 1～5 · 提示詞、抽取到摘要</text>
+  <text x="200" y="198" text-anchor="middle" class="bsub">範例 6 · 信用卡知識庫問答</text>
+  <text x="200" y="226" text-anchor="middle" class="bsub">向量暫存在 n8n 記憶體</text>
 
   <!-- 第二步 -->
   <rect x="420" y="76" width="320" height="205" rx="16" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2" />
-  <text x="580" y="112" text-anchor="middle" class="step" fill="#6D28D9">第二步｜階段一（下）</text>
-  <text x="580" y="144" text-anchor="middle" class="btitle">先學 Qdrant ➔ 再學習問答鏈</text>
-  <text x="580" y="176" text-anchor="middle" class="bsub">Qdrant Cloud / Docker（3072 維）</text>
-  <text x="580" y="198" text-anchor="middle" class="bsub">Question &amp; Answer Chain 問答鏈</text>
-  <text x="580" y="226" text-anchor="middle" class="bsub">使用《信用卡權益說明.txt》＋ LINE 客服</text>
+  <text x="580" y="112" text-anchor="middle" class="step" fill="#6D28D9">階段二</text>
+  <text x="580" y="144" text-anchor="middle" class="btitle">AI 代理（AI Agent）</text>
+  <text x="580" y="176" text-anchor="middle" class="bsub">客服對話 · 練習對話記憶</text>
+  <text x="580" y="198" text-anchor="middle" class="bsub">YouBike · 練習單一工具</text>
+  <text x="580" y="226" text-anchor="middle" class="bsub">天氣與新聞 · 練習選擇工具</text>
 
   <!-- 第三步 -->
   <rect x="800" y="76" width="320" height="205" rx="16" fill="#FEFCE8" stroke="#CA8A04" stroke-width="2" />
-  <text x="960" y="112" text-anchor="middle" class="step" fill="#B45309">第三步｜階段二</text>
-  <text x="960" y="144" text-anchor="middle" class="btitle">Qdrant 與 AI 代理整合應用</text>
-  <text x="960" y="176" text-anchor="middle" class="bsub">前 5 節點整合 Qdrant RAG 實戰</text>
-  <text x="960" y="198" text-anchor="middle" class="bsub">AI Agent 記憶與外部 API 工具</text>
-  <text x="960" y="226" text-anchor="middle" class="bsub">員工手冊 · 菜單推薦 · 維修自動回信</text>
+  <text x="960" y="112" text-anchor="middle" class="step" fill="#B45309">進階實作</text>
+  <text x="960" y="144" text-anchor="middle" class="btitle">Qdrant 持久化知識庫</text>
+  <text x="960" y="176" text-anchor="middle" class="bsub">依題目建立集合與寫入資料</text>
+  <text x="960" y="198" text-anchor="middle" class="bsub">結合檢索增強生成（RAG）</text>
+  <text x="960" y="226" text-anchor="middle" class="bsub">員工手冊、菜單與維修客服信</text>
 
   <line x1="360" y1="178" x2="420" y2="178" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arrow)" />
   <line x1="740" y1="178" x2="800" y2="178" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arrow)" />
