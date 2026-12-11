@@ -89,7 +89,16 @@
 
 ---
 
-### 🤖 5. [AI Agent 與向量知識庫（RAG）整合：打造智慧多代理團隊](./AI_Agent/README.md)
+### 🗄️ 5. [雲端資料庫整合：Supabase（PostgreSQL）](./雲端資料庫整合/README.md)
+四個生活化關聯式資料庫情境範例（皆附自動產生的 SQL 測試資料），提供**完全免綁信用卡方案**；向量資料庫（Qdrant）與範例 05～07 已整合至 [AI Agent 專區](./AI_Agent/向量資料庫與RAG/README.md)：
+1. **社團活動報名系統**：Supabase 節點免寫 SQL 完成 CRUD，View 即時計算剩餘名額、防重複報名
+2. **早餐店每日營收日報**：Postgres 參數化查詢、`JOIN` / `GROUP BY` 統計，每天自動寄出 HTML 日報
+3. **圖書館逾期還書提醒**：日期運算與 `json_agg`，一人一封提醒信並回寫狀態防止重複寄送
+4. **網拍小賣家 AI 資料助理**：AI Agent + Postgres Tool 自己寫 SQL 回答問題，唯讀帳號保護資料
+
+---
+
+### 🤖 6. [AI Agent 與向量知識庫（RAG）整合：打造智慧多代理團隊](./AI_Agent/README.md)
 結合大型語言模型（OpenRouter、NVIDIA NIM、Google Gemini）與企業向量知識庫、自動化工作流：
 * **[🟢 階段一：基礎專用 AI 節點（含整合 Qdrant RAG 版）](./AI_Agent/階段一_基礎專用AI節點/README.md)**：Basic LLM Chain、Information Extractor、Sentiment Analysis、Text Classifier、Summarization Chain 與 Q&A Chain（改用《信用卡權益說明.txt》）皆提供基礎版與整合 Qdrant RAG 版。
 * **[🔷 向量資料庫與檢索增強生成（RAG）專區](./AI_Agent/向量資料庫與RAG/README.md)**：Qdrant Cloud / Docker 設定、繁體中文嵌入模型推薦，以及「員工手冊問答機器人」、「餐廳菜單智慧推薦」、「維修中心客服信自動回覆」三大實戰。
@@ -98,22 +107,12 @@
 
 ---
 
-### 💬 6. [通訊軟體整合：LINE & Telegram 雙向通訊](./通訊軟體整合/README.md)
+### 💬 7. [通訊軟體整合：LINE & Telegram 雙向通訊](./通訊軟體整合/README.md)
 串接主流即時通訊軟體，實現事件觸發、主動告警與 AI 智慧對話機器人：
 * **[📱 LINE 整合實作（5 大範例）](./通訊軟體整合/LINE/README.md)**：
   - LINE Webhook 接收 ➔ 主動推播日報 ➔ `replyToken` **免費雙向回覆**（不扣推播額度） ➔ **Flex Message 互動圖文卡片** ➔ 整合 AI Agent 智慧客服助理。
 * **[✈️ Telegram 整合實作（5 大範例）](./通訊軟體整合/Telegram/README.md)**：
   - Telegram Trigger 監聽 ➔ Markdown 富文本與按鈕推播 ➔ Switch 指令應答 ➔ 圖片/報表文件檔案發送 ➔ 整合 AI 多用戶 Session 獨立記憶。
-
----
-
-### 🗄️ 7. [雲端資料庫整合：Supabase（PostgreSQL）](./雲端資料庫整合/README.md)
-四個生活化關聯式資料庫情境範例（皆附自動產生的 SQL 測試資料），提供**完全免綁信用卡方案**；向量資料庫（Qdrant）與範例 05～07 已整合至 [AI Agent 專區](./AI_Agent/向量資料庫與RAG/README.md)：
-1. **社團活動報名系統**：Supabase 節點免寫 SQL 完成 CRUD，View 即時計算剩餘名額、防重複報名
-2. **早餐店每日營收日報**：Postgres 參數化查詢、`JOIN` / `GROUP BY` 統計，每天自動寄出 HTML 日報
-3. **圖書館逾期還書提醒**：日期運算與 `json_agg`，一人一封提醒信並回寫狀態防止重複寄送
-4. **網拍小賣家 AI 資料助理**：AI Agent + Postgres Tool 自己寫 SQL 回答問題，唯讀帳號保護資料
-5. 👉 **延伸向量知識庫（Qdrant 05～07）**：已移至 [**AI_Agent / 向量資料庫與 RAG 專區**](./AI_Agent/向量資料庫與RAG/README.md)
 
 ---
 
