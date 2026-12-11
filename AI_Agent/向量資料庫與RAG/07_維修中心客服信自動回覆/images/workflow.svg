@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1200 434"
+     width="100%"
+     height="100%"
+     preserveAspectRatio="xMidYMid meet"
+     role="img"
+     aria-labelledby="title">
+  <title id="title">範例 3 維修中心客服信自動回覆</title>
+  <rect width="100%" height="100%" fill="#FFFFFF" />
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+    </marker>
+  </defs>
+  <style>
+    text { font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; fill: #0F172A; }
+    .title { font-size: 25px; font-weight: 700; }
+    .label { font-size: 16px; font-weight: 700; }
+    .body { font-size: 14px; fill: #334155; }
+    .arrow { fill: none; stroke: #475569; stroke-width: 2; marker-end: url(#arrow); }
+  </style>
+  <text x="600" y="45" text-anchor="middle" class="title">範例 3 維修中心客服信自動回覆</text>
+  <rect x="24" y="82" width="1152" height="128" rx="13" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4" />
+  <text x="44" y="108" text-anchor="start" class="label">流程 A　建立維修知識庫</text>
+  <rect x="50" y="123" width="254" height="71" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" />
+  <text x="177" y="152" text-anchor="middle" class="label">上傳維修常見問答</text>
+  <text x="177" y="178" text-anchor="middle" class="body">Form Trigger</text>
+  <rect x="332" y="123" width="254" height="71" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" />
+  <text x="459" y="152" text-anchor="middle" class="label">讀取並分段</text>
+  <text x="459" y="178" text-anchor="middle" class="body">資料載入器與文字切割器</text>
+  <path d="M 304 158 L 332 158" class="arrow" />
+  <rect x="614" y="123" width="254" height="71" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" />
+  <text x="741" y="152" text-anchor="middle" class="label">生成嵌入向量</text>
+  <text x="741" y="178" text-anchor="middle" class="body">Google Gemini</text>
+  <path d="M 586 158 L 614 158" class="arrow" />
+  <rect x="896" y="123" width="254" height="71" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" />
+  <text x="1023" y="152" text-anchor="middle" class="label">寫入 Qdrant</text>
+  <text x="1023" y="178" text-anchor="middle" class="body">repair-faq</text>
+  <path d="M 868 158 L 896 158" class="arrow" />
+  <rect x="24" y="224" width="1152" height="128" rx="13" fill="#ECFDF5" stroke="#047857" stroke-width="1.4" />
+  <text x="44" y="250" text-anchor="start" class="label">流程 B　處理客服信</text>
+  <rect x="50" y="265" width="197" height="71" rx="12" fill="#FFFFFF" stroke="#047857" stroke-width="1.5" />
+  <text x="148.5" y="294" text-anchor="middle" class="label">收到並整理信件</text>
+  <text x="148.5" y="320" text-anchor="middle" class="body">Gmail Trigger</text>
+  <rect x="275" y="265" width="197" height="71" rx="12" fill="#FFFFFF" stroke="#047857" stroke-width="1.5" />
+  <text x="373.5" y="294" text-anchor="middle" class="label">檢索條文與擬稿</text>
+  <text x="373.5" y="320" text-anchor="middle" class="body">代理與結構化輸出</text>
+  <path d="M 247 300 L 275 300" class="arrow" />
+  <rect x="500" y="265" width="197" height="71" rx="12" fill="#FFFFFF" stroke="#047857" stroke-width="1.5" />
+  <text x="598.5" y="294" text-anchor="middle" class="label">建立草稿</text>
+  <text x="598.5" y="320" text-anchor="middle" class="body">Gmail</text>
+  <path d="M 472 300 L 500 300" class="arrow" />
+  <rect x="725" y="265" width="197" height="71" rx="12" fill="#FFFFFF" stroke="#047857" stroke-width="1.5" />
+  <text x="823.5" y="294" text-anchor="middle" class="label">記錄工單</text>
+  <text x="823.5" y="320" text-anchor="middle" class="body">Supabase</text>
+  <path d="M 697 300 L 725 300" class="arrow" />
+  <rect x="950" y="265" width="197" height="71" rx="12" fill="#FFFFFF" stroke="#047857" stroke-width="1.5" />
+  <text x="1048.5" y="294" text-anchor="middle" class="label">標示已讀</text>
+  <text x="1048.5" y="320" text-anchor="middle" class="body">Gmail</text>
+  <path d="M 922 300 L 950 300" class="arrow" />
+  <text x="600" y="385" text-anchor="middle" class="body">客服代理用 search_repair_faq 查詢 repair-faq。回覆保存在 Gmail 草稿供人工審核。</text>
+</svg>

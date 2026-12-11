@@ -1,4 +1,6 @@
-# 範例 06：餐廳菜單智慧推薦
+📍 **學習進度**：[Qdrant 實作總覽](../README.md) ➔ **範例 2 餐廳菜單智慧推薦**
+
+# Qdrant 範例 2：餐廳菜單智慧推薦
 
 客人走進餐廳最常說的是：「有什麼推薦？」「我不吃辣」「我吃素」「我對花生過敏」「兩個人預算 500」。本範例把「巷弄食堂」的 40 道菜放進 **Qdrant Cloud**，每道菜都帶有分類、價格、辣度、素食、過敏原等**標籤（Metadata / Payload）**，做出一個懂得看菜單的點餐小幫手。
 
@@ -102,24 +104,7 @@
 
 ## 🚀 工作流程架構
 
-```mermaid
-graph LR
-    subgraph 流程A[流程 A：菜單上架]
-        F[上傳菜單 CSV<br/>Form] --> X[解析 CSV<br/>Extract from File]
-        X --> P1[寫入 Qdrant<br/>40 筆]
-        E1[Gemini Embeddings] -.-> P1
-        L[每道菜一筆文件<br/>Default Data Loader<br/>+ Metadata] -.-> P1
-    end
-    subgraph 流程B[流程 B：點餐推薦]
-        C[客人提問<br/>Chat] --> AG[點餐推薦小幫手<br/>AI Agent]
-        G[Gemini Chat Model] -.-> AG
-        M[對話記憶] -.-> AG
-        T1[search_menu<br/>全部菜單] -.-> AG
-        T2[search_vegetarian_menu<br/>Filter: metadata.素食=是] -.-> AG
-        E2[Gemini Embeddings] -.-> T1
-        E2 -.-> T2
-    end
-```
+![範例 2 餐廳菜單智慧推薦的建庫與查詢流程](./images/workflow.svg)
 
 ### 節點說明
 
@@ -203,3 +188,30 @@ System Message 重點：
 - 新增「不吃辣專用工具」：先替 `metadata.辣度` 建立 `keyword` Payload Index，再於 `Search Filter JSON` 設定 `metadata.辣度 = "0"`
 - 把菜單放到 Google Sheets，店家改價格後自動重新上架
 - 推薦完成後，用 Supabase 記錄客人點了什麼，累積「熱門推薦」資料
+
+<details>
+<summary>🤖 <strong>AI 賦能延伸實作（附提詞）</strong></summary>
+
+> 💡 **任務目標**：新增「不吃辣」專用工具，並把客人最後決定的點餐內容記錄到 Supabase。
+
+**可直接複製給 AI 的提詞**：
+```text
+請幫我擴充「Qdrant 範例 2 餐廳菜單智慧推薦」工作流程：
+1. 我會先在 Qdrant Console 對 menu 集合建立 metadata.辣度 的 keyword Payload Index。
+2. 複製「search_vegetarian_menu」節點，命名為 search_mild_menu：
+   - Options ➔ Search Filter JSON 改為過濾 metadata.辣度 等於 "0"（{"must": [{"key": "metadata.辣度", "match": {"value": "0"}}]}）。
+   - 工具描述：「只搜尋完全不辣的菜色，客人說不吃辣、怕辣、帶小孩時使用」。
+   - 連接同一個 Gemini Embeddings 與 AI Agent。
+3. 新增一個 Postgres Tool 節點，命名為 save_order，讓 AI 在客人說「就點這些」時呼叫：
+   - 執行 INSERT INTO 點餐紀錄 (點了哪些菜, 總金額, 備註) VALUES ($1, $2, $3)，參數由 $fromAI 提供。
+   - 我會先在 Supabase 建立「點餐紀錄」資料表（編號, 點了哪些菜 text, 總金額 int, 備註 text, 建立時間），名稱都是中文。
+4. 更新 AI Agent 的 System Message，說明兩個新工具的使用時機。
+請幫我建立節點、設定參數並完成連線！
+```
+</details>
+
+---
+
+| ⬅️ 上一篇 | 🏠 回總覽 | 下一篇 ➔ |
+| :--- | :---: | ---: |
+| [範例 1 公司員工手冊問答機器人](../05_公司員工手冊問答機器人/README.md) | [Qdrant 實作總覽](../README.md) | [範例 3 維修中心客服信自動回覆](../07_維修中心客服信自動回覆/README.md) |

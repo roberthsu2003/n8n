@@ -66,5 +66,5 @@
 
   <!-- 底部提示 -->
   <rect x="40" y="378" width="1120" height="28" rx="6" fill="#F8FAFC" stroke="#E2E8F0" />
-  <text x="600" y="397" text-anchor="middle" class="bsub">共用資料集：handbook（由「範例 05：公司員工手冊問答機器人」上傳星橋數位員工手冊.md 建立）</text>
+  <text x="600" y="397" text-anchor="middle" class="bsub">共用資料集：handbook（由「Qdrant 範例 1：公司員工手冊問答機器人」上傳星橋數位員工手冊.md 建立）</text>
 </svg>

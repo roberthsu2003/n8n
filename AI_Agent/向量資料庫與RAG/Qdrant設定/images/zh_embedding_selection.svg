@@ -38,7 +38,7 @@
   <text x="69" y="397" font-size="13" fill="#334155">Embeddings Google Gemini</text>
 
   <text x="69" y="427" font-size="13.5" font-weight="700" fill="#1E1B4B">🎯 適用情境</text>
-  <text x="69" y="448" font-size="13" fill="#334155">課程範例 05～07、n8n Cloud、快速原型驗證</text>
+  <text x="69" y="448" font-size="13" fill="#334155">課程 Qdrant 範例 1～3、n8n Cloud、快速原型驗證</text>
 
   <!-- ==================== 卡片 2：本機離線・免費自架 ==================== -->
   <g filter="url(#card-shadow)">

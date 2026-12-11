@@ -90,7 +90,7 @@
 ---
 
 ### 🗄️ 5. [雲端資料庫整合：Supabase（PostgreSQL）](./雲端資料庫整合/README.md)
-四個生活化關聯式資料庫情境範例（皆附自動產生的 SQL 測試資料），提供**完全免綁信用卡方案**；向量資料庫（Qdrant）與範例 05～07 已整合至 [AI Agent 專區](./AI_Agent/向量資料庫與RAG/README.md)：
+四個生活化關聯式資料庫情境範例（皆附自動產生的 SQL 測試資料），提供**完全免綁信用卡方案**；向量資料庫（Qdrant）與 Qdrant 範例 1～3 已整合至 [AI Agent 專區](./AI_Agent/向量資料庫與RAG/README.md)：
 1. **社團活動報名系統**：Supabase 節點免寫 SQL 完成 CRUD，View 即時計算剩餘名額、防重複報名
 2. **早餐店每日營收日報**：Postgres 參數化查詢、`JOIN` / `GROUP BY` 統計，每天自動寄出 HTML 日報
 3. **圖書館逾期還書提醒**：日期運算與 `json_agg`，一人一封提醒信並回寫狀態防止重複寄送
@@ -102,7 +102,7 @@
 依真實課堂教學進度設計，結合大型語言模型（OpenRouter、NVIDIA NIM、Google Gemini）與 Qdrant 向量知識庫：
 * **[階段一　基礎專用 AI 節點](./AI_Agent/階段一_基礎專用AI節點/README.md)**。完成六個範例，從提示詞到儲存在 n8n 記憶體的信用卡知識庫問答。
 * **[階段二　AI 代理（AI Agent）](./AI_Agent/階段二_AI_Agent核心與工具調用/README.md)**。練習對話記憶、YouBike 查詢，以及天氣與新聞工具呼叫。
-* **[進階實作　向量資料庫與檢索增強生成（RAG）](./AI_Agent/向量資料庫與RAG/README.md)**。設定 Qdrant，建立可長期保存的知識庫，再練習員工手冊、菜單推薦或維修客服信。
+* **[Qdrant 獨立實作](./AI_Agent/向量資料庫與RAG/README.md)**。設定 Qdrant 後，從範例 1 員工手冊問答開始，接著練習菜單推薦與維修客服信。
 
 ---
 

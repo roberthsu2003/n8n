@@ -28,7 +28,7 @@ Embedding Model 的工作是把文字轉成代表語意的向量座標。如果�
 
 | 模型名稱 | 部署與費用 | 繁中能力 | 預設維度（`size`） | 最大輸入長度 | n8n 對應節點 | 適用情境 |
 | :--- | :--- | :---: | :---: | :---: | :--- | :--- |
-| **`models/gemini-embedding-001`** | ☁️ 雲端免費<br/>（須註冊 Gemini API Key） | ⭐⭐⭐⭐⭐ | **`3072`** | `2,048` tokens | `Embeddings Google Gemini` | **課程範例 05～07 預設**、免裝軟體、免綁信用卡 |
+| **`models/gemini-embedding-001`** | ☁️ 雲端免費<br/>（須註冊 Gemini API Key） | ⭐⭐⭐⭐⭐ | **`3072`** | `2,048` tokens | `Embeddings Google Gemini` | **課程 Qdrant 範例 1～3 預設**、免裝軟體、免綁信用卡 |
 | **`bge-m3`** | 🖥️ 本機免費（Ollama） | ⭐⭐⭐⭐⭐ | **`1024`** | `8,192` tokens | `Embeddings Ollama` | **地端穩定首選**、資料不外流、無請求速率限制 |
 | **`qwen3-embedding`** | 🖥️ 本機免費（Ollama） | ⭐⭐⭐⭐⭐ | `0.6b`: **`1024`**<br/>`4b`: **`2560`**<br/>`8b`: **`4096`** | `32,768` tokens | `Embeddings Ollama` | **地端長文與中文旗艦**、支援超長段落與彈性維度 |
 | **`embed-multilingual-v3.0`** / **`embed-v4.0`** | ☁️ 雲端 API<br/>（免綁卡 Trial Key／商用付費） | ⭐⭐⭐⭐⭐ | `v3.0`: **`1024`**<br/>`v4.0`: **`1536`** | `512` (`v3.0`)<br/>`128k` (`v4.0`) | `Embeddings Cohere` | 多語言專業檢索、`v4.0` 支援圖文多模態與彈性維度 |
@@ -40,7 +40,7 @@ Embedding Model 的工作是把文字轉成代表語意的向量座標。如果�
 
 ### 1. 課堂與雲端免費首選：Google `models/gemini-embedding-001`
 
-本課程範例 05～07 統一採用 **`models/gemini-embedding-001`**，原因很單純：它對繁體中文語意理解優秀、支援超過 100 種語言，而且 **免費方案不需要綁定信用卡**，也不用在本機電腦安裝龐大的 AI 模型，對所有同學最友善。
+本課程 Qdrant 範例 1～3 統一採用 **`models/gemini-embedding-001`**，原因很單純：它對繁體中文語意理解優秀、支援超過 100 種語言，而且 **免費方案不需要綁定信用卡**，也不用在本機電腦安裝龐大的 AI 模型，對所有同學最友善。
 
 **使用時必須注意的三件事**：
 1. **必須註冊取得 Gemini API Key**：使用 Google 官方模型前，必須先前往 Google AI Studio 申請一組免費金鑰並填入 n8n 憑證，無法免登入直接呼叫。
@@ -120,7 +120,7 @@ Embedding Model 的工作是把文字轉成代表語意的向量座標。如果�
 
 1. **確認新模型維度**：先查清楚新模型在 n8n 預設輸出的向量維度（例如改用 `bge-m3` 就是 **`1024`**）。
 2. **重建 Qdrant Collection**：在 Qdrant Dashboard 刪除舊的 Collection（或改建新的 Collection 名稱），將 **`size`** 設為新維度、**`distance`** 設為 **`Cosine`**。
-   - 💡 若使用 [範例 06 餐廳菜單智慧推薦](../06_餐廳菜單智慧推薦/README.md)，別忘了順手補建 `metadata.素食` 的 `keyword` Payload Index。
+   - 💡 若使用 [Qdrant 範例 2 餐廳菜單智慧推薦](../06_餐廳菜單智慧推薦/README.md)，別忘了順手補建 `metadata.素食` 的 `keyword` Payload Index。
 3. **雙邊同步切換 n8n 節點**：開啟工作流，將「**寫入知識庫（Insert Documents）**」與「**AI 問答檢索（Retrieve Documents）**」兩處的 Embedding 子節點**同時**更換成同一個新模型。
 4. **重新匯入所有文件**：重新執行一次上傳／建庫流程，讓所有文件以新模型重新計算向量並寫入 Qdrant。
 
@@ -136,4 +136,4 @@ Embedding Model 的工作是把文字轉成代表語意的向量座標。如果�
 
 | ⬅️ 上一章 | 🏠 回總覽 | 下一步實作 ➔ |
 | :--- | :---: | ---: |
-| [🔐 第三章：n8n 連線與憑證設定](./03_n8n連線與憑證設定.md) | [🏠 Qdrant 設定總覽](./README.md) | [📄 範例 05：公司員工手冊問答機器人](../05_公司員工手冊問答機器人/README.md) |
+| [🔐 第三章：n8n 連線與憑證設定](./03_n8n連線與憑證設定.md) | [🏠 Qdrant 設定總覽](./README.md) | [📄 Qdrant 範例 1：公司員工手冊問答機器人](../05_公司員工手冊問答機器人/README.md) |

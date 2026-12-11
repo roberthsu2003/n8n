@@ -1,9 +1,9 @@
 {
-  "name": "07 維修中心客服信自動回覆",
+  "name": "Qdrant 範例 3 維修中心客服信自動回覆",
   "nodes": [
     {
       "parameters": {
-        "content": "## 🔧 範例 07：維修中心客服信自動回覆（總結範例）\n\n**流程 A：建立 FAQ 知識庫** ➔ Qdrant（Collection: `repair-faq`）\n\n**流程 B：自動處理客服信**\n1. Gmail 收到主旨含「維修」的未讀信\n2. AI 查 Qdrant FAQ，判斷分類、緊急程度並寫回覆\n3. 在 Gmail **建立草稿**（不直接寄出，由真人審核）\n4. 在 Supabase 建立 / 更新客服工單\n5. 把信標記為已讀\n\n🐘 Supabase 負責「記錄與統計」，🔷 Qdrant 負責「找答案」。\n\n⚙️ 使用前：執行 `setup.sql`；確認 Qdrant 已建好 `repair-faq`（3072 維、Cosine）；先上傳 `快修通維修服務FAQ.md`；再依 `測試信件範例.md` 寄信測試。",
+        "content": "## 🔧 Qdrant 範例 3：維修中心客服信自動回覆（總結範例）\n\n**流程 A：建立 FAQ 知識庫** ➔ Qdrant（Collection: `repair-faq`）\n\n**流程 B：自動處理客服信**\n1. Gmail 收到主旨含「維修」的未讀信\n2. AI 查 Qdrant FAQ，判斷分類、緊急程度並寫回覆\n3. 在 Gmail **建立草稿**（不直接寄出，由真人審核）\n4. 在 Supabase 建立 / 更新客服工單\n5. 把信標記為已讀\n\n🐘 Supabase 負責「記錄與統計」，🔷 Qdrant 負責「找答案」。\n\n⚙️ 使用前：執行 `setup.sql`；確認 Qdrant 已建好 `repair-faq`（3072 維、Cosine）；先上傳 `快修通維修服務FAQ.md`；再依 `測試信件範例.md` 寄信測試。",
         "height": 500,
         "width": 620
       },

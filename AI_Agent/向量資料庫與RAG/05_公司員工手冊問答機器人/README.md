@@ -1,4 +1,6 @@
-# 範例 05：公司員工手冊問答機器人
+📍 **學習進度**：[Qdrant 實作總覽](../README.md) ➔ **範例 1 公司員工手冊問答機器人**
+
+# Qdrant 範例 1：公司員工手冊問答機器人
 
 新人到職第一週，總有問不完的問題：「特休有幾天？」「加班費怎麼算？」「出差住宿上限多少？」HR 每天回答一樣的問題，員工手冊又厚到沒人想翻。本範例把員工手冊放進 **Qdrant Cloud 向量資料庫**，做一個 HR 問答機器人，員工用自己的話提問，AI 就會從手冊裡找到相關段落並回答，還會註明依據哪一章。
 
@@ -64,20 +66,7 @@
 
 **RAG（Retrieval-Augmented Generation，檢索增強生成）** = 先「找資料」，再「生成回答」。
 
-```mermaid
-graph TB
-    subgraph A["流程 A：建立知識庫（做一次）"]
-        A1[📄 員工手冊] --> A2[✂️ 切成約 800 字的小段]
-        A2 --> A3[🔢 Gemini Embedding<br/>每段變成 3072 個數字]
-        A3 --> A4[(🔷 Qdrant<br/>Collection: handbook)]
-    end
-    subgraph B["流程 B：問答（每次提問）"]
-        B1[❓ 特休有幾天？] --> B2[🔢 問題也變成向量]
-        B2 --> B3[🔍 找出最接近的 5 段]
-        B3 --> B4[🤖 Gemini 讀這 5 段後回答]
-    end
-    A4 -.-> B3
-```
+![員工手冊寫入與聊天查詢，共用 Qdrant 的 handbook 集合](./images/workflow.svg)
 
 為什麼不把整本手冊直接貼給 AI？
 - 手冊很長時會超過 AI 一次能讀的長度，而且每次提問都要付整本手冊的 token 費用。
@@ -87,22 +76,7 @@ graph TB
 
 ## 🚀 工作流程架構
 
-```mermaid
-graph LR
-    subgraph 流程A[流程 A：建立知識庫]
-        F[上傳員工手冊<br/>Form] --> P1[寫入 Qdrant<br/>Insert]
-        E1[Gemini Embeddings] -.-> P1
-        L[讀取文件內容<br/>Default Data Loader] -.-> P1
-        S[切成小段<br/>Text Splitter] -.-> L
-    end
-    subgraph 流程B[流程 B：員工問答]
-        C[員工提問<br/>Chat] --> AG[HR 小幫手<br/>AI Agent]
-        G[Gemini Chat Model] -.-> AG
-        M[對話記憶] -.-> AG
-        T[search_handbook<br/>Qdrant 檢索工具] -.-> AG
-        E2[Gemini Embeddings] -.-> T
-    end
-```
+上圖可對照下方的節點設定。
 
 ### 節點說明
 
@@ -180,3 +154,25 @@ System Message 重點：
 - 把上傳表單換成 **Google Drive Trigger**，HR 更新雲端硬碟裡的手冊就自動重建知識庫
 - 再上傳一份「IT 常見問題」到另一個 Collection，給 AI 兩個工具，讓它自己判斷要查哪一份
 - 調整 Chunk Size（例如 300 或 2000）比較回答品質，體驗切塊大小的影響
+
+<details>
+<summary>🤖 <strong>AI 賦能延伸實作（附提詞）</strong></summary>
+
+> 💡 **任務目標**：人資只要更新 Google Drive 裡的手冊，知識庫就自動重建，不用再手動上傳。
+
+**可直接複製給 AI 的提詞**：
+```text
+請幫我修改「Qdrant 範例 1 公司員工手冊問答機器人」的流程 A（建立知識庫）：
+1. 新增 Google Drive Trigger 節點，監控「HR 文件」資料夾，事件為 File Updated 與 File Created。
+2. 串接 Google Drive 節點（Download file），下載觸發的檔案；若是 Google 文件，轉換為純文字（text/plain）格式下載。
+3. 在寫入之前，先用 HTTP Request 節點（使用 Qdrant API 憑證）對 {你的 Qdrant URL}/collections/handbook/points/delete 送出 POST（Body: {"filter": {}}）清空舊資料，再透過 Merge 節點保留下載的檔案後接到原本的「寫入 Qdrant」節點（Collection: handbook），沿用原本的 Data Loader、Text Splitter 與 Gemini Embeddings（models/gemini-embedding-001）。
+4. 寫入完成後，用 Gmail 寄一封通知給 HR：「員工手冊知識庫已更新：檔名、更新時間、寫入段落數」。
+5. 保留原本的表單上傳流程作為備用。請幫我建立節點並完成連線！
+```
+</details>
+
+---
+
+| ⬅️ 上一篇 | 🏠 回總覽 | 下一篇 ➔ |
+| :--- | :---: | ---: |
+| [Qdrant 前置設定](../README.md#qdrant-setup) | [Qdrant 實作總覽](../README.md) | [範例 2 餐廳菜單智慧推薦](../06_餐廳菜單智慧推薦/README.md) |

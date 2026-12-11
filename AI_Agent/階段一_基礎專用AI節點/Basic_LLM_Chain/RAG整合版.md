@@ -1,8 +1,8 @@
-📍 **學習進度**：[🏠 階段一總覽](../README.md) ➔ [基礎範例 1（純提示詞）](./README.md) ➔ **整合 Qdrant RAG 版** ➔ [範例 2（RAG 版）](../Information_Extractor/RAG整合版.md)
+📍 **學習進度**：[Qdrant 選做延伸](../../向量資料庫與RAG/README.md#qdrant-extensions) ➔ **員工手冊檢索與雙語回答**
 
 ---
 
-# 🔗 範例 1（整合 Qdrant RAG 版）：Basic LLM Chain ＋ 員工手冊檢索
+# Qdrant 延伸練習：員工手冊檢索與雙語回答
 
 在 [基礎版 Basic LLM Chain](./README.md) 中，我們直接將單筆顧客留言塞進 **提示詞（Prompt）** 進行翻譯與回覆。但在實務上，員工或顧客常問公司內部規定（例如「年假有幾天？」「加班誤餐費怎麼報？」），這些答案藏在數千字的手冊裡，無法每次整份貼進提示詞。
 
@@ -17,7 +17,7 @@
 本工作流直接共用 **`handbook`** 集合（與進階實戰的「公司員工手冊問答機器人」同一份資料，**建好一次即可共用**）：
 
 1. 完成 **向量資料庫（Qdrant）** 連線設定並建立 `handbook` 集合（`size: 3072`、`distance: "Cosine"`）：👉 [**Qdrant Cloud 設定指南**](../../向量資料庫與RAG/Qdrant設定/README.md)（或 [Qdrant Docker 地端指南](../../向量資料庫與RAG/Qdrant_Docker設定/README.md)）。
-2. 前往 [**範例 05：公司員工手冊問答機器人**](../../向量資料庫與RAG/05_公司員工手冊問答機器人/README.md)，執行流程 A 的上傳表單，將 [`星橋數位員工手冊.md`](../../向量資料庫與RAG/05_公司員工手冊問答機器人/星橋數位員工手冊.md) 寫入 `handbook` 集合。
+2. 前往 [**Qdrant 範例 1：公司員工手冊問答機器人**](../../向量資料庫與RAG/05_公司員工手冊問答機器人/README.md)，執行流程 A 的上傳表單，將 [`星橋數位員工手冊.md`](../../向量資料庫與RAG/05_公司員工手冊問答機器人/星橋數位員工手冊.md) 寫入 `handbook` 集合。
 3. 準備兩組免費 API 憑證：
    - **OpenRouter API 憑證**（聊天生成）：參考 [**OpenRouter 設定指南**](../../../openrouter/README.md)，預設使用免費模型 `meta-llama/llama-3.3-70b-instruct:free`。
    - **Google Gemini 憑證**（向量嵌入）：參考 [**Gemini 與 Gmail 憑證設定**](../../../雲端資料庫整合/Gemini與Gmail憑證/README.md)，用於 `models/gemini-embedding-001`。
@@ -75,6 +75,6 @@
 
 ---
 
-| ⬅️ 上一頁 | 🏠 回總覽 | 下一章 ➔ |
+| ⬅️ 相關教學 | 🏠 回總覽 | 開始 Qdrant 實作 ➔ |
 | :--- | :---: | ---: |
-| [📄 範例 1 基礎版（純提示詞）](./README.md) | [🟢 階段一總覽](../README.md) | [📄 範例 2（RAG 版）：Information Extractor ＋ 菜單過濾](../Information_Extractor/RAG整合版.md) |
+| [回基礎節點教學](./README.md) | [Qdrant 選做延伸](../../向量資料庫與RAG/README.md#qdrant-extensions) | [Qdrant 範例 1 員工手冊問答](../../向量資料庫與RAG/05_公司員工手冊問答機器人/README.md) |

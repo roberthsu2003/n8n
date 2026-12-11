@@ -1,4 +1,6 @@
-# 範例 07：維修中心客服信自動回覆（總結範例）
+📍 **學習進度**：[Qdrant 實作總覽](../README.md) ➔ **範例 3 維修中心客服信自動回覆**
+
+# Qdrant 範例 3：維修中心客服信自動回覆
 
 「快修通 3C 維修中心」每天收到幾十封客服信，問的大多是一樣的事：換螢幕多少錢、送修要多久、手機泡水怎麼辦。本範例讓 n8n 自動讀取客服信，AI 到 **Qdrant Cloud** 查 FAQ 寫好回覆，存成 **Gmail 草稿**給客服人員審核後再寄出，同時在 **Supabase** 建立一張客服工單，主管可以隨時統計各類問題的數量。
 
@@ -57,27 +59,12 @@
 
 ## 🚀 工作流程架構
 
-```mermaid
-graph LR
-    subgraph 流程A[流程 A：建立 FAQ 知識庫]
-        F[上傳維修 FAQ<br/>Form] --> P1[寫入 Qdrant<br/>Collection: repair-faq]
-    end
-    subgraph 流程B[流程 B：自動處理客服信]
-        G[收到客服信<br/>Gmail Trigger] --> T[整理信件<br/>Set]
-        T --> A[AI 客服<br/>AI Agent]
-        A --> D[建立回覆草稿<br/>Gmail Draft]
-        D --> K[建立客服工單<br/>Postgres Upsert]
-        K --> R[標記為已讀<br/>Gmail]
-        LLM[Gemini] -.-> A
-        TOOL[search_repair_faq<br/>Qdrant] -.-> A
-        OP[輸出格式<br/>Structured Output Parser] -.-> A
-    end
-```
+![範例 3 維修中心客服信自動回覆的建庫與查詢流程](./images/workflow.svg)
 
 ### 節點說明
 
 #### 流程 A：建立 FAQ 知識庫
-和 [範例 05](../05_公司員工手冊問答機器人/README.md) 相同：Form 上傳 ➔ Default Data Loader（Text）➔ Text Splitter（Chunk Size `600`、Overlap `100`、Markdown）➔ Gemini Embeddings（`models/gemini-embedding-001`，3072 維）➔ Qdrant（Collection `repair-faq`）。更新 FAQ 前可先在 Qdrant Console 執行 `POST collections/repair-faq/points/delete`（`{"filter": {}}`）清空舊資料。
+和 [Qdrant 範例 1](../05_公司員工手冊問答機器人/README.md) 相同：Form 上傳 ➔ Default Data Loader（Text）➔ Text Splitter（Chunk Size `600`、Overlap `100`、Markdown）➔ Gemini Embeddings（`models/gemini-embedding-001`，3072 維）➔ Qdrant（Collection `repair-faq`）。更新 FAQ 前可先在 Qdrant Console 執行 `POST collections/repair-faq/points/delete`（`{"filter": {}}`）清空舊資料。
 
 #### 流程 B：自動處理客服信
 
@@ -191,3 +178,26 @@ graph LR
 - `緊急程度 = 緊急` 時，另外寄一封通知給店長
 - 每天下班前查詢 `處理狀態 = '需人工處理'` 的工單，寄出待辦清單給客服主管
 - 客服按下傳送後，用另一個工作流把工單狀態更新為「已回覆」
+
+<details>
+<summary>🤖 <strong>AI 賦能延伸實作（附提詞）</strong></summary>
+
+> 💡 **任務目標**：依分類自動加上 Gmail 標籤，緊急件即時通知店長，並每天寄出待處理工單清單。
+
+**可直接複製給 AI 的提詞**：
+```text
+請幫我擴充「Qdrant 範例 3 維修中心客服信自動回覆」工作流程：
+1. 在「標記為已讀」之後新增 Gmail 節點（Message ➔ Add Label），依 $('AI 客服').item.json.output.問題分類 加上對應標籤（例如「維修/費用」「維修/保固」），標籤我會先在 Gmail 建立好。
+2. 新增 IF 節點判斷 緊急程度 是否為「緊急」，若是則用 Gmail 寄一封通知給店長，主旨「🚨 緊急維修件：{{問題摘要}}」，內容包含客人 Email 與原信內容。
+3. 另外建立一條排程分支（每天 18:00）：
+   - Postgres 查詢 維修工單 中今天建立、處理狀態 為「需人工處理」或「草稿待審」的工單。
+   - 用 HTML 表格整理後，以 Gmail 寄給客服主管。
+請幫我建立所需節點、設定表達式並完成連線！
+```
+</details>
+
+---
+
+| ⬅️ 上一篇 | 🏠 回總覽 | 下一篇 ➔ |
+| :--- | :---: | ---: |
+| [範例 2 餐廳菜單智慧推薦](../06_餐廳菜單智慧推薦/README.md) | [Qdrant 實作總覽](../README.md) | [共用集合延伸練習](../README.md#qdrant-extensions) |

@@ -1,119 +1,35 @@
 <svg xmlns="http://www.w3.org/2000/svg"
-     viewBox="0 0 1200 740"
+     viewBox="0 0 1200 264"
      width="100%"
      height="100%"
-     preserveAspectRatio="xMidYMid meet">
+     preserveAspectRatio="xMidYMid meet"
+     role="img"
+     aria-labelledby="title">
+  <title id="title">Qdrant 獨立實作</title>
   <rect width="100%" height="100%" fill="#FFFFFF" />
   <defs>
-    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB" />
-    </marker>
-    <marker id="arrowPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C3AED" />
-    </marker>
-    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" />
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
     </marker>
   </defs>
-
   <style>
-    .title { font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 24px; font-weight: 700; fill: #0F172A; }
-    .subtitle { font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 14px; fill: #475569; }
-    .col-header { font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 16px; font-weight: 700; fill: #1E293B; }
-    .box-title { font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 15px; font-weight: 700; fill: #0F172A; }
-    .box-sub { font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 12.5px; fill: #475569; }
-    .badge { font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 11.5px; font-weight: 700; }
+    text { font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; fill: #0F172A; }
+    .title { font-size: 25px; font-weight: 700; }
+    .label { font-size: 16px; font-weight: 700; }
+    .body { font-size: 14px; fill: #334155; }
+    .arrow { fill: none; stroke: #475569; stroke-width: 2; marker-end: url(#arrow); }
   </style>
-
-  <!-- 標題 -->
-  <text x="600" y="42" text-anchor="middle" class="title">共用 4 個 Qdrant 知識庫：串聯基礎節點與 AI 代理實戰</text>
-  <text x="600" y="68" text-anchor="middle" class="subtitle">依題目選擇集合，先寫入資料，再將同一個集合用於其他練習</text>
-
-  <rect x="30" y="92" width="350" height="585" rx="16" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="2" />
-  <text x="205" y="122" text-anchor="middle" class="col-header">建庫與查詢範本</text>
-
-  <!-- 中欄外框：共用 Qdrant -->
-  <rect x="425" y="92" width="350" height="585" rx="16" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="2" />
-  <text x="600" y="122" text-anchor="middle" class="col-header">共用 Qdrant 向量集合（Collection）</text>
-
-  <rect x="820" y="92" width="350" height="585" rx="16" fill="#F0F9FF" stroke="#BAE6FD" stroke-width="2" />
-  <text x="995" y="122" text-anchor="middle" class="col-header">專用 AI 節點延伸練習</text>
-
-  <rect x="50" y="148" width="310" height="96" rx="12" fill="#FFFFFF" stroke="#10B981" stroke-width="1.8" />
-  <text x="68" y="176" class="box-title">範例 05：員工手冊問答機器人</text>
-  <text x="68" y="198" class="box-sub">AI Agent ＋ 對話記憶 ＋ search_handbook</text>
-  <text x="68" y="218" class="box-sub">支援多輪追問，並標註依據章節</text>
-
-  <rect x="50" y="274" width="310" height="96" rx="12" fill="#FFFFFF" stroke="#10B981" stroke-width="1.8" />
-  <text x="68" y="302" class="box-title">範例 06：餐廳菜單智慧推薦</text>
-  <text x="68" y="324" class="box-sub">AI Agent ＋ 雙工具（全部／素食過濾）</text>
-  <text x="68" y="344" class="box-sub">自主計算預算並排除過敏原菜色</text>
-
-  <rect x="50" y="400" width="310" height="96" rx="12" fill="#FFFFFF" stroke="#10B981" stroke-width="1.8" />
-  <text x="68" y="428" class="box-title">範例 07：維修中心客服信自動回覆</text>
-  <text x="68" y="450" class="box-sub">Gmail 收信 ➔ 查 Qdrant ➔ 草稿＋工單</text>
-  <text x="68" y="470" class="box-sub">整合 Supabase 工單統計與人工審核</text>
-
-  <rect x="50" y="544" width="310" height="104" rx="12" fill="#FFFFFF" stroke="#059669" stroke-width="1.5" stroke-dasharray="6,4" />
-  <text x="68" y="574" class="box-title">信用卡知識庫實作</text>
-  <text x="68" y="596" class="box-sub">使用建庫表單寫入規章</text>
-  <text x="68" y="616" class="box-sub">完成查詢後可接著做主題摘要</text>
-
-  <!-- 中欄 4 個 Collection -->
-  <rect x="448" y="148" width="304" height="96" rx="12" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2" />
-  <text x="468" y="176" class="box-title">集合 1：handbook</text>
-  <text x="468" y="198" class="box-sub">來源：星橋數位員工手冊.md</text>
-  <text x="468" y="218" class="box-sub">規格：3072 維 · Cosine · 語意檢索</text>
-
-  <rect x="448" y="274" width="304" height="96" rx="12" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2" />
-  <text x="468" y="302" class="box-title">集合 2：menu</text>
-  <text x="468" y="324" class="box-sub">來源：巷弄食堂菜單.csv（40 道菜）</text>
-  <text x="468" y="344" class="box-sub">規格：3072 維 · 含 metadata.素食 索引</text>
-
-  <rect x="448" y="400" width="304" height="96" rx="12" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2" />
-  <text x="468" y="428" class="box-title">集合 3：repair-faq</text>
-  <text x="468" y="450" class="box-sub">來源：快修通維修服務FAQ.md</text>
-  <text x="468" y="470" class="box-sub">規格：3072 維 · Cosine · 26 題 FAQ</text>
-
-  <rect x="448" y="544" width="304" height="104" rx="12" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2" />
-  <text x="468" y="574" class="box-title">集合 4：credit-card</text>
-  <text x="468" y="596" class="box-sub">來源：信用卡權益說明.txt（台灣聯合銀行）</text>
-  <text x="468" y="616" class="box-sub">規格：3072 維 · Cosine · 供摘要共用</text>
-
-  <rect x="840" y="142" width="310" height="72" rx="10" fill="#FFFFFF" stroke="#38BDF8" stroke-width="1.5" />
-  <text x="858" y="168" class="box-title">1. Basic LLM Chain（RAG 版）</text>
-  <text x="858" y="190" class="box-sub">手冊檢索 ➔ 合併段落 ➔ 雙語回覆生成</text>
-
-  <rect x="840" y="232" width="310" height="72" rx="10" fill="#FFFFFF" stroke="#38BDF8" stroke-width="1.5" />
-  <text x="858" y="258" class="box-title">2. Information Extractor（RAG 版）</text>
-  <text x="858" y="280" class="box-sub">抽取條件 JSON ➔ 素食過濾檢索 ➔ 算總價</text>
-
-  <rect x="840" y="322" width="310" height="72" rx="10" fill="#FFFFFF" stroke="#38BDF8" stroke-width="1.5" />
-  <text x="858" y="348" class="box-title">3. Sentiment Analysis（RAG 版）</text>
-  <text x="858" y="370" class="box-sub">負面客訴／中立問價 ➔ 查保固條款擬回覆</text>
-
-  <rect x="840" y="412" width="310" height="72" rx="10" fill="#FFFFFF" stroke="#38BDF8" stroke-width="1.5" />
-  <text x="858" y="438" class="box-title">4. Text Classifier（RAG 版）</text>
-  <text x="858" y="460" class="box-sub">四路維修意圖分類 ➔ 專員角色查 FAQ 回覆</text>
-
-  <rect x="840" y="502" width="310" height="72" rx="10" fill="#FFFFFF" stroke="#38BDF8" stroke-width="1.5" />
-  <text x="858" y="528" class="box-title">5. Summarization Chain（RAG 版）</text>
-  <text x="858" y="550" class="box-sub">檢索保險理賠段落 ➔ 分塊濃縮成懶人包</text>
-
-  <!-- 連線：中欄 ➔ 右欄 -->
-  <path d="M 752 190 L 840 178" stroke="#2563EB" stroke-width="2" fill="none" marker-end="url(#arrowBlue)" />
-  <path d="M 752 318 L 840 268" stroke="#2563EB" stroke-width="2" fill="none" marker-end="url(#arrowBlue)" />
-  <path d="M 752 432 L 840 358" stroke="#2563EB" stroke-width="2" fill="none" marker-end="url(#arrowBlue)" />
-  <path d="M 752 462 L 840 448" stroke="#2563EB" stroke-width="2" fill="none" marker-end="url(#arrowBlue)" />
-  <path d="M 752 580 L 840 538" stroke="#2563EB" stroke-width="2" fill="none" marker-end="url(#arrowBlue)" />
-
-  <!-- 連線：左欄 ➔ 中欄 -->
-  <path d="M 360 196 L 448 196" stroke="#059669" stroke-width="2.2" fill="none" marker-end="url(#arrowGreen)" />
-  <path d="M 360 322 L 448 322" stroke="#059669" stroke-width="2.2" fill="none" marker-end="url(#arrowGreen)" />
-  <path d="M 360 448 L 448 448" stroke="#059669" stroke-width="2.2" fill="none" marker-end="url(#arrowGreen)" />
-  <path d="M 360 596 L 448 596" stroke="#059669" stroke-width="2" stroke-dasharray="5,4" fill="none" marker-end="url(#arrowGreen)" />
-
-  <!-- 底部共用技術列 -->
-  <rect x="30" y="692" width="1140" height="36" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1" />
-  <text x="600" y="715" text-anchor="middle" class="box-sub">統一技術底座：聊天模型使用 OpenRouter 免費模型（meta-llama/llama-3.3-70b-instruct:free） ·  嵌入模型使用 Google Gemini（models/gemini-embedding-001，3072 維）</text>
+  <text x="600" y="45" text-anchor="middle" class="title">Qdrant 獨立實作</text>
+  <rect x="30" y="94" width="360" height="139" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" />
+  <text x="210" y="123" text-anchor="middle" class="label">範例 1　公司員工手冊問答</text>
+  <text x="210" y="149" text-anchor="middle" class="body">手冊文字 → handbook</text>
+  <text x="210" y="170" text-anchor="middle" class="body">分段寫入，再從聊天視窗查詢</text>
+  <rect x="420" y="94" width="360" height="139" rx="12" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5" />
+  <text x="600" y="123" text-anchor="middle" class="label">範例 2　餐廳菜單智慧推薦</text>
+  <text x="600" y="149" text-anchor="middle" class="body">菜單表格 → menu</text>
+  <text x="600" y="170" text-anchor="middle" class="body">按素食等條件過濾資料</text>
+  <rect x="810" y="94" width="360" height="139" rx="12" fill="#ECFDF5" stroke="#047857" stroke-width="1.5" />
+  <text x="990" y="123" text-anchor="middle" class="label">範例 3　維修客服信自動回覆</text>
+  <text x="990" y="149" text-anchor="middle" class="body">維修常見問答 → repair-faq</text>
+  <text x="990" y="170" text-anchor="middle" class="body">查條文、建立草稿與工單</text>
 </svg>

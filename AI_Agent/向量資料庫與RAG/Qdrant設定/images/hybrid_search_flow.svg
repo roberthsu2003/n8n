@@ -91,5 +91,5 @@
 
   <!-- 底部提示列 -->
   <rect x="45" y="472" width="1115" height="42" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
-  <text x="602.5" y="498" text-anchor="middle" font-size="13.5" font-weight="500" fill="#334155">💡 本章範例 05～07 預設採用密集向量（Dense）；企業級知識庫含大量專有名詞與型號時，建議採用混合檢索（Hybrid）。</text>
+  <text x="602.5" y="498" text-anchor="middle" font-size="13.5" font-weight="500" fill="#334155">💡 本章 Qdrant 範例 1～3 預設採用密集向量（Dense）；企業級知識庫含大量專有名詞與型號時，建議採用混合檢索（Hybrid）。</text>
 </svg>

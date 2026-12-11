@@ -25,7 +25,7 @@
 
 ![Qdrant 四層管理架構圖](./images/qdrant_hierarchy.svg)
 
-> 💡 Qdrant 沒有 Pinecone 的 **命名空間（Namespace）** 概念，而是直接用不同的 **集合（Collection）** 來區隔不同知識庫。在本章設定教學中，我們只需要先建立 **`credit-card`** 這一個集合來做實作即可！
+> 以不同的 **集合（Collection）** 區隔知識庫。本章先建立範例 1 使用的 `handbook`。
 
 ---
 
@@ -58,18 +58,18 @@
 
 ## 四、集合（Collection）管理：建立實作集合與下載測試資料
 
-在本章練習中，我們只需建立 **1 個實作集合（`credit-card`）**，就能搭配下方文字檔完成從寫入向量到 AI 問答的完整實作。
+依照下方步驟建立 `handbook`。完成第三章的連線設定後，就能在範例 1 上傳員工手冊並查詢。
 
 ### 📥 下載本章實作檔案
 
-- 📄 **實作文字檔**：[**`信用卡權益說明.txt`**](../../階段一_基礎專用AI節點/Question_and_Answer_Chain/信用卡權益說明.txt)（下載後於下一章透過 n8n 上傳至 Qdrant）
-- 🚀 完成設定後，前往 [第三章的信用卡知識庫實作](./03_n8n連線與憑證設定.md#信用卡知識庫實作) 下載並匯入工作流程。
+- 📄 [星橋數位員工手冊](../05_公司員工手冊問答機器人/星橋數位員工手冊.md)
+- 🚀 [範例 1 公司員工手冊問答機器人](../05_公司員工手冊問答機器人/README.md)
 
 ### 📌 本章實作集合規格
 
 | 實作集合（Collection）名稱 | 對應練習內容 | 向量維度 (`size`) | 距離公式 (`distance`) |
 | :---: | :--- | :---: | :---: |
-| **`credit-card`** | 台灣聯合銀行《信用卡權益說明》問答實作 | `3072` | `Cosine` |
+| **`handbook`** | 公司員工手冊問答 | `3072` | `Cosine` |
 
 > ⚠️ **為什麼 `size` 一定要設成 `3072`？**  
 > 本章統一使用 `models/gemini-embedding-001`（原生輸出 3072 維）。**集合（Collection）建立後維度不能修改**；若設錯維度，寫入或查詢會報 `400 Bad Request`，只能刪除集合重建。
@@ -82,7 +82,7 @@
 
 1. 在網頁管理介面左側點選 **`Collections`** ➔ 點選右上角的 **`+ Create Collection`**。
 2. **步驟一：`Name your collection`（命名集合）**
-   - **填入值**：`credit-card`
+   - **填入值**：`handbook`
    - **規則說明**：集合名稱在同一個叢集（Cluster）中必須唯一，且只能包含英文字母、數字、連字號（`-`）與底線（`_`），不可包含中文或空白。
 
 3. **步驟二：`What's your use case?`（使用情境選擇）**
@@ -123,9 +123,9 @@
 3. 依照提示輸入集合名稱確認，即可刪除後重建正確的 `3072` 維集合。
 
 <details>
-<summary>📌 <strong>進階補充（現在還不需要）：階段二其他實戰集合與附加資料索引（Payload Index）</strong></summary>
+<summary>其他集合與附加資料索引（Payload Index）</summary>
 
-進入 **階段二整合應用**（員工手冊 `handbook`、餐廳菜單 `menu`、維修客服 `repair-faq`）時，才需要建立其他集合。若日後想用 **主控台（Console）** 一次建好所有集合，可貼上以下指令並依序點擊 **▶（Run）**：
+使用 **主控台（Console）** 時，依題目選擇對應的建立指令。範例 1 使用 `handbook`，範例 2 使用 `menu`，範例 3 使用 `repair-faq`。信用卡摘要延伸練習另用 `credit-card`。
 
 > ⚠️ **特別提醒**：未來實作「餐廳菜單智慧推薦（`menu`）」時，因 Qdrant Cloud 預設開啟 **嚴格模式（Strict Mode）**，必須額外建立 `metadata.素食` 的 `keyword` 附加資料索引（Payload Index），否則過濾查詢時會報錯 `Index required but not found`。
 
@@ -178,7 +178,7 @@ PUT collections/repair-faq
 把文件或菜單寫入 Qdrant 後，您可以隨時在圖形介面檢查與維護內容。
 
 ### 1. 檢視資料（查看切塊與附加資料）
-1. 點選左側 **`Collections`** ➔ 點進實作集合 `credit-card`。
+1. 點選左側 **`Collections`** ➔ 點進實作集合 `handbook`。
 2. 切換到 **`Points`** 分頁，就能看到每一筆資料的 **識別編號（`id`）**、切塊後的**原文內容**與 **`metadata` 標籤**，非常適合用來檢查 **檢索增強生成（RAG）** 的切塊效果是否理想。
 
 ### 2. 更新資料（更新／寫入更新，Update / Upsert）

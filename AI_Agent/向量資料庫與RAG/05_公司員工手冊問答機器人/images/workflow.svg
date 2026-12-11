@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1200 434"
+     width="100%"
+     height="100%"
+     preserveAspectRatio="xMidYMid meet"
+     role="img"
+     aria-labelledby="title">
+  <title id="title">範例 1 公司員工手冊問答機器人</title>
+  <rect width="100%" height="100%" fill="#FFFFFF" />
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+    </marker>
+  </defs>
+  <style>
+    text { font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; fill: #0F172A; }
+    .title { font-size: 25px; font-weight: 700; }
+    .label { font-size: 16px; font-weight: 700; }
+    .body { font-size: 14px; fill: #334155; }
+    .arrow { fill: none; stroke: #475569; stroke-width: 2; marker-end: url(#arrow); }
+  </style>
+  <text x="600" y="45" text-anchor="middle" class="title">範例 1 公司員工手冊問答機器人</text>
+  <rect x="24" y="82" width="1152" height="128" rx="13" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4" />
+  <text x="44" y="108" text-anchor="start" class="label">流程 A　建立手冊知識庫</text>
+  <rect x="50" y="123" width="254" height="71" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" />
+  <text x="177" y="152" text-anchor="middle" class="label">上傳員工手冊</text>
+  <text x="177" y="178" text-anchor="middle" class="body">Form Trigger</text>
+  <rect x="332" y="123" width="254" height="71" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" />
+  <text x="459" y="152" text-anchor="middle" class="label">讀取並分段</text>
+  <text x="459" y="178" text-anchor="middle" class="body">資料載入器與文字切割器</text>
+  <path d="M 304 158 L 332 158" class="arrow" />
+  <rect x="614" y="123" width="254" height="71" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" />
+  <text x="741" y="152" text-anchor="middle" class="label">生成嵌入向量</text>
+  <text x="741" y="178" text-anchor="middle" class="body">Google Gemini</text>
+  <path d="M 586 158 L 614 158" class="arrow" />
+  <rect x="896" y="123" width="254" height="71" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" />
+  <text x="1023" y="152" text-anchor="middle" class="label">寫入 Qdrant</text>
+  <text x="1023" y="178" text-anchor="middle" class="body">handbook</text>
+  <path d="M 868 158 L 896 158" class="arrow" />
+  <rect x="24" y="224" width="1152" height="128" rx="13" fill="#ECFDF5" stroke="#047857" stroke-width="1.4" />
+  <text x="44" y="250" text-anchor="start" class="label">流程 B　員工從聊天視窗提問</text>
+  <rect x="50" y="265" width="254" height="71" rx="12" fill="#FFFFFF" stroke="#047857" stroke-width="1.5" />
+  <text x="177" y="294" text-anchor="middle" class="label">員工提問</text>
+  <text x="177" y="320" text-anchor="middle" class="body">Chat Trigger</text>
+  <rect x="332" y="265" width="254" height="71" rx="12" fill="#FFFFFF" stroke="#047857" stroke-width="1.5" />
+  <text x="459" y="294" text-anchor="middle" class="label">人資問答代理</text>
+  <text x="459" y="320" text-anchor="middle" class="body">Gemini 與對話記憶</text>
+  <path d="M 304 300 L 332 300" class="arrow" />
+  <rect x="614" y="265" width="254" height="71" rx="12" fill="#FFFFFF" stroke="#047857" stroke-width="1.5" />
+  <text x="741" y="294" text-anchor="middle" class="label">檢索手冊片段</text>
+  <text x="741" y="320" text-anchor="middle" class="body">search_handbook</text>
+  <path d="M 586 300 L 614 300" class="arrow" />
+  <rect x="896" y="265" width="254" height="71" rx="12" fill="#FFFFFF" stroke="#047857" stroke-width="1.5" />
+  <text x="1023" y="294" text-anchor="middle" class="label">依條文回答</text>
+  <text x="1023" y="320" text-anchor="middle" class="body">附上可核對的章節</text>
+  <path d="M 868 300 L 896 300" class="arrow" />
+  <text x="600" y="385" text-anchor="middle" class="body">寫入和檢索共用同一個 handbook 集合。</text>
+</svg>

@@ -89,5 +89,5 @@
   <line x1="605" y1="424" x2="605" y2="392" stroke="#7C3AED" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrowDashed)" />
 
   <rect x="30" y="486" width="1175" height="24" rx="5" fill="#F8FAFC" stroke="#E2E8F0" />
-  <text x="617" y="502" text-anchor="middle" class="bsub">共用資料集：repair-faq（由「範例 07：維修中心客服信自動回覆」上傳快修通維修服務FAQ.md 建立）</text>
+  <text x="617" y="502" text-anchor="middle" class="bsub">共用資料集：repair-faq（由「Qdrant 範例 3：維修中心客服信自動回覆」上傳快修通維修服務FAQ.md 建立）</text>
 </svg>

@@ -28,7 +28,7 @@
 | **Web Dashboard** | 雲端控制台 | ✅ 內建 `http://localhost:6333/dashboard` |
 | **適用情境** | 課堂快速練習、n8n Cloud 用戶 | 長期專案、企業內部知識庫、自架 Docker n8n 用戶 |
 
-> 💡 **切換零成本**：範例 05～07 使用相同版本的 Qdrant API，只要在 n8n 把 Qdrant 節點的憑證從 `Qdrant` 切換為 `Qdrant Docker`，工作流完全不用修改就能無痛切換！
+> 💡 **切換零成本**：Qdrant 範例 1～3 使用相同版本的 Qdrant API，只要在 n8n 把 Qdrant 節點的憑證從 `Qdrant` 切換為 `Qdrant Docker`，工作流完全不用修改就能無痛切換！
 
 ---
 
@@ -169,7 +169,7 @@ curl http://localhost:6333/healthz
 
 ## 🗂️ 建立 3072 維 Collection（對應 gemini-embedding-001）
 
-打開 `http://localhost:6333/dashboard#/console`，貼上以下指令並依序執行（▶），即可一次建好全課程共用的 4 個集合與 `menu` 的附加資料索引：
+打開 `http://localhost:6333/dashboard#/console`，依範例選擇指令。從範例 1 開始時，只需執行 `PUT collections/handbook`。範例 2 使用 `menu` 與附加資料索引，範例 3 使用 `repair-faq`。選做信用卡摘要時才需要 `credit-card`。
 
 ```http
 PUT collections/handbook
@@ -211,7 +211,7 @@ PUT collections/credit-card
 }
 ```
 
-> ⚠️ **注意**：地端 Docker 版 Qdrant 預設未強制開啟 Strict Mode，但仍強烈建議替範例 06 建立 `metadata.素食` 的 `keyword` Payload Index，除了能大幅加速過濾搜尋，也能確保設定與 Qdrant Cloud 完全一致。
+> ⚠️ **注意**：地端 Docker 版 Qdrant 預設未強制開啟 Strict Mode，但仍強烈建議替Qdrant 範例 2 建立 `metadata.素食` 的 `keyword` Payload Index，除了能大幅加速過濾搜尋，也能確保設定與 Qdrant Cloud 完全一致。
 
 ---
 
@@ -232,7 +232,7 @@ PUT collections/credit-card
    - 若採用情境 B（有設 `QDRANT__SERVICE__API_KEY`），填入相同的金鑰。
 4. 憑證名稱改為 `Qdrant Docker`，點 **Save**，確認出現 `Connection tested successfully`。
 
-連線完成後，依 [集合對照表](../README.md#qdrant-collections) 選擇建庫範本。以信用卡問答開始時，可直接前往 [信用卡知識庫實作](../Qdrant設定/03_n8n連線與憑證設定.md#信用卡知識庫實作)。
+連線完成後，前往 [範例 1 公司員工手冊問答機器人](../05_公司員工手冊問答機器人/README.md)，從上傳手冊開始。
 
 > 💡 **想要 100% 完全離線、連 Google Gemini API 都不用嗎？**
 > 本章範例預設採用 Google 免費的 `models/gemini-embedding-001`（3072 維）搭配 Qdrant；如果您想打造完全斷網也能跑的本地 RAG，可以參考 [Ollama 安裝指南](../../../ollama安裝/README.md)，改用本地 Embedding 模型（例如 `bge-m3`，1024 維），並把 Qdrant Collection 的 `size` 改建為對應維度即可！

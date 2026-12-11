@@ -1,8 +1,8 @@
-📍 **學習進度**：[🏠 階段一總覽](../README.md) ➔ [基礎範例 2（結構化抽取）](./README.md) ➔ **整合 Qdrant RAG 版** ➔ [範例 3（RAG 版）](../Sentiment_Analysis/RAG整合版.md)
+📍 **學習進度**：[Qdrant 選做延伸](../../向量資料庫與RAG/README.md#qdrant-extensions) ➔ **飲食條件抽取與素食過濾**
 
 ---
 
-# 📄 範例 2（整合 Qdrant RAG 版）：Information Extractor ＋ Qdrant 過濾檢索菜單
+# Qdrant 延伸練習：飲食條件抽取與素食過濾
 
 在 [基礎版 Information Extractor](./README.md) 中，我們學會把口語訂單抽成結構化的 JSON 物件。真實商業流程裡，抽完欄位後的下一步通常是**拿這些條件去資料庫精確過濾再做語意檢索**！
 
@@ -17,7 +17,7 @@
 本工作流共用 **`menu`** 集合（與進階實戰的「餐廳菜單智慧推薦」同一份菜單資料）：
 
 1. 在 Qdrant 建立 `menu` 集合（`size: 3072`、`distance: "Cosine"`），並**務必建立 `metadata.素食` 的 `keyword` 附加資料索引（Payload Index）**（若忘記建索引，Qdrant Cloud 嚴格模式會報錯 `Index required but not found`）。
-2. 前往 [**範例 06：餐廳菜單智慧推薦**](../../向量資料庫與RAG/06_餐廳菜單智慧推薦/README.md)，執行流程 A 的上傳表單，將 [`巷弄食堂菜單.csv`](../../向量資料庫與RAG/06_餐廳菜單智慧推薦/巷弄食堂菜單.csv)（40 道菜）寫入 `menu` 集合。
+2. 前往 [**Qdrant 範例 2：餐廳菜單智慧推薦**](../../向量資料庫與RAG/06_餐廳菜單智慧推薦/README.md)，執行流程 A 的上傳表單，將 [`巷弄食堂菜單.csv`](../../向量資料庫與RAG/06_餐廳菜單智慧推薦/巷弄食堂菜單.csv)（40 道菜）寫入 `menu` 集合。
 3. 設定 **OpenRouter API**（`meta-llama/llama-3.3-70b-instruct:free`）與 **Google Gemini**（`models/gemini-embedding-001`）憑證。
 
 ---
@@ -75,6 +75,6 @@
 
 ---
 
-| ⬅️ 上一頁 | 🏠 回總覽 | 下一章 ➔ |
+| ⬅️ 相關教學 | 🏠 回總覽 | 開始 Qdrant 實作 ➔ |
 | :--- | :---: | ---: |
-| [📄 範例 2 基礎版（結構化抽取）](./README.md) | [🟢 階段一總覽](../README.md) | [📄 範例 3（RAG 版）：Sentiment Analysis ＋ 客訴查條款](../Sentiment_Analysis/RAG整合版.md) |
+| [回基礎節點教學](./README.md) | [Qdrant 選做延伸](../../向量資料庫與RAG/README.md#qdrant-extensions) | [Qdrant 範例 1 員工手冊問答](../../向量資料庫與RAG/05_公司員工手冊問答機器人/README.md) |
