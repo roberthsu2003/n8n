@@ -31,7 +31,8 @@ flowchart LR
 
 ---
 
-#### 📋 節點詳細說明
+<details>
+<summary><strong>📋 節點詳細說明</strong></summary>
 
 1. **📝 流程說明（Sticky Note）**
    - **功能**：說明 Flex Message 的 Bubble JSON 容器結構與各區塊功能。
@@ -78,6 +79,8 @@ flowchart LR
          ]
        }
        ```
+
+</details>
 
 ---
 

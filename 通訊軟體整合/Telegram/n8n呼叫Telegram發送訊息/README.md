@@ -30,7 +30,8 @@ flowchart LR
 
 ---
 
-#### 📋 節點詳細說明
+<details>
+<summary><strong>📋 節點詳細說明</strong></summary>
 
 1. **📝 流程說明（Sticky Note）**
    - **功能**：說明排程觸發、資料準備與格式化推播的架構。
@@ -53,6 +54,8 @@ flowchart LR
      - **Text**：使用 Markdown 語法（例如 `*粗體*`、`_斜體_`、`` `行內代碼` ``）組織視覺排版。
      - **Additional Fields > Parse Mode**：選擇 `Markdown`（亦可選 `HTML`）。
      - **Additional Fields > Reply Markup > Inline Keyboard**：添加互動按鈕，設定按鈕文字與跳轉連結網址（URL）。
+
+</details>
 
 ---
 

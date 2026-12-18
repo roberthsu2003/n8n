@@ -34,7 +34,8 @@ flowchart LR
 
 ---
 
-#### 📋 節點詳細說明
+<details>
+<summary><strong>📋 節點詳細說明</strong></summary>
 
 1. **📝 流程說明（Sticky Note）**
    - **功能**：說明如何傳遞外部圖片網址或二進位檔案，以及設定圖文說明的技巧。
@@ -75,6 +76,8 @@ flowchart LR
      - **Input Data Field Name**：`data`
      - **Additional Fields > Caption**：填入檔案說明文字。
      - **Additional Fields > File Name**：`學生成績單.csv`
+
+</details>
 
 ---
 

@@ -48,7 +48,8 @@ flowchart LR
 
 ---
 
-#### 📋 節點詳細說明
+<details>
+<summary><strong>📋 節點詳細說明</strong></summary>
 
 1. **📝 流程說明（Sticky Note）**
    - **功能**：說明如何將 Telegram 訊息導入 AI Agent，並利用 Window Buffer Memory 實現多輪對話記憶。
@@ -81,6 +82,8 @@ flowchart LR
 
 7. **📤 回傳 AI 智慧回答至 Telegram（Telegram Node）**
    - **功能**：將 AI 生成的文字內容（`{{ $json.output }}`）即時傳送回使用者的 Telegram 聊天室，支援 Markdown 語法排版。
+
+</details>
 
 ---
 

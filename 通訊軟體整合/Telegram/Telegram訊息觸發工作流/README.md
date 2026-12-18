@@ -32,7 +32,8 @@ flowchart LR
 
 ---
 
-#### 📋 節點詳細說明
+<details>
+<summary><strong>📋 節點詳細說明</strong></summary>
 
 1. **📝 流程說明（Sticky Note）**
    - **功能**：畫布上的便利貼，標記此範例的步驟與核心邏輯。
@@ -58,6 +59,8 @@ flowchart LR
 
 5. **📋 整理輸出日誌（Edit Fields / Set Node）**
    - **功能**：將解析完成的資料組裝為結構化狀態摘要與處理時間，方便後續工作流程調用或寫入日誌庫。
+
+</details>
 
 ---
 

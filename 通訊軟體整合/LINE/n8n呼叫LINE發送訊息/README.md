@@ -31,7 +31,8 @@ flowchart LR
 
 ---
 
-#### 📋 節點詳細說明
+<details>
+<summary><strong>📋 節點詳細說明</strong></summary>
 
 1. **📝 流程說明（Sticky Note）**
    - **功能**：畫布上的步驟摘要說明。
@@ -64,6 +65,8 @@ flowchart LR
          ]
        }) }}
        ```
+
+</details>
 
 ---
 

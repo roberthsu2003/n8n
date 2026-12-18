@@ -40,7 +40,8 @@ flowchart TD
 
 ---
 
-#### 📋 節點詳細說明
+<details>
+<summary><strong>📋 節點詳細說明</strong></summary>
 
 1. **📝 流程說明（Sticky Note）**
    - **功能**：說明雙向通訊架構、Switch 條件規則與各分支回應內容。
@@ -66,6 +67,8 @@ flowchart TD
    - **Help 分支**：列出可用指令清單與提示用法。
    - **Info 分支**：回傳動態時間、Bot 版本與當前用戶 Chat ID。
    - **一般文字分支**：即時回覆確認收訊，並貼心提示可用指令。
+
+</details>
 
 ---
 

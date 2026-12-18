@@ -64,7 +64,8 @@ flowchart LR
 
 ---
 
-#### 📋 節點詳細說明
+<details>
+<summary><strong>📋 節點詳細說明</strong></summary>
 
 1. **📝 流程說明（Sticky Note）**
    - **功能**：說明 Webhook 接收、AI Agent 推論、記憶隔離與 Reply API 免費回傳的架構。
@@ -108,6 +109,8 @@ flowchart LR
      - **URL**：`https://api.line.me/v2/bot/message/reply`
      - **Header Auth**：綁定 LINE Messaging API 的 `Authorization: Bearer <Token>` 憑證。
      - **成本**：**完全免費，不扣除官方帳號任何推播額度！**
+
+</details>
 
 ---
 
