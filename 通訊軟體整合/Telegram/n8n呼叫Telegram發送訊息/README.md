@@ -9,12 +9,7 @@
 
 ### 流程架構圖
 
-```mermaid
-flowchart LR
-    A["⏰ 定時排程觸發 (Schedule Trigger)"] --> B["📋 準備推播報表資料 (Set 節點)"]
-    B --> C["📤 發送 Telegram Markdown 推播訊息 (含行內按鈕)"]
-    C --> D["📱 用戶 / 團隊群組接收推播通知"]
-```
+![Telegram 定時推播報表與行內按鈕](./images/workflow.svg)
 
 ---
 

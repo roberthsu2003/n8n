@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 476" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="title">
+  <title id="title">Telegram 智慧助理的提問、對話記憶與回覆流程</title>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <defs>
+    <marker id="tip" orient="auto" markerWidth="6" markerHeight="6" refX="6" refY="3"><path d="M0 0 L6 3 0 6Z" fill="#415b74"/></marker>
+    <marker id="back" orient="auto" markerWidth="6" markerHeight="6" refX="0" refY="3"><path d="M6 0 L0 3 6 6Z" fill="#415b74"/></marker>
+  </defs>
+  <g font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle" fill="#193650">
+    <g transform="translate(165 76)">
+      <rect x="-144" y="-53" width="288" height="106" rx="17" fill="#e6f4ff" stroke="#09659d" stroke-width="2"/>
+      <text y="-6" font-size="23" font-weight="700" fill="#09659d">Telegram 使用者</text>
+      <text y="27" font-size="19">提出問題</text>
+    </g>
+    <g transform="translate(525 76)">
+      <rect x="-144" y="-53" width="288" height="106" rx="17" fill="#f1f5fa" stroke="#c7d6e4" stroke-width="2"/>
+      <text y="-6" font-size="23" font-weight="700" fill="#17324c">接收問題</text>
+      <text y="27" font-size="19">Telegram Trigger</text>
+    </g>
+    <g transform="translate(885 76)">
+      <rect x="-144" y="-53" width="288" height="106" rx="17" fill="#f1f5fa" stroke="#c7d6e4" stroke-width="2"/>
+      <text y="-6" font-size="23" font-weight="700" fill="#17324c">解析訊息</text>
+      <text y="27" font-size="19">問題與對話識別碼（Chat ID）</text>
+    </g>
+    <path d="M310 76 l70 0" stroke="#415b74" stroke-width="3" fill="none" marker-end="url(#tip)"/>
+    <path d="M670 76 l70 0" stroke="#415b74" stroke-width="3" fill="none" marker-end="url(#tip)"/>
+    <g transform="translate(885 238)">
+      <rect x="-144" y="-53" width="288" height="106" rx="17" fill="#f5f0ff" stroke="#ac94df" stroke-width="2"/>
+      <text y="-6" font-size="23" font-weight="700" fill="#583694">智慧代理（AI Agent）</text>
+      <text y="27" font-size="19">根據問題與對話紀錄作答</text>
+    </g>
+    <path d="M885 130 l0 54" stroke="#415b74" stroke-width="3" fill="none" marker-end="url(#tip)"/>
+    <g transform="translate(885 400)">
+      <rect x="-144" y="-53" width="288" height="106" rx="17" fill="#f5f0ff" stroke="#ac94df" stroke-width="2"/>
+      <text y="-6" font-size="23" font-weight="700" fill="#583694">對話記憶（Memory）</text>
+      <text y="27" font-size="19">依對話識別碼（Chat ID）區隔</text>
+    </g>
+    <path d="M885 292 l0 54" stroke="#415b74" stroke-width="3" fill="none" marker-end="url(#tip)" marker-start="url(#back)"/>
+    <g transform="translate(525 400)">
+      <rect x="-144" y="-53" width="288" height="106" rx="17" fill="#f5f0ff" stroke="#ac94df" stroke-width="2"/>
+      <text y="-6" font-size="23" font-weight="700" fill="#583694">聊天模型（Chat Model）</text>
+      <text y="27" font-size="19">OpenAI、Gemini 或 Ollama</text>
+    </g>
+    <path d="M670 400 H714 V265 H740" stroke="#415b74" stroke-width="3" fill="none" marker-end="url(#tip)" stroke-dasharray="6 5"/>
+    <g transform="translate(165 238)">
+      <rect x="-144" y="-53" width="288" height="106" rx="17" fill="#f1f5fa" stroke="#c7d6e4" stroke-width="2"/>
+      <text y="-6" font-size="23" font-weight="700" fill="#17324c">送出回答</text>
+      <text y="27" font-size="19">Telegram</text>
+    </g>
+    <path d="M740 213 H690 V319 H245 V292" stroke="#415b74" stroke-width="3" fill="none" marker-end="url(#tip)"/>
+    <g transform="translate(165 400)">
+      <rect x="-144" y="-53" width="288" height="106" rx="17" fill="#e6f4ff" stroke="#09659d" stroke-width="2"/>
+      <text y="-6" font-size="23" font-weight="700" fill="#09659d">Telegram 使用者</text>
+      <text y="27" font-size="19">收到助理的回答</text>
+    </g>
+    <path d="M165 292 l0 54" stroke="#415b74" stroke-width="3" fill="none" marker-end="url(#tip)"/>
+  </g>
+</svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 476" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="title">
+  <title id="title">LINE 訊息觸發與文字判斷</title>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <defs>
+    <marker id="tip" orient="auto" markerWidth="6" markerHeight="6" refX="6" refY="3"><path d="M0 0 L6 3 0 6Z" fill="#415b74"/></marker>
+    <marker id="back" orient="auto" markerWidth="6" markerHeight="6" refX="0" refY="3"><path d="M6 0 L0 3 6 6Z" fill="#415b74"/></marker>
+  </defs>
+  <g font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle" fill="#193650">
+    <g transform="translate(165 76)">
+      <rect x="-144" y="-53" width="288" height="106" rx="17" fill="#e6f8ef" stroke="#06754d" stroke-width="2"/>
+      <text y="-6" font-size="23" font-weight="700" fill="#06754d">LINE 使用者</text>
+      <text y="27" font-size="19">傳送訊息</text>
+    </g>
+    <g transform="translate(525 76)">
+      <rect x="-144" y="-53" width="288" height="106" rx="17" fill="#f1f5fa" stroke="#c7d6e4" stroke-width="2"/>
+      <text y="-6" font-size="23" font-weight="700" fill="#17324c">接收事件</text>
+      <text y="27" font-size="19">Webhook</text>
+    </g>
+    <g transform="translate(885 76)">
+      <rect x="-144" y="-53" width="288" height="106" rx="17" fill="#f1f5fa" stroke="#c7d6e4" stroke-width="2"/>
+      <text y="-6" font-size="23" font-weight="700" fill="#17324c">解析訊息欄位</text>
+      <text y="27" font-size="19">Code</text>
+    </g>
+    <path d="M310 76 l70 0" stroke="#415b74" stroke-width="3" fill="none" marker-end="url(#tip)"/>
+    <path d="M670 76 l70 0" stroke="#415b74" stroke-width="3" fill="none" marker-end="url(#tip)"/>
+    <path d="M885 130 l0 54" stroke="#415b74" stroke-width="3" fill="none" marker-end="url(#tip)"/>
+    <g transform="translate(525 238)">
+      <rect x="-144" y="-53" width="288" height="106" rx="17" fill="#fff6df" stroke="#da9d35" stroke-width="2"/>
+      <text y="-6" font-size="23" font-weight="700" fill="#854600">立即確認收件</text>
+      <text y="27" font-size="19">回傳 200 OK</text>
+    </g>
+    <path d="M525 130 l0 54" stroke="#415b74" stroke-width="3" fill="none" marker-end="url(#tip)"/>
+    <g transform="translate(885 238)">
+      <rect x="-144" y="-53" width="288" height="106" rx="17" fill="#fff6df" stroke="#da9d35" stroke-width="2"/>
+      <text y="-6" font-size="23" font-weight="700" fill="#854600">是否含有文字？</text>
+      <text y="27" font-size="19">判斷訊息類型</text>
+    </g>
+    <g transform="translate(885 400)">
+      <rect x="-144" y="-53" width="288" height="106" rx="17" fill="#e6f8ef" stroke="#06754d" stroke-width="2"/>
+      <text y="-6" font-size="23" font-weight="700" fill="#06754d">整理輸出日誌</text>
+      <text y="27" font-size="19">Set</text>
+    </g>
+    <path d="M885 292 l0 54" stroke="#415b74" stroke-width="3" fill="none" marker-end="url(#tip)"/>
+    <text x="905" y="326" font-size="19" font-weight="700">是</text>
+    <g transform="translate(165 238)">
+      <rect x="-144" y="-53" width="288" height="106" rx="17" fill="#f1f5fa" stroke="#c7d6e4" stroke-width="2"/>
+      <text y="-6" font-size="23" font-weight="700" fill="#17324c">非文字事件</text>
+      <text y="27" font-size="19">忽略或另行分流</text>
+    </g>
+    <path d="M785 292 V318 H165 V292" stroke="#415b74" stroke-width="3" fill="none" marker-end="url(#tip)"/>
+    <text x="700" y="311" font-size="19">否</text>
+  </g>
+</svg>

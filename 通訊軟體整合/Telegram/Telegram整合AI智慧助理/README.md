@@ -9,30 +9,7 @@
 
 ### 流程架構圖
 
-```mermaid
-flowchart LR
-    subgraph Telegram_Client["Telegram 使用者端"]
-        User["👤 Telegram 用戶提問"]
-        Response["💬 收到 AI 智慧回答"]
-    end
-
-    subgraph n8n_AI_Engine["n8n AI Agent 核心"]
-        TgIn["⚡ Telegram 訊息觸發器"]
-        Parse["⚙️ 提取問題與 Chat ID"]
-        Agent["🤖 AI Agent (智慧代理)"]
-        LLM["🧠 Chat Model (OpenAI / Gemini / Ollama)"]
-        Memory["💾 Memory (以 Chat ID 隔離對話歷史)"]
-        TgOut["📤 回傳 AI 回答至 Telegram"]
-    end
-
-    User --> TgIn
-    TgIn --> Parse
-    Parse --> Agent
-    LLM -.-> Agent
-    Memory <--> Agent
-    Agent --> TgOut
-    TgOut --> Response
-```
+![Telegram 智慧助理的提問、對話記憶與回覆流程](./images/workflow.svg)
 
 ---
 

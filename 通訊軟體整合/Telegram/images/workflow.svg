@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 560" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="title desc">
+  <title id="title">Telegram 與 n8n 的雙向訊息流程</title>
+  <desc id="desc">使用者傳送訊息後，Telegram 通知 n8n。工作流程處理事件後，透過 Telegram 回覆或推播文字與卡片。</desc>
+  <rect width="100%" height="100%" fill="#fff"/>
+  <defs>
+    <marker id="arrow" orient="auto" markerWidth="8" markerHeight="8" refX="7" refY="4"><path d="M0 0 L8 4 0 8Z" fill="#365674"/></marker>
+  </defs>
+  <g font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle" font-size="20" fill="#18354d">
+    <rect x="16" y="16" width="400" height="528" rx="24" fill="#e6f6fc"/>
+    <rect x="664" y="16" width="400" height="528" rx="24" fill="#edf4ff"/>
+    <text x="216" y="62" font-size="26" font-weight="700" fill="#09659d">Telegram 生態系</text>
+    <text x="864" y="62" font-size="26" font-weight="700" fill="#2259ac">n8n 自動化工作流程</text>
+    <g fill="none" stroke="#365674" stroke-width="3" marker-end="url(#arrow)">
+      <path d="M120 190 V370"/>
+      <path d="M312 370 V190"/>
+      <path d="M392 401 H438 V138 H688"/>
+      <path d="M864 190 V242"/>
+      <path d="M864 346 V398"/>
+      <path d="M688 450 H392"/>
+    </g>
+    <rect x="40" y="86" width="352" height="104" rx="16" fill="white" stroke="#88c7df" stroke-width="2"/>
+    <text x="216" y="132" font-size="23" font-weight="700">Telegram 使用者或群組</text>
+    <text x="216" y="165">傳送訊息、查看回覆</text>
+    <rect x="40" y="370" width="352" height="104" rx="16" fill="white" stroke="#88c7df" stroke-width="2"/>
+    <text x="216" y="416" font-size="23" font-weight="700">機器人介面（Bot API）</text>
+    <text x="216" y="449">轉送事件與訊息</text>
+    <rect x="688" y="86" width="352" height="104" rx="16" fill="white" stroke="#a6c5ee" stroke-width="2"/>
+    <text x="864" y="132" font-size="23" font-weight="700">接收訊息事件</text>
+    <text x="864" y="165">Telegram Trigger</text>
+    <rect x="688" y="242" width="352" height="104" rx="16" fill="white" stroke="#a6c5ee" stroke-width="2"/>
+    <text x="864" y="288" font-size="23" font-weight="700">依商業邏輯處理訊息</text>
+    <text x="864" y="321">用 Switch 分流或交給 AI Agent</text>
+    <rect x="688" y="398" width="352" height="104" rx="16" fill="white" stroke="#a6c5ee" stroke-width="2"/>
+    <text x="864" y="444" font-size="23" font-weight="700">Telegram</text>
+    <text x="864" y="477">傳送文字、圖文、按鈕或文件</text>
+    <rect x="32.0" y="260" width="176" height="40" fill="#e6f6fc"/>
+    <text x="120" y="287" fill="#09659d" font-weight="700">1  傳送訊息或指令</text>
+    <rect x="219.0" y="232" width="186" height="96" fill="#e6f6fc"/>
+    <text x="312" y="259" fill="#09659d" font-weight="700">4  顯示回覆</text>
+    <text x="312" y="287" fill="#09659d" font-weight="400">或主動推播</text>
+    <rect x="450.0" y="66" width="210" height="68" fill="#fff"/>
+    <text x="555" y="93" fill="#2259ac" font-weight="700">2  通知 n8n</text>
+    <text x="555" y="121" fill="#2259ac" font-weight="400">（Webhook 事件）</text>
+    <rect x="448" y="346" width="218" height="96" fill="#fff"/>
+    <text x="540" y="373" fill="#2259ac" font-weight="700">3  呼叫介面</text>
+    <text x="540" y="401" fill="#2259ac" font-weight="400">（Bot API）</text>
+  </g>
+</svg>

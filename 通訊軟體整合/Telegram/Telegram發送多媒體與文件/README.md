@@ -9,14 +9,7 @@
 
 ### 流程架構圖
 
-```mermaid
-flowchart LR
-    A["👆 手動或排程觸發 (Trigger)"] --> B["📋 設定多媒體與報表資料 (Set 節點)"]
-    B --> C["🖼️ 發送 Telegram 照片與圖表 (Send Photo)"]
-    C --> D["📥 下載報表檔案 (HTTP Request - Binary)"]
-    D --> E["📁 發送 Telegram 文件檔案 (Send Document)"]
-    E --> F["📱 Telegram 聊天室收到圖文與下載檔案"]
-```
+![Telegram 圖片與報表檔案發送流程](./images/workflow.svg)
 
 ---
 

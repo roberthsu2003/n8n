@@ -9,14 +9,7 @@
 
 ### 流程架構圖
 
-```mermaid
-flowchart LR
-    A["👤 Telegram 用戶發送訊息或指令"] --> B["⚡ Telegram 訊息觸發器"]
-    B --> C["⚙️ 解析 Telegram 訊息欄位 (Set 節點)"]
-    C --> D{"是否包含文字內容？"}
-    D -->|是| E["📋 整理輸出日誌 (Set 節點)"]
-    D -->|否| F["⏹️ 忽略非文字訊息"]
-```
+![Telegram 訊息觸發與文字判斷](./images/workflow.svg)
 
 ---
 

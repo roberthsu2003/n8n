@@ -9,13 +9,7 @@
 
 ### 流程架構圖
 
-```mermaid
-flowchart LR
-    A["👆 手動或排程觸發 (Trigger)"] --> B["📝 準備商品卡片資料 (Set 節點)"]
-    B --> C["📤 發送 LINE Flex Message (HTTP Request)"]
-    C --> D["☁️ LINE Messaging API 端點"]
-    D --> E["📱 LINE 用戶收到高質感圖文卡片與按鈕"]
-```
+![LINE 商品圖文卡片推播流程](./images/workflow.svg)
 
 ---
 

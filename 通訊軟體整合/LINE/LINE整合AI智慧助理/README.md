@@ -9,32 +9,7 @@
 
 ### 流程架構圖
 
-```mermaid
-flowchart LR
-    subgraph LINE_Client["LINE 使用者端"]
-        User["📱 LINE 用戶提問"]
-        ReplyOut["💬 收到 AI 智慧客服回答"]
-    end
-
-    subgraph n8n_AI_Engine["n8n AI 客服核心流程"]
-        Webhook["⚡ Webhook 觸發器"]
-        Resp200["⚡ 即時回傳 200 OK"]
-        Parse["⚙️ 解析 replyToken 與 userId"]
-        Agent["🤖 LINE AI 客服代理 (AI Agent)"]
-        LLM["🧠 Chat Model (OpenAI / Gemini / Ollama)"]
-        Memory["💾 Memory (以 userId 隔離對話歷史)"]
-        HttpReply["📤 呼叫 LINE Reply API (免費回覆)"]
-    end
-
-    User --> Webhook
-    Webhook --> Resp200
-    Webhook --> Parse
-    Parse --> Agent
-    LLM -.-> Agent
-    Memory <--> Agent
-    Agent --> HttpReply
-    HttpReply --> ReplyOut
-```
+![LINE 智慧助理的提問、對話記憶與回覆流程](./images/workflow.svg)
 
 ---
 

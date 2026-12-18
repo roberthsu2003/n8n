@@ -9,13 +9,7 @@
 
 ### 流程架構圖
 
-```mermaid
-flowchart LR
-    A["👆 手動執行或定時排程"] --> B["📝 設定推播對象與內容 (Set 節點)"]
-    B --> C["📤 呼叫 LINE Push API (HTTP Request)"]
-    C --> D["☁️ LINE 訊息平台 (Push 端點)"]
-    D --> E["📱 LINE 用戶或群組收到推播"]
-```
+![LINE 主動推播流程](./images/workflow.svg)
 
 ---
 

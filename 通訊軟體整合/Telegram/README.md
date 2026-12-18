@@ -34,26 +34,7 @@
 
 ## 🎯 整合核心架構
 
-```mermaid
-flowchart LR
-    subgraph Telegram_Ecosystem["Telegram 平台"]
-        User["👤 Telegram 用戶 / 群組"]
-        TgServer["☁️ Telegram Bot API"]
-    end
-
-    subgraph n8n_Engine["n8n 自動化流程"]
-        TgTrigger["⚡ Telegram Trigger (即時監聽指令與訊息)"]
-        Logic["⚙️ 商業邏輯 / Switch 路由 / AI Agent"]
-        TgSend["📤 Telegram Node (發送文字/圖文/按鈕/文件)"]
-    end
-
-    User -->|1. 發送指令或訊息| TgServer
-    TgServer -->|2. Webhook 事件推播| TgTrigger
-    TgTrigger --> Logic
-    Logic --> TgSend
-    TgSend -->|3. 調用 Bot API| TgServer
-    TgServer -->|4. 即時呈現回覆/推播| User
-```
+![Telegram 與 n8n 的雙向訊息流程](./images/workflow.svg)
 
 ---
 

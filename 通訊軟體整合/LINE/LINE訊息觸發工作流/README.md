@@ -31,15 +31,7 @@
 
 ### 流程架構圖
 
-```mermaid
-flowchart LR
-    A["📱 LINE 用戶發送訊息"] --> B["⚡ LINE Webhook 觸發器"]
-    B --> C["⚡ 即時回傳 200 OK"]
-    B --> D["⚙️ 解析 LINE 訊息 (Code 節點)"]
-    D --> E{"是否為文字訊息？"}
-    E -->|是| F["📋 整理輸出日誌 (Set 節點)"]
-    E -->|否| G["⏹️ 忽略或分流其他事件"]
-```
+![LINE 訊息觸發與文字判斷](./images/workflow.svg)
 
 ---
 
