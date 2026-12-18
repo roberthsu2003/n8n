@@ -12,17 +12,7 @@
 
 ## 🧭 通訊整合架構
 
-```mermaid
-flowchart LR
-    A["💬 通訊軟體整合"] --> B["📱 LINE 整合"]
-    A --> C["✈️ Telegram 整合"]
-    
-    B --> B1["LINE Webhook 訊息觸發"]
-    B --> B2["n8n 呼叫 LINE Reply / Push API"]
-    
-    C --> C1["Telegram Trigger 接收指令"]
-    C --> C2["Telegram 節點發送推播"]
-```
+![n8n 整合 LINE 與 Telegram 的訊息接收、回覆與推播架構](./images/messaging-integration.svg)
 
 ---
 

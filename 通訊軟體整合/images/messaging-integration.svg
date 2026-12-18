@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 400" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="title desc">
+  <title id="title">n8n 通訊軟體整合</title>
+  <desc id="desc">LINE 可接收訊息、回覆或推播。Telegram 可接收指令與發送推播。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <g font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="22" fill="#162C43">
+    <rect x="20" y="148" width="216" height="104" rx="18" fill="#162C43"/>
+    <g text-anchor="middle" fill="white" font-weight="700">
+      <text x="128" y="190">n8n</text>
+      <text x="128" y="225" font-size="26">通訊軟體整合</text>
+    </g>
+    <g transform="translate(0 106)">
+      <path d="M236 94 H270 V0 H300 M492 0 H526 V-43 H556 M526 0 V43 H556" fill="none" stroke="#08764A" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M296 -7 l12 7 -12 7 Z M552 -50 l12 7 -12 7 Z M552 36 l12 7 -12 7 Z" fill="#08764A"/>
+      <rect x="308" y="-34" width="184" height="68" rx="14" fill="#08764A"/>
+      <text x="400" y="8" fill="white" font-weight="700" text-anchor="middle">LINE 整合</text>
+      <rect x="564" y="-81" width="496" height="76" rx="12" fill="#EAF9F1"/>
+      <text x="584" y="-52" font-size="18" font-weight="700" fill="#08764A">接收</text>
+      <text x="584" y="-22" font-size="20">用 Webhook 節點接收訊息並觸發工作流程</text>
+      <rect x="564" y="5" width="496" height="76" rx="12" fill="#EAF9F1"/>
+      <text x="584" y="34" font-size="18" font-weight="700" fill="#08764A">發送</text>
+      <text x="584" y="64" font-size="20">由 n8n 呼叫回覆或推播介面（Reply / Push API）</text>
+    </g>
+    <g transform="translate(0 294)">
+      <path d="M236 -94 H270 V0 H300 M492 0 H526 V-43 H556 M526 0 V43 H556" fill="none" stroke="#09659D" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M296 -7 l12 7 -12 7 Z M552 -50 l12 7 -12 7 Z M552 36 l12 7 -12 7 Z" fill="#09659D"/>
+      <rect x="308" y="-34" width="184" height="68" rx="14" fill="#09659D"/>
+      <text x="400" y="8" fill="white" font-weight="700" text-anchor="middle">Telegram 整合</text>
+      <rect x="564" y="-81" width="496" height="76" rx="12" fill="#EDF7FF"/>
+      <text x="584" y="-52" font-size="18" font-weight="700" fill="#09659D">接收</text>
+      <text x="584" y="-22" font-size="20">用 Telegram Trigger 節點接收指令</text>
+      <rect x="564" y="5" width="496" height="76" rx="12" fill="#EDF7FF"/>
+      <text x="584" y="34" font-size="18" font-weight="700" fill="#09659D">發送</text>
+      <text x="584" y="64" font-size="20">用 Telegram 節點發送推播訊息</text>
+    </g>
+  </g>
+</svg>
