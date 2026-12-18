@@ -21,26 +21,7 @@
 
 ## 🎯 整合核心架構
 
-```mermaid
-flowchart LR
-    subgraph LINE_Ecosystem["LINE 生態系"]
-        User["📱 LINE 用戶或群組"]
-        LinePlatform["☁️ LINE 訊息平台"]
-    end
-
-    subgraph n8n_Workflow["n8n 自動化工作流程"]
-        WebhookTrigger["⚡ Webhook Trigger 接收訊息"]
-        ProcessNode["⚙️ 商業邏輯 / Switch 路由 / AI Agent"]
-        LineSendNode["📤 HTTP Request 發送回覆或推播"]
-    end
-
-    User -->|1. 發送訊息| LinePlatform
-    LinePlatform -->|2. Webhook 事件推播| WebhookTrigger
-    WebhookTrigger --> ProcessNode
-    ProcessNode --> LineSendNode
-    LineSendNode -->|"3. Reply API (免費) 或 Push API"| LinePlatform
-    LinePlatform -->|4. 呈現訊息 / Flex 卡片| User
-```
+![LINE 訊息平台與 n8n 接收事件、處理訊息及回覆或推播的雙向流程](./images/line-messaging.svg)
 
 ---
 
