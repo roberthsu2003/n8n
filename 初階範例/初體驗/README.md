@@ -25,7 +25,8 @@
 [初體驗](./初體驗.json)
 
 
-#### 📋 節點詳細說明
+<details>
+<summary><strong>📋 節點詳細說明</strong></summary>
 
 1. **📝 Sticky Note（便利貼）**
    - **功能**：流程中的註解說明。
@@ -61,6 +62,8 @@
      Email: john@example.com
      ...
      ```
+
+</details>
 
 #### 🎯 學習重點
 

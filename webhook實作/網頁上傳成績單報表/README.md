@@ -37,7 +37,8 @@ flowchart LR
 
 ---
 
-### 📋 節點詳細說明
+<details>
+<summary><strong>📋 節點詳細說明</strong></summary>
 
 #### 流程 A：上傳頁面
 
@@ -67,6 +68,8 @@ flowchart LR
    - **補救名單**：任一科低於 60 分的學生，列出不及格科目
    - 及格率用 `<div style="width:XX%">` 畫成長條圖
 7. **顯示分析報表（Respond to Webhook）**：Text + `Content-Type: text/html`
+
+</details>
 
 ---
 

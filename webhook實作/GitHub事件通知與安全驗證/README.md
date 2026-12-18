@@ -44,7 +44,8 @@ flowchart LR
 
 ---
 
-### 📋 節點詳細說明
+<details>
+<summary><strong>📋 節點詳細說明</strong></summary>
 
 1. **收到 GitHub 事件（Webhook）**
    - **HTTP Method**：POST，**Path**：`github-events`
@@ -79,6 +80,8 @@ flowchart LR
 
 6. **寄送通知信（Gmail）**：5 個 Code 節點都接到同一個 Gmail 節點
 7. **回傳 200 已處理（Respond to Webhook）**：GitHub 收到 200 才會把這次呼叫標記為成功 ✅
+
+</details>
 
 ---
 

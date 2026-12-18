@@ -37,7 +37,8 @@ flowchart LR
 
 ---
 
-#### 📋 節點詳細說明
+<details>
+<summary><strong>📋 節點詳細說明</strong></summary>
 
 1. **📝 流程說明（Sticky Note）**
    - **功能**：介紹前端 Widget 如何透過 UUID/SessionId 與 n8n 後端維持獨立對話狀態。
@@ -56,6 +57,8 @@ flowchart LR
 
 5. **📤 即時回傳 AI 回答給前端（Respond to Webhook Node）**
    - **Response Body**：`{ "success": true, "reply": $json.output, "sessionId": ... }`
+
+</details>
 
 ---
 

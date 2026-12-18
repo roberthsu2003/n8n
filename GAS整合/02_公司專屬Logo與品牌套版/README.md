@@ -58,7 +58,8 @@ flowchart LR
 
 ---
 
-#### 📋 節點詳細說明
+<details>
+<summary><strong>📋 節點詳細說明</strong></summary>
 
 1. **📝 流程說明（Sticky Note）**
    - **功能**：介紹 GAS `UrlFetchApp.fetch()` 與 `insertInlineImage()` 圖片置換技術。
@@ -74,6 +75,8 @@ flowchart LR
 3. **🌐 呼叫 GAS 替換 Logo 與品牌版面（HTTP Request Node）**
    - **Method**：`POST`
    - **URL**：您的 GAS Web App 部署網址
+
+</details>
 
 ---
 

@@ -38,7 +38,8 @@ flowchart LR
 
 ---
 
-#### 📋 節點詳細說明
+<details>
+<summary><strong>📋 節點詳細說明</strong></summary>
 
 1. **📝 流程說明（Sticky Note）**
    - **功能**：介紹多條件邏輯運算元與陣列動態組合技巧。
@@ -57,6 +58,8 @@ flowchart LR
        tags.push('高價值客戶');
      }
      ```
+
+</details>
 
 ---
 

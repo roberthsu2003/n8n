@@ -25,7 +25,8 @@ flowchart LR
 
 ---
 
-### 📋 節點詳細說明
+<details>
+<summary><strong>📋 節點詳細說明</strong></summary>
 
 1. **⏰ 每天早晨 08:30 定時觸發 (`Schedule Trigger` v1.2)**
    - **設定**：每天早上 08 點 30 分自動啟動。
@@ -39,6 +40,8 @@ flowchart LR
 4. **✉️ Gmail 自動寄出 HTML 晨報 (`Gmail` v2.1)**
    - **Email Type**：`HTML`
    - **排版**：採用清爽優雅的卡片式設計，並附加發送時間戳記。
+
+</details>
 
 ---
 

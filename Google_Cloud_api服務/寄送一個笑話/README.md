@@ -25,7 +25,8 @@ flowchart LR
 
 ---
 
-### 📋 節點詳細說明
+<details>
+<summary><strong>📋 節點詳細說明</strong></summary>
 
 1. **⏰ 排程觸發器 (`Schedule Trigger` v1.2)**
    - 設定每週五下午 17:00 或每日定時啟動。
@@ -41,6 +42,8 @@ flowchart LR
 
 5. **✉️ Gmail 發送幽默電子報 (`Gmail` v2.1)**
    - 使用 HTML 雙卡片排版，自動渲染笑話與今日金句。
+
+</details>
 
 ---
 

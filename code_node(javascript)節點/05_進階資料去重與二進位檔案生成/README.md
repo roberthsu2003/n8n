@@ -39,7 +39,8 @@ flowchart LR
 
 ---
 
-#### 📋 節點詳細說明
+<details>
+<summary><strong>📋 節點詳細說明</strong></summary>
 
 1. **📝 流程說明（Sticky Note）**
    - **功能**：介紹 `Map` 資料結構在大量數據去重中的效能優勢與 `Buffer` 二進位處理。
@@ -71,6 +72,8 @@ flowchart LR
        'text/csv'
      );
      ```
+
+</details>
 
 ---
 

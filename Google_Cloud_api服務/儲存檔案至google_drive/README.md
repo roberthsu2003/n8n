@@ -25,7 +25,8 @@ flowchart LR
 
 ---
 
-### 📋 節點詳細說明
+<details>
+<summary><strong>📋 節點詳細說明</strong></summary>
 
 1. **手動觸發 / 定時排程 (`Manual / Schedule Trigger`)**
    - **功能**：工作流程的啟動起點，支援手動測試或設定每週/每日定時自動執行。
@@ -43,6 +44,8 @@ flowchart LR
 
 5. **上傳至 Google Drive (`Google Drive` v3)**
    - **功能**：將產生的 Excel 檔案透過 Google Drive API 自動上傳至指定目錄。
+
+</details>
 
 ---
 

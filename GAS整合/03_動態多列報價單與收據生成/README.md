@@ -61,7 +61,8 @@ flowchart TD
 
 ---
 
-#### 📋 節點詳細說明
+<details>
+<summary><strong>📋 節點詳細說明</strong></summary>
 
 1. **📝 流程說明（Sticky Note）**
    - **功能**：介紹 GAS `insertTableRow()` 與 `appendTableCell()` 動態渲染技術。
@@ -72,6 +73,8 @@ flowchart TD
 3. **🌐 呼叫 GAS 動態產生多列報價單（HTTP Request Node）**
    - **Method**：`POST`
    - **傳送格式**：包含 `items` 陣列與各類金額字串。
+
+</details>
 
 ---
 

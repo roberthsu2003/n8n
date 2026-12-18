@@ -38,7 +38,8 @@ flowchart LR
 
 ---
 
-#### 📋 節點詳細說明
+<details>
+<summary><strong>📋 節點詳細說明</strong></summary>
 
 1. **📝 流程說明（Sticky Note）**
    - **功能**：說明 `FormData`、`multipart/form-data` 傳輸原理與 n8n `$binary` 二進位物件處理。
@@ -53,6 +54,8 @@ flowchart LR
 
 4. **📤 回傳檔案雲端 URL（Respond to Webhook Node）**
    - **回傳內容**：包含 `fileName`、`fileSize`、`fileUrl`。
+
+</details>
 
 ---
 

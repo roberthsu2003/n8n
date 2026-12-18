@@ -41,7 +41,8 @@ flowchart TD
 
 ---
 
-### 📋 節點詳細說明
+<details>
+<summary><strong>📋 節點詳細說明</strong></summary>
 
 1. **⚡ Webhook 觸發器 (`Webhook 觸發器`)**
    - **HTTP Method**：`POST`
@@ -72,6 +73,8 @@ flowchart TD
 5. **📤 回應成功 / 回應錯誤 (Respond to Webhook 節點 v1.1)**
    - 成功節點回傳 `200 OK` 與完整問候 JSON 物件。
    - 錯誤節點回傳 `400 Bad Request` 與錯誤排查提示。
+
+</details>
 
 ---
 

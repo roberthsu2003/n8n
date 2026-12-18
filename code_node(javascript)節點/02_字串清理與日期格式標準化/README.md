@@ -37,7 +37,8 @@ flowchart LR
 
 ---
 
-#### 📋 節點詳細說明
+<details>
+<summary><strong>📋 節點詳細說明</strong></summary>
 
 1. **📝 流程說明（Sticky Note）**
    - **功能**：介紹字串操作與日期物件轉換技巧。
@@ -58,6 +59,8 @@ flowchart LR
        day: '2-digit'
      });
      ```
+
+</details>
 
 ---
 

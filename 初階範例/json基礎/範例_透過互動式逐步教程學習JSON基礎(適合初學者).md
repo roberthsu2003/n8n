@@ -15,7 +15,8 @@
 ![](./images/pic5.png)
 
 
-#### 📋 節點詳細說明
+<details>
+<summary><strong>📋 節點詳細說明</strong></summary>
 
 1. **👆 Execute to Start (Manual Trigger)**
    - **功能**：流程的起點。
@@ -56,6 +57,8 @@
 10. **🎓 Final Exam (Set)**
     - **功能**：綜合練習。
     - **內容**：彙整所有學到的資料型態，建立一個完整的 JSON 摘要。
+
+</details>
 
 #### 🎯 學習重點
 

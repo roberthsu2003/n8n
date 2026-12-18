@@ -25,7 +25,8 @@ flowchart LR
 
 ---
 
-### 📋 節點詳細說明
+<details>
+<summary><strong>📋 節點詳細說明</strong></summary>
 
 1. **📝 訂便當線上表單觸發器 (`Form Trigger` v2.4)**
    - **功能**：自動生成直覺的響應式網頁表單供手機或電腦填寫。
@@ -49,6 +50,8 @@ flowchart LR
 
 4. **✉️ Gmail 發送訂單確認信 (`Gmail` v2.1)**
    - **功能**：自動發送精美的 HTML 格式郵件給訂購人，清楚列出訂購品項、應付金額與領取提醒。
+
+</details>
 
 ---
 

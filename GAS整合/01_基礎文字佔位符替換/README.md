@@ -59,7 +59,8 @@ flowchart LR
 
 ---
 
-#### 📋 節點詳細說明
+<details>
+<summary><strong>📋 節點詳細說明</strong></summary>
 
 1. **📝 流程說明（Sticky Note）**
    - **功能**：介紹 Google Docs 佔位符正則表達式轉義（`\\{\\{KEY\\}\\}`）與 GAS Web App 架構。
@@ -74,6 +75,8 @@ flowchart LR
    - **Method**：`POST`
    - **URL**：`https://script.google.com/macros/s/YOUR_GAS_WEB_APP_ID/exec`
    - **Body Type**：`JSON`
+
+</details>
 
 ---
 

@@ -38,7 +38,8 @@ flowchart TD
 
 ---
 
-## 📋 節點詳細說明
+<details>
+<summary><strong>📋 節點詳細說明</strong></summary>
 
 ### 1. **▶️ 手動觸發（Manual Trigger Node）**
    - **功能**：工作流程的起點，手動點擊「Execute workflow」即可啟動執行。
@@ -109,6 +110,8 @@ flowchart TD
     - **功能**：將解開後的低車輛站點資料逐列寫入對應的工作表中。
     - **操作**：Append (追加資料列)
     - **欄位對應**：自動對應對齊中文欄位標註。
+
+</details>
 
 ---
 

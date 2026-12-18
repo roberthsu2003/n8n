@@ -26,7 +26,8 @@ flowchart LR
 
 ---
 
-### 📋 節點詳細說明
+<details>
+<summary><strong>📋 節點詳細說明</strong></summary>
 
 1. **📁 Webhook 觸發器 (`檔案上傳 Webhook`)**
    - **HTTP Method**：`POST`
@@ -49,6 +50,8 @@ flowchart LR
 
 4. **📤 Respond to Webhook 節點 (`回傳解析結果`)**
    - **功能**：回傳 `200 OK` 及結構化統計報表。
+
+</details>
 
 ---
 

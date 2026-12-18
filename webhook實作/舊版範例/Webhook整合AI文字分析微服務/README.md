@@ -27,7 +27,8 @@ flowchart LR
 
 ---
 
-#### 📋 節點詳細說明
+<details>
+<summary><strong>📋 節點詳細說明</strong></summary>
 
 1. **📝 流程說明（Sticky Note）**
    - **功能**：說明如何將 Webhook 與 LangChain AI Agent 結合成可即時呼叫的 AI API。
@@ -54,6 +55,8 @@ flowchart LR
 
 7. **📤 即時回傳 AI 分析報表（Respond to Webhook Node）**
    - **功能**：以 HTTP 200 即時將 AI 分析報表回傳給外部客戶端。
+
+</details>
 
 ---
 

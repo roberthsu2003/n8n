@@ -39,7 +39,8 @@ flowchart LR
 
 ---
 
-#### 📋 節點詳細說明
+<details>
+<summary><strong>📋 節點詳細說明</strong></summary>
 
 1. **📝 流程說明（Sticky Note）**
    - **功能**：說明電商結帳安全原則（Trust No Client）、後端二次算價與優惠券狀態機。
@@ -58,6 +59,8 @@ flowchart LR
 
 4. **📤 回傳結帳收據與訂單編號（Respond to Webhook Node）**
    - **回傳內容**：包含 `orderNumber`、客戶資訊與各品項計算後的收據。
+
+</details>
 
 ---
 

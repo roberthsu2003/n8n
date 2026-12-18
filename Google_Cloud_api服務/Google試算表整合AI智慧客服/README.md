@@ -28,7 +28,8 @@ flowchart LR
 
 ---
 
-#### 📋 節點詳細說明
+<details>
+<summary><strong>📋 節點詳細說明</strong></summary>
 
 1. **📝 流程說明（Sticky Note）**
    - **功能**：說明 Google Sheets 觸發、AI 語意生成、Gmail 發信與試算表狀態回填的四大核心階段。
@@ -68,6 +69,8 @@ flowchart LR
      - `處理狀態`：`已由 AI 回覆`
      - `AI回信摘要`：截取前 100 字摘要存檔
      - `回覆時間`：`{{ $now.format('yyyy-MM-dd HH:mm:ss') }}`
+
+</details>
 
 ---
 

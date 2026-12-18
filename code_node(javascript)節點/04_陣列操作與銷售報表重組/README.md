@@ -37,7 +37,8 @@ flowchart LR
 
 ---
 
-#### 📋 節點詳細說明
+<details>
+<summary><strong>📋 節點詳細說明</strong></summary>
 
 1. **📝 流程說明（Sticky Note）**
    - **功能**：介紹 JavaScript 高階陣列方法（`map`, `reduce`, `filter`, `forEach`）與分組邏輯。
@@ -58,6 +59,8 @@ flowchart LR
        regionStats[t.region].products.push(t.product);
      });
      ```
+
+</details>
 
 ---
 

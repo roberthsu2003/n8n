@@ -63,7 +63,8 @@ sequenceDiagram
 
 ---
 
-### 📋 節點詳細說明
+<details>
+<summary><strong>📋 節點詳細說明</strong></summary>
 
 #### 流程 A：打開訂便當網頁
 
@@ -114,6 +115,8 @@ sequenceDiagram
 
 12. **✅ 顯示訂購成功（Respond to Webhook）**
     - 回傳一個漂亮的 HTML 成功頁面。
+
+</details>
 
 ---
 

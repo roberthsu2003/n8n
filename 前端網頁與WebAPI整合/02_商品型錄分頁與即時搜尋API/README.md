@@ -38,7 +38,8 @@ flowchart LR
 
 ---
 
-#### 📋 節點詳細說明
+<details>
+<summary><strong>📋 節點詳細說明</strong></summary>
 
 1. **📝 流程說明（Sticky Note）**
    - **功能**：介紹 RESTful API 的 `GET` 方法與 URL Query Parameters (`$json.query`) 的讀取。
@@ -54,6 +55,8 @@ flowchart LR
 
 4. **📤 回傳商品資料給前端（Respond to Webhook Node）**
    - **回傳內容**：包含 `data`（當前頁面商品清單）與 `pagination`（`page`, `limit`, `totalPages`, `totalItems`）。
+
+</details>
 
 ---
 

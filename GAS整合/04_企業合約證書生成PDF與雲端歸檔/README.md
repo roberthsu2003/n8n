@@ -63,7 +63,8 @@ flowchart LR
 
 ---
 
-#### 📋 節點詳細說明
+<details>
+<summary><strong>📋 節點詳細說明</strong></summary>
 
 1. **📝 流程說明（Sticky Note）**
    - **功能**：介紹 `getAs(MimeType.PDF)` 與 `setTrashed(true)` 垃圾清理機制。
@@ -77,6 +78,8 @@ flowchart LR
 3. **🌐 呼叫 GAS 產出合約 PDF（HTTP Request Node）**
    - **Method**：`POST`
    - **URL**：您的 GAS Web App 部署網址
+
+</details>
 
 ---
 

@@ -28,7 +28,8 @@ flowchart LR
 
 
 
-#### 📋 節點詳細說明
+<details>
+<summary><strong>📋 節點詳細說明</strong></summary>
 
 1. **Google Form (前置準備)**
    - **功能**：讓學生填寫回饋
@@ -46,6 +47,8 @@ flowchart LR
 4. **Gmail**
    - **功能**：發送電子郵件通知
    - **執行條件**：只有當建議欄位有值時才會執行
+
+</details>
 
 #### 🎯 學習重點
 

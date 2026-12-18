@@ -47,7 +47,8 @@ flowchart LR
 
 ---
 
-#### 📋 節點詳細說明
+<details>
+<summary><strong>📋 節點詳細說明</strong></summary>
 
 1. **⚡ 接收 Google Form 提交（Webhook Node）**
    - **Path**：`google-form-submission`
@@ -64,6 +65,8 @@ flowchart LR
 4. **📧 Gmail 自動寄發 PDF 附件（Gmail Node）**
    - **Send To**：`={{ $('接收 Google Form 提交').item.json.body.customerEmail }}`
    - **Attachments**：指定二進位屬性 `data`，將 PDF 作為附件寄出。
+
+</details>
 
 ---
 

@@ -37,7 +37,8 @@ flowchart LR
 
 ---
 
-#### 📋 節點詳細說明
+<details>
+<summary><strong>📋 節點詳細說明</strong></summary>
 
 1. **📝 流程說明（Sticky Note）**
    - **功能**：介紹 WebAPI 端點設計、`Response Mode: Using 'Respond to Webhook' Node` 與 CORS 跨域設定。
@@ -55,6 +56,8 @@ flowchart LR
    - **Response Code**：`={{ $json.statusCode }}`（動態回傳 200 或 400）
    - **Response Body**：`={{ JSON.stringify($json.response) }}`
    - **Headers**：`Access-Control-Allow-Origin: *`
+
+</details>
 
 ---
 

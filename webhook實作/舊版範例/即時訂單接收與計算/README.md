@@ -23,7 +23,8 @@ flowchart LR
 
 ---
 
-### 📋 節點詳細說明
+<details>
+<summary><strong>📋 節點詳細說明</strong></summary>
 
 1. **🔗 Webhook 觸發器 (`接收訂單 Webhook`)**
    - **HTTP Method**：`POST`
@@ -41,6 +42,8 @@ flowchart LR
 3. **📤 Respond to Webhook 節點 (`回傳訂單確認`)**
    - **功能**：將處理好的完整訂單收據以 JSON 格式即時回傳給發起請求的外部系統。
    - **HTTP Status**：`200 OK`
+
+</details>
 
 ---
 

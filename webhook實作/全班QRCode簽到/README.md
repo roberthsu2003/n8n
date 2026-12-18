@@ -51,7 +51,8 @@ flowchart LR
 
 ---
 
-### 📋 節點詳細說明
+<details>
+<summary><strong>📋 節點詳細說明</strong></summary>
 
 #### 流程 A：老師簽到看板
 
@@ -90,6 +91,8 @@ flowchart LR
 12. **已經簽到過？（IF）**：`{{ $json.id }}` exists（有查到資料列）
 13. **寫入簽到紀錄（DataTable：Insert）**：`class_date`、`checkin_time`、`student_id`、`name`
 14. **顯示：簽到成功／重複簽到／資料不完整（Respond to Webhook）**
+
+</details>
 
 ---
 

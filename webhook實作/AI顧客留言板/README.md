@@ -42,7 +42,8 @@ flowchart LR
 
 ---
 
-### 📋 節點詳細說明
+<details>
+<summary><strong>📋 節點詳細說明</strong></summary>
 
 #### 流程 A：留言板網頁
 
@@ -74,6 +75,8 @@ flowchart LR
     ```
 11. **儲存留言（DataTable：Insert）**：暱稱、留言與 AI 分析的 5 個欄位
 12. **回傳分析結果（Respond to Webhook）**：`{ ok: true, analysis: {...} }`
+
+</details>
 
 ---
 

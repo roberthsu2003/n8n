@@ -36,7 +36,8 @@ flowchart TD
 
 ---
 
-### 📋 節點詳細說明
+<details>
+<summary><strong>📋 節點詳細說明</strong></summary>
 
 1. **🛡️ Webhook 觸發器 (`安全事件 Webhook`)**
    - **HTTP Method**：`POST`
@@ -55,6 +56,8 @@ flowchart TD
 4. **📤 Respond to Webhook 節點**
    - **成功回應**：`200 OK`
    - **驗證失敗回應**：`401 Unauthorized`
+
+</details>
 
 ---
 

@@ -48,7 +48,8 @@ Webhook 節點有兩個網址，這是初學者最常卡關的地方：
 
 ---
 
-### 📋 節點詳細說明
+<details>
+<summary><strong>📋 節點詳細說明</strong></summary>
 
 1. **⚡ 接收 GET Webhook 請求（Webhook）**
    - **HTTP Method**：`GET`（瀏覽器網址列預設就是 GET）
@@ -77,6 +78,8 @@ Webhook 節點有兩個網址，這是初學者最常卡關的地方：
    - **Respond With**：JSON
    - **Response Body**：`={{ JSON.stringify({ status: 'success', message: $json.welcomeMessage, ... }) }}`
    - 用 `JSON.stringify` 組 JSON，名字裡有引號 `"` 也不會讓 JSON 格式壞掉。
+
+</details>
 
 ---
 
